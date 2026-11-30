@@ -7,25 +7,28 @@ import s from "./Navbar.module.css";
 
 /*
  * Sabit üst menü (K-12). Ortada hap biçiminde kapsül: göz simgesi, ayraç, bağlantılar, WhatsApp.
- * Kamera sahnesinde şeffaf (açık metin); nav.solidFrom bölümünün üst kenarı kapsülün altına
- * gelince beyaz zemin + koyu metin. Sonraki bölümler de bu bölümün altında kaldığı için
+ * Kamera sahnesinde şeffaf (açık metin); nav.solidFrom bölümündeki kartın üst kenarı
+ * ([data-nav-edge], K-14) kapsülün alt kenarına değince beyaz zemin + koyu metin. Sonraki bölümler de bu bölümün altında kaldığı için
  * sayfanın geri kalanında beyaz kalır; geri kaydırınca yeniden şeffaf olur.
  * Mobilde (≤ 640 px) bağlantılar "menü." düğmesiyle açılan panelde.
  */
 export default function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
+  const capsuleRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
 
   // Şeffaf ↔ beyaz: tek ticker döngüsünden, yalnızca durum değişince DOM'a yazar
   useEffect(() => {
     const header = headerRef.current;
-    const inner = innerRef.current;
-    const target = document.getElementById(nav.solidFrom);
-    if (!header || !inner || !target) return;
+    const capsule = capsuleRef.current;
+    const section = document.getElementById(nav.solidFrom);
+    const target = section?.querySelector<HTMLElement>("[data-nav-edge]") ?? section;
+    if (!header || !capsule || !target) return;
     let solid: boolean | null = null;
     return subscribe(() => {
-      const line = inner.getBoundingClientRect().bottom;
+      // Kapsülün alt kenarı (mobil panel gizliyken de yer kapladığı için .inner değil)
+      const line = capsule.getBoundingClientRect().bottom;
       const next = target.getBoundingClientRect().top <= line;
       if (next === solid) return;
       solid = next;
@@ -53,7 +56,7 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className={s.nav} data-solid="false">
       <div ref={innerRef} className={s.inner}>
-        <nav className={s.capsule} aria-label={nav.aria}>
+        <nav ref={capsuleRef} className={s.capsule} aria-label={nav.aria}>
           <a href={nav.homeHref} className={s.home} aria-label={brand.name}>
             <Eye className={s.eye} innerClass={s.eyeInner} />
           </a>

@@ -1,9 +1,9 @@
 /* Açılış. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
 
 /*
- * 340svh: kaydırma payı 240svh = dağılma 140svh + örtülme 100svh. margin-bottom ile alttaki bölüm
- * son 100svh'a biner ve yapışkan sahnenin üstüne kayar. Alttaki bölüm
- * position: relative, z-index ve opak zemin taşımalı.
+ * 340svh: kaydırma payı 240svh = dağılma 140svh + örtülme 100svh. margin-bottom ile Hizmetler
+ * son 100svh'a biner ve kartı yapışkan sahnenin üstüne yükselir (K-14). Hizmetler
+ * position: relative ve z-index taşır; bölüm zemini şeffaf, yalnızca kart opak.
  */
 .section {
   position: relative;
@@ -22,6 +22,10 @@
   height: 100svh;
   overflow: hidden;
   will-change: transform, opacity;
+  /* Kadraj değişkenleri: .poster ve .melt aynı dikdörtgeni paylaşır */
+  --w: max(100vw, 177.78vh);
+  --w: max(100vw, 177.78svh);
+  --cy: 42%;
 }
 
 /*
@@ -29,10 +33,8 @@
  * Yatay ekranda cover; dikey ekranda dağınık parçalar genişliğe sığsın diye 152vw.
  * Canvas bu dikdörtgeni okuyup aynı yere çizer.
  */
-.poster {
-  --w: max(100vw, 177.78vh);
-  --w: max(100vw, 177.78svh);
-  --cy: 42%;
+.poster,
+.melt {
   position: absolute;
   width: var(--w);
   max-width: none;
@@ -40,6 +42,20 @@
   aspect-ratio: 16 / 9;
   left: calc(50% - var(--w) * 0.504);
   top: calc(var(--cy) - var(--w) * 0.28125);
+}
+
+/*
+ * Kenar erimesi (K-14). Karelerin zemini (#030303) sahne zemininden (--film, #050505) iki ton koyu;
+ * karenin bittiği yerde ince bir ton çizgisi, sağ alttaki filigran yamasının çevresinde silik bir
+ * sınır kalıyordu. Karenin üst %8'i ve alt %22'si zemine erir; yama (alt %10, sağ %15) tamamen
+ * opak bantta kalır. Sağdaki ince bant çok geniş ekranda (21:9) karenin sağ kenarını örter.
+ * Kamera ve dağınık parçalar karede dikeyde %27–70 arasında; degradeye girmez.
+ */
+.melt {
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--film) 0%, transparent 8%, transparent 78%, var(--film) 89%),
+    linear-gradient(to right, transparent 97%, var(--film) 100%);
 }
 
 .canvas {
@@ -107,7 +123,7 @@
 
 /* Dikey ekranlar: dağınık kamera genişliğe sığar */
 @media (max-aspect-ratio: 1/1) {
-  .poster {
+  .scene {
     --w: 152vw;
     --cy: 42%;
   }
@@ -135,7 +151,7 @@
     padding: 64svh var(--pad) 72px;
     will-change: auto;
   }
-  .poster { --cy: 42svh; }
+  .scene { --cy: 42svh; }
   .copy {
     position: relative;
     left: auto;

@@ -3,13 +3,14 @@
  * Görsel üstten hizalanır: başlık gökyüzüne (görselin üst ~%34'ü), kartlar sisli ortaya oturur.
  * Kart yığını aşağı itilir (margin-top: auto); başlık ile kartlar arasında sırt görünür.
  * Alt kısım puslu bir örtüyle açılır ki açıklama ve sekmeler okunsun.
- * Kamera sahnesinin üstüne kayar: relative + z-index + opak zemin şart (bkz. CameraScroll.module.css).
+ * Kamera sahnesinin üstüne biner (K-14): relative + z-index şart. Bölüm zemini şeffaf; kartın
+ * çevresinde kararan sahne (siyah) görünür, gri şerit yok. Açık zemin kart ekranı kapladıktan sonra
+ * gelen bölümlerde başlar.
  */
 .section {
   position: relative;
   z-index: 1;
   padding: var(--frame);
-  background: var(--print);
   color: var(--film);
 }
 

@@ -8,9 +8,10 @@ import s from "./CameraScroll.module.css";
  * Açılış. Sayfa birleşik kamerayla açılır (net fotoğraf, .poster); kaydırınca Kling dizisi
  * ters oynar ve parçalar dağılır (K-11). Kaydırma üç eşit aşamaya bölünür, her aşamada
  * camera.steps'ten başlık ve açıklama değişir (K-13). Kadraj CSS'te:
- * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer. Sahnenin son 100svh'ında
- * alttaki bölüm sabit sahnenin üstüne kayar (bkz. .section margin-bottom).
- * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13)
+ * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer; .melt karenin kenarlarını zemine eritir.
+ * Sahnenin son 100svh'ında Hizmetler kartı yapışkan sahnenin üstüne biner (bkz. .section
+ * margin-bottom): sahne %40'a kadar kararır ve %96'ya küçülür, metin kart değmeden söner (K-14).
+ * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13, K-14)
  */
 
 const { desktop, mobile, mobileQuery } = camera.sequence;
@@ -60,6 +61,7 @@ export default function CameraScroll() {
     let current = n - 1;  // yumuşatılmış kare indeksi (ondalıklı)
     let visible = true;
     let sizeDirty = true;
+    let copyBottom = 0;   // metin bloğunun alt kenarı, sahnenin üstünden (px)
     const film = getComputedStyle(el).backgroundColor;
 
     const resize = () => {
@@ -67,6 +69,7 @@ export default function CameraScroll() {
       const w = Math.round(canvas.clientWidth * dpr);
       const h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      copyBottom = copy.offsetTop + copy.offsetHeight;
       sizeDirty = false;
       drawn = -1;
     };
@@ -93,7 +96,8 @@ export default function CameraScroll() {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const x = (r.left - c.left) * k, y = (r.top - c.top) * k, w = r.width * k, h = r.height * k;
       ctx.drawImage(img, x, y, w, h);
-      // Filigranı örten yama zeminden ~3 ton farklı; her karede boş zemin, zemin rengiyle kapat
+      // Filigranı örten yama zeminden ~3 ton farklı; her karede boş zemin, zemin rengiyle kapat.
+      // Yamanın sınırı .melt degradesinin opak bandında kalır, görünmez.
       const [px, py, pw, ph] = PATCH;
       ctx.fillRect(x + px * w, y + py * h, pw * w, ph * h);
       drawn = i;
@@ -144,7 +148,8 @@ export default function CameraScroll() {
       const vh = window.innerHeight;
       const scrolled = -el.getBoundingClientRect().top;
       const range = Math.max(1, el.offsetHeight - vh);
-      // Son vh: alttaki bölüm sahnenin üstüne kayar (örtülme)
+      if (sizeDirty) resize();
+      // Son vh: Hizmetler kartı sahnenin üstüne biner (örtülme)
       const coverStart = Math.max(1, range - vh);
       const a = clamp(scrolled / coverStart);
       const cover = clamp((scrolled - coverStart) / vh);
@@ -161,14 +166,20 @@ export default function CameraScroll() {
         steps.forEach((node, i) => { node.dataset.active = String(i === step); });
       }
 
+      // Metin, kartın üst kenarı ona değmeden tamamen söner: kart ekrana girdiği anda başlar,
+      // üst kenar metnin alt kenarına geldiğinde 0 olur. Hiçbir karede kart metni kesmez.
+      const cardTop = vh - cover * vh;
+      const text = cover ? clamp((cardTop - copyBottom) / Math.max(1, vh - copyBottom)) : 1;
+
       const fade = smooth(a / FADE_IN);
-      const key = `${drawn >= 0}|${fade}|${cover}`;
+      const key = `${drawn >= 0}|${fade}|${cover}|${text}`;
       if (key === last) return;
       last = key;
       canvas.style.opacity = drawn < 0 ? "0" : String(fade);
-      // Örtülürken sahne hafifçe geri çekilir ve kararır
-      scene.style.transform = cover ? `translate3d(0, ${-cover * 12}vh, 0)` : "";
+      // Kart binerken sahne %96'ya küçülür ve %40'a kadar kararır
+      scene.style.transform = cover ? `scale(${1 - cover * 0.04})` : "";
       scene.style.opacity = cover ? String(1 - cover * 0.6) : "";
+      copy.style.opacity = text < 1 ? String(text) : "";
     });
 
     return () => {
@@ -196,6 +207,7 @@ export default function CameraScroll() {
           />
         </picture>
         <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />
+        <div className={s.melt} aria-hidden="true" />
 
         <div ref={copyRef} className={s.copy}>
           {camera.steps.map((st, i) => (

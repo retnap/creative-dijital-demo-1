@@ -66,5 +66,5 @@ creative-dijital-site-2/
     ├── app/               # layout.tsx, page.tsx, globals.css
     ├── components/        # bölüm başına Bileşen.tsx + Bileşen.module.css
     ├── content/site.ts    # tek doğruluk kaynağı
-    └── lib/               # ticker.ts, useInView, useIstanbulTime
+    └── lib/               # ticker.ts, useInView
 ```

@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { services } from "@/content/site";
+import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import s from "./Services.module.css";
 
 /*
@@ -9,7 +10,9 @@ import s from "./Services.module.css";
  * kartlar sisli ortada. Üst üste binmiş üç kart (etkin önde, komşular arkada ve eğik), açıklama, sekmeler.
  * Bütün kartlar aynı anda DOM'da; konumu (etkin olana uzaklığı) data-slot ile CSS'ten gelir,
  * sekme değişince transform geçişiyle kayarlar. Mobilde kartlar parmakla kaydırılır.
- * Kamera sahnesinin son 100svh'ında onun üstüne kayar: relative + z-index + opak zemin şart.
+ * Kamera sahnesinin son 100svh'ında kart onun üstüne biner (K-14): bölüm zemini şeffaf, kart
+ * yanlardan içeride ve daha yuvarlak köşeyle girer, ekranı kapladığında normal çerçeveye açılır
+ * (clip-path: inset(… round …); genişlik değişmez). Navbar kartın üst kenarını izler (data-nav-edge).
  */
 
 const items = services.items;
@@ -24,12 +27,20 @@ function slotOf(i: number, active: number) {
 
 const SWIPE = 40; // px
 
+/** Kartın girişteki daralması: yan boşluk (ekran genişliğinin oranı, px sınırlı) ve köşe çarpanı */
+const ENTRY_INSET = 0.085;
+const ENTRY_INSET_MIN = 18;
+const ENTRY_INSET_MAX = 132;
+const ENTRY_RADIUS = 2.4;
+
 export default function Services() {
   const [active, setActive] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
   const userMoved = useRef(false);
   const swiped = useRef(false); // kaydırmanın ardından gelen tıklamayı yut
@@ -62,6 +73,41 @@ export default function Services() {
     document.fonts?.ready.then(place);
     return () => ro.disconnect();
   }, [active]);
+
+  // Giriş: kart yükseldikçe yanlardan açılır, köşeleri normale döner. Tek ticker döngüsünden,
+  // yalnızca değer değişince yazar. Hareketi azalt: kart olduğu gibi gelir.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const card = cardRef.current;
+    if (!section || !card || prefersReducedMotion()) return;
+    let inset = 0;
+    let radius = 0;
+    const measure = () => {
+      inset = clamp(window.innerWidth * ENTRY_INSET, ENTRY_INSET_MIN, ENTRY_INSET_MAX);
+      radius = parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    let last = "";
+    const unsub = subscribe(() => {
+      const vh = window.innerHeight;
+      const top = section.getBoundingClientRect().top;
+      if (top > vh * 1.5 && last) return; // henüz uzakta
+      const e = smooth((vh - top) / vh); // 0: alt kenarda, 1: ekranı kapladı
+      const value = e >= 1
+        ? ""
+        : `inset(0 ${(inset * (1 - e)).toFixed(1)}px round ${(radius * (ENTRY_RADIUS - (ENTRY_RADIUS - 1) * e)).toFixed(1)}px)`;
+      const key = value || "none";
+      if (key === last) return;
+      last = key;
+      card.style.clipPath = value;
+    });
+    return () => {
+      unsub();
+      window.removeEventListener("resize", measure);
+      card.style.clipPath = "";
+    };
+  }, []);
 
   // Gösterge ilk ölçümden sonra kaysın (ilk yerleşimde kaymasın)
   useEffect(() => {
@@ -118,8 +164,8 @@ export default function Services() {
   const item = items[active];
 
   return (
-    <section id={services.id} className={s.section} aria-labelledby="hizmetler-title">
-      <div className={s.card}>
+    <section ref={sectionRef} id={services.id} className={s.section} aria-labelledby="hizmetler-title">
+      <div ref={cardRef} className={s.card} data-nav-edge="">
         <div className={s.bg} aria-hidden="true">
           {/* Dikey ekranda görsel yüksekliğe göre kaplar: genişliği ≈ 1,5 × yükseklik */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
