@@ -1,5 +1,7 @@
 # 03 — Kamera Sahnesi (açılış)
 
+> **Geçersiz (K-10).** Yerine `13_KameraDizisi.md` geçerli. Bu dosya yalnızca geçmiş kayıt.
+
 ## Malzeme
 
 Claude Motion ile hazırlanmış 3 kare, 1920×1080, aynı kadraj ve ışık, siyah zemin:

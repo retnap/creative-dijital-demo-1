@@ -8,7 +8,7 @@ Ajansın imza işi olacak, yurt dışındaki kreatif ajans siteleri seviyesinde 
 
 ## Ana fikir
 
-Sinema kamerası. Açılışta parçaları havada dağınık duran kamera, kaydırdıkça birleşir (3 kare, en fazla 2–3 kaydırma). Ayrıntı: `03_KameraSahnesi.md`.
+Sinema kamerası. Açılışta parçaları havada dağınık duran kamera, kaydırdıkça birleşir (Kling birleşme videosunun kare dizisi, en fazla 2–3 kaydırma). Ayrıntı: `13_KameraDizisi.md`.
 
 ## Kesin istekler
 

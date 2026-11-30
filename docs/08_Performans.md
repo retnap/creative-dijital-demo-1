@@ -39,7 +39,7 @@ Süre 6–8 sn, ses yok. Hedef: masaüstü < 4 MB, mobil < 1,5 MB. Video bölüm
 
 ## Fontlar
 
-- 4 aile, yalnızca kullanılan ağırlıklar. Değişken fontlar (Syne, Manrope) tek dosya.
+- 4 aile, yalnızca kullanılan ağırlıklar. Değişken fontlar (Archivo, Manrope) tek dosya.
 - Fontlar `font-display: swap`; açılış animasyonu fontları en fazla 1,2 sn bekler.
 - İyileştirme fırsatı: Türkçe alt kümeye indirme (Simge projesindeki K-24 gibi).
 

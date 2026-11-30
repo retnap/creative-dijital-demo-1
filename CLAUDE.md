@@ -13,7 +13,7 @@
 
 Bu, sitenin **ikinci denemesi**. İlk deneme (`~/creative-dijital-site/creative-dijital-site`) kullanıcının içine sinmedi; oradan yalnızca içerik (`site.ts`), altyapı ve güvenlik/performans ayarları alındı. Tasarımı **taşınmaz**, sıfırdan kurulur.
 
-Ana fikir: **sinema kamerası**. Claude Motion ile çizilmiş 3 kare (dağınık → yarı birleşik → birleşik) kaydırdıkça birleşir. Ayrıntılar `docs/03_KameraSahnesi.md`.
+Ana fikir: **sinema kamerası**. Kling AI ile üretilmiş birleşme videosunun kare dizisi kaydırdıkça canvas'a çizilir; parçalar uçup birleşir (K-10). Ayrıntılar `docs/13_KameraDizisi.md`.
 
 Tek sayfa, Türkçe. Veritabanı, admin paneli, üyelik yok. İletişim WhatsApp üzerinden.
 
@@ -32,7 +32,7 @@ Tek sayfa, Türkçe. Veritabanı, admin paneli, üyelik yok. İletişim WhatsApp
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict), **statik çıktı** (`output: "export"` → `out/`)
 - **CSS Modules** + `src/app/globals.css`. Tailwind ya da UI kütüphanesi yok.
 - **Lenis** yumuşak kaydırma + tek `requestAnimationFrame` döngüsü (`src/lib/ticker.ts`)
-- Fontlar self-hosted (Fontsource): Syne, Manrope. Google Fonts CDN yok.
+- Fontlar self-hosted (Fontsource): Archivo, Manrope. Google Fonts CDN yok.
 - Animasyon kütüphanesi (GSAP/Motion vb.) **henüz seçilmedi** (K-04); gerekirse öner, onay al.
 - Barındırma: statik (Hostinger), güvenlik ve önbellek başlıkları `public/.htaccess`.
 
@@ -47,7 +47,7 @@ Tek sayfa, Türkçe. Veritabanı, admin paneli, üyelik yok. İletişim WhatsApp
 
 ## Doküman öncelik sırası
 
-1. CLAUDE.md · 2. docs/12_Kararlar.md · 3. docs/03_KameraSahnesi.md · 4. docs/02_TasarimSistemi.md · 5. docs/04_Icerik.md · 6. diğerleri
+1. CLAUDE.md · 2. docs/12_Kararlar.md · 3. docs/13_KameraDizisi.md · 4. docs/02_TasarimSistemi.md · 5. docs/04_Icerik.md · 6. diğerleri
 
 ## Sırlar
 

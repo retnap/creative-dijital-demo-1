@@ -14,17 +14,38 @@ export const contact = {
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${contact.phoneIntl}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
-// Kamera sahnesi: Claude Motion ile hazırlanan 3 kare (1920×1080, siyah zemin).
-// Kaynak PNG'ler kaynak/kamera/ içinde; siteye WebP kopyaları konur.
+// Kamera sahnesi. Kaynak video kaynak/kamera/ içinde; siteye WebP kareler konur.
 export const camera = {
-  states: [
-    { id: "daginik", label: "Dağınık", src: "/media/kamera/01-daginik.webp", srcMobile: "/media/kamera/01-daginik-960.webp" },
-    { id: "yari", label: "Yarı birleşik", src: "/media/kamera/02-yari-birlesik.webp", srcMobile: "/media/kamera/02-yari-birlesik-960.webp" },
-    { id: "birlesik", label: "Birleşik", src: "/media/kamera/03-birlesik.webp", srcMobile: "/media/kamera/03-birlesik-960.webp" },
-  ],
-  width: 1920,
-  height: 1080,
+  // Kling AI birleşme videosundan kare dizisi (K-10, docs/13_KameraDizisi.md).
+  // 001 = dağınık, son kare = birleşik. Ekran ≤ 860 px ise mobil set.
+  sequence: {
+    desktop: { dir: "/media/kamera-dizi/masaustu/", count: 61, width: 1280, height: 720 },
+    mobile: { dir: "/media/kamera-dizi/mobil/", count: 41, width: 768, height: 432 },
+    mobileQuery: "(max-width: 860px)",
+  },
+  alt: "Lensi, kafesi, monitörü ve bataryası takılı, birleşik bir sinema kamerası",
+
+  headline: "Çekimi de biz yapıyoruz.",
+  lede: "Kimliğin, reklamın, siten ve çekimin tek ekipte. İstanbul ve Aydın.",
+
+  // Kontakt baskısı kenar yazıları (film kenarı)
+  rebate: {
+    roll: "CD-İST 03",
+    city: "İstanbul",
+    frameWord: "Kare",
+  },
 } as const;
+
+/** Dizideki n. karenin adresi (1'den başlar): 001.webp … */
+export const frameSrc = (set: { dir: string }, n: number) => `${set.dir}${String(n).padStart(3, "0")}.webp`;
+
+export const brand = {
+  wordmark: "creative",
+  name: "Creative Dijital İstanbul",
+  cta: "WhatsApp'tan yaz",
+  ctaAria: "WhatsApp'tan Creative Dijital'e yaz",
+  ctaMessage: "Merhaba, sitenizden yazıyorum.",
+};
 
 export const services = {
   intro:

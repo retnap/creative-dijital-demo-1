@@ -1,0 +1,183 @@
+/* Açılış — kontakt baskısı. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
+
+.section {
+  position: relative;
+  height: 250vh;
+  height: 250svh;
+  background: var(--film);
+  color: var(--print);
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/*
+ * Kadraj (16:9). Kameranın merkezi (karede %50,4 / %50) ekranda (50%, --cy) noktasına oturur.
+ * Yatay ekranda cover; dikey ekranda dağınık parçalar genişliğe sığsın diye 152vw.
+ * Canvas bu dikdörtgeni okuyup aynı yere çizer.
+ */
+.poster {
+  --w: max(100vw, 177.78vh);
+  --w: max(100vw, 177.78svh);
+  --cy: 42%;
+  position: absolute;
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  left: calc(50% - var(--w) * 0.504);
+  top: calc(var(--cy) - var(--w) * 0.28125);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+}
+
+.canvas[data-ready] { opacity: 1; }
+
+/* Film kenarı yazıları */
+.rebateTop,
+.rebateBottom {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 500 13px/1 var(--display);
+  font-stretch: 85%;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rebate);
+  pointer-events: none;
+}
+
+.rebateTop { top: 22px; }
+.rebateBottom { bottom: 22px; justify-content: flex-end; }
+
+.mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mark svg {
+  width: 7px;
+  height: 9px;
+  fill: currentColor;
+  align-self: center;
+}
+
+.count { color: var(--print-dim); }
+
+/* Üst çubuk */
+.bar {
+  position: absolute;
+  top: 48px;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 700 26px/1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.logo b { color: var(--orange); font-weight: inherit; }
+.eye { width: 34px; height: auto; color: var(--print); }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid var(--print);
+  border-radius: 999px;
+  font: 600 15px/1 var(--body);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.cta:hover {
+  background: var(--print);
+  color: var(--film);
+}
+
+/* Başlık ve alt cümle: birleşmenin sonunda belirir (JS) */
+.copy {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: end;
+  gap: 32px 48px;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.title {
+  max-width: 18ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(2.75rem, min(7.2vw, 11.5svh), 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34ch;
+  padding-bottom: 0.35em;
+  font: 400 clamp(1rem, 0.6rem + 0.6vw, 1.1875rem)/1.45 var(--body);
+  color: var(--print-dim);
+  text-wrap: pretty;
+}
+
+/* Dikey ekranlar: dağınık kamera genişliğe sığar */
+@media (max-aspect-ratio: 1/1) {
+  .poster {
+    --w: 152vw;
+    --cy: 42%;
+  }
+}
+
+@media (max-width: 860px) {
+  .rebateTop,
+  .rebateBottom { font-size: 11px; }
+  .rebateTop { top: 14px; }
+  .rebateBottom { bottom: 14px; }
+  .bar { top: 34px; }
+  .logo { font-size: 22px; gap: 8px; }
+  .eye { width: 28px; }
+  .cta { padding: 0 16px; font-size: 14px; }
+  .copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    bottom: 48px;
+  }
+  .title { font-size: clamp(2.6rem, 12.5vw, 4.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section { height: 100vh; height: 100svh; }
+  .copy { opacity: 1; }
+}

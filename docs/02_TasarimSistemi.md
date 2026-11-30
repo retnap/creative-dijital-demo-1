@@ -6,7 +6,7 @@
 
 - **Marka turuncusu** `#ee7432` (logodaki ton `#f5965a`). Logo göz simgesi `src/components/Logo.tsx`.
 - **Zemin:** kamera kareleri neredeyse siyah (`#050505`) zeminde çekildi. Açılış bölümü bu tona birebir oturmalı; kenarda ton farkı ya da çizgi görünmemeli.
-- Fontlar şimdilik Syne (başlık) + Manrope (metin), self-hosted. Değişebilir (K-03), ama en fazla 2–3 aile.
+- Fontlar Archivo (başlık, K-06) + Manrope (metin), self-hosted. Değişebilir (K-03), ama en fazla 2–3 aile.
 
 ## Yön (öneri, onay bekliyor)
 

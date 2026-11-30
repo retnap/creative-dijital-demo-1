@@ -5,15 +5,20 @@ Yeni karar → bir sonraki K-numarasıyla. Değişen karar silinmez, "değişti 
 | No | Karar | Tarih |
 |---|---|---|
 | K-01 | v2 sıfırdan; ilk denemenin bölüm tasarımları taşınmaz, yalnızca içerik ve altyapı (Next.js statik, Lenis, ticker, `.htaccess`) | 2026-11-30 |
-| K-02 | Açılış: Claude Motion'ın 3 kamera karesiyle kaydırmaya bağlı birleşme, en fazla 2–3 kaydırma. WebGL/3D model yok | 2026-11-30 |
+| K-02 | Açılış: Claude Motion'ın 3 kamera karesiyle kaydırmaya bağlı birleşme, en fazla 2–3 kaydırma. WebGL/3D model yok. Malzeme değişti → K-10 | 2026-11-30 |
 | K-03 | Tasarım sistemi (renk, font, ölçek) impeccable + frontend-design ile ilk oturumda yeniden belirlenecek. Sabit: turuncu `#ee7432`, logo | 2026-11-30 |
 | K-04 | Animasyon kütüphanesi seçilmedi; önce saf CSS/JS + `ticker.ts`. Gerekirse öner, onay al | 2026-11-30 |
+| K-05 | Görsel yön: **kontakt baskısı**. Film kenarı yazıları (makara kodu, kare oku, İstanbul saati), alt kenarda kare numaraları 01–03 ve "Kare n / 3"; turuncu yağlı kalem halkası seçilen kareyi (birleşik kamera) işaretler. Zemin `#050505` (karelerle birebir), baskı beyazı `#e9e7e3`. Turuncu yalnızca halka ve etkin kare numarasında. K-03'ü tamamlar. Halka ve 01–03 numaraları değişti → K-10 | 2026-11-30 |
+| K-06 | Başlık fontu **Archivo** (değişken, genişlik eksenli; başlıkta %72 genişlik, 800 ağırlık). Syne kaldırıldı. Metin fontu Manrope (değişmedi) | 2026-11-30 |
+| K-07 | Açılış alt cümlesi: "Kimliğin, reklamın, siten ve çekimin tek ekipte. İstanbul ve Aydın." Başlık için üç seçenek `site.ts` → `camera.headlines`: "Kendi kameramızla çekiyoruz.", "Çekimi de biz yapıyoruz.", "Çekimi dışarıya vermiyoruz." Şimdilik "Çekimi de biz yapıyoruz." (öneri); **kesin seçim kullanıcıda**. Değişti → K-10 | 2026-11-30 |
+| K-08 | Kamera sahnesi: 240svh yapışkan alan, kare geçişleri 0,20–0,38 ve 0,52–0,70, halka 0,76–0,93 aralığında çizilir. Halka karelerle aynı 1920×1080 katmanda durur (kameradan kayamaz). Sahne kameranın merkezinden yaklaşır: masaüstünde 1,06, dikey ekranlarda 1,22. "Hareketi azalt"ta doğrudan son hal. Değişti → K-10 | 2026-11-30 |
+| K-09 | impeccable: tasarım hook'u açık; `buildPath: "code"` (görsel üretimi yok, doğrudan kodla) | 2026-11-30 |
+| K-10 | Kamera sahnesi yeniden: slayt (3 fotoğraf arası geçiş) ve turuncu kalem halkası **iptal**. Kling AI birleşme videosunun kare dizisi (`public/media/kamera-dizi/`: masaüstü 61 kare 1280×720, mobil ≤ 860 px 41 kare 768×432) 250svh yapışkan sahnede tek `<canvas>`'a çizilir; birleşme ilerlemenin ilk %85'inde biter, geri kaydırınca ters oynar. Kontakt baskısı yönü (film kenarı, kare oku, "Kare n / toplam"), Archivo ve WhatsApp butonu kalır; 01–03 kare numaraları kalkar. Başlık kesin: **"Çekimi de biz yapıyoruz."** (son %20'de belirir). Hareketi azalt: doğrudan son kare + metin. `03_KameraSahnesi.md` yerine `13_KameraDizisi.md` geçerli | 2026-11-30 |
 
 ## Açık sorular (kullanıcıya sor)
 
 1. Kamera sahnesinden sonra hangi bölümler? (ör. hizmetler, işler, yorumlar, kurucu, iletişim)
-2. Açılış metni ne olacak?
-3. Hazır iş örnekleri/portfolyo var mı?
+2. Hazır iş örnekleri/portfolyo var mı?
 
 ## Ertelenenler (ilk denemeden devreden)
 

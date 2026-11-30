@@ -3,7 +3,7 @@
 ## Genel
 
 - Basit tut; zekice kod yerine okunur kod.
-- Yeni bağımlılık eklemeden önce sor. Şu an üretim bağımlılıkları: next, react, react-dom, lenis, fontsource paketleri (Syne, Manrope).
+- Yeni bağımlılık eklemeden önce sor. Şu an üretim bağımlılıkları: next, react, react-dom, lenis, fontsource paketleri (Archivo, Manrope).
 - Ölü kod, kullanılmayan CSS sınıfı, `console.log` bırakılmaz.
 
 ## TypeScript
