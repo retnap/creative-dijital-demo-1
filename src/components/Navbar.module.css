@@ -1,0 +1,182 @@
+/*
+ * Sabit üst menü (K-12). İki hal:
+ * - şeffaf (kamera sahnesi): ince buzlu cam, baskı beyazı metin. 02'deki "glassmorphism yapma"
+ *   kuralı yalnızca bu hal için esnetildi.
+ * - beyaz (Hizmetler ve sonrası): beyaz zemin, koyu metin, ofsetli yumuşak gölge.
+ * Kamera sahnesindeki film kenarı yazıları üstte 22 px'te (mobil 14 px); kapsül onların altında başlar.
+ */
+.nav {
+  --fg: var(--print);
+  --bg: rgba(233, 231, 227, 0.07);
+  --edge: rgba(233, 231, 227, 0.18);
+  --shadow: 0 10px 30px -18px rgba(5, 5, 5, 0);
+  --inner: var(--film);
+  --cta-bg: var(--print);
+  --cta-fg: var(--film);
+  --cta-hover: #fff;
+  --hover: rgba(233, 231, 227, 0.12);
+  --panel-bg: rgba(12, 12, 12, 0.72);
+  --t: 0.6s var(--ease);
+
+  position: fixed;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--pad);
+  pointer-events: none;
+}
+
+.nav[data-solid="true"] {
+  --fg: var(--film);
+  --bg: #fff;
+  --edge: rgba(255, 255, 255, 0);
+  --shadow: 0 12px 32px -16px rgba(5, 5, 5, 0.35);
+  --inner: #fff;
+  --cta-bg: var(--film);
+  --cta-fg: #fff;
+  --cta-hover: #2a2826;
+  --hover: rgba(5, 5, 5, 0.06);
+  --panel-bg: #fff;
+}
+
+/* Kapsül ve panel aynı genişlikte (ızgara öğeleri esner) */
+.inner {
+  display: grid;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.capsule {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  transition: background-color var(--t), color var(--t), border-color var(--t), box-shadow var(--t);
+}
+
+.home {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.eye { width: 36px; height: auto; color: currentColor; }
+.eyeInner { fill: var(--inner); transition: fill var(--t); }
+
+.rule {
+  width: 1px;
+  height: 22px;
+  margin: 0 10px 0 8px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.links {
+  display: flex;
+  gap: 2px;
+  margin-right: 18px;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 500 15px/1 var(--body);
+  transition: background-color 0.3s var(--ease);
+}
+
+.links a:hover { background: var(--hover); }
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  margin-right: auto;
+  border-radius: 999px;
+  font: 600 15px/1 var(--body);
+  color: inherit;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font: 600 15px/1 var(--body);
+  white-space: nowrap;
+  transition: background-color var(--t), color var(--t);
+}
+
+.cta:hover { background: var(--cta-hover); }
+
+.panel { display: none; }
+
+/* Mobil: simge + "menü." + WhatsApp; bağlantılar açılır panelde */
+@media (max-width: 640px) {
+  .nav { top: 32px; }
+  .capsule { height: 56px; padding: 0 5px 0 8px; }
+  .rule { margin: 0 4px 0 4px; }
+  .links { display: none; }
+  .menuBtn { display: inline-flex; }
+  .cta { height: 44px; padding: 0 18px; font-size: 14px; }
+
+  .panel {
+    display: block;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 26px;
+    background: var(--panel-bg);
+    box-shadow: var(--shadow);
+    color: var(--fg);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0) scale(0.98);
+    transform-origin: 50% 0;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.45s,
+      background-color var(--t), color var(--t);
+  }
+
+  .panel[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s,
+      background-color var(--t), color var(--t);
+  }
+
+  .panel ul { list-style: none; }
+
+  .panel a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 18px;
+    font: 700 24px/1 var(--display);
+    font-stretch: 80%;
+    letter-spacing: -0.01em;
+  }
+
+  .panel a:hover { background: var(--hover); }
+}

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { brand, camera, frameSrc, whatsappLink } from "@/content/site";
-import { Eye } from "@/components/Logo";
+import { camera, frameSrc } from "@/content/site";
 import { useIstanbulTime } from "@/lib/useIstanbulTime";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import s from "./CameraScroll.module.css";
@@ -22,7 +21,7 @@ const PATCH = [0.85, 0.9, 0.15, 0.1] as const;
 
 /** Zaman çizelgesi (animasyon ilerlemesi a: 0–1, örtülme hariç) */
 const FADE_IN = 0.05;   // fotoğraf → canvas
-const COPY_OUT = 0.06;  // başlık, alt cümle, buton söner
+const COPY_OUT = 0.06;  // başlık ve alt cümle söner
 const SPLIT_END = 0.92; // dağılma biter, kalan kısımda son kare durur
 
 /** Kareleri kabadan inceye sırala; birleşik uçtan (n-1) başla. */
@@ -41,7 +40,6 @@ export default function CameraScroll() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
   const time = useIstanbulTime();
 
   useEffect(() => {
@@ -50,9 +48,8 @@ export default function CameraScroll() {
     const canvas = canvasRef.current;
     const poster = posterRef.current;
     const copy = copyRef.current;
-    const cta = ctaRef.current;
     const ctx = canvas?.getContext("2d", { alpha: false });
-    if (!el || !scene || !canvas || !poster || !copy || !cta || !ctx) return;
+    if (!el || !scene || !canvas || !poster || !copy || !ctx) return;
     const isMobile = window.matchMedia(mobileQuery).matches;
     const set: FrameSet = isMobile ? mobile : desktop;
     const n = set.count;
@@ -169,10 +166,7 @@ export default function CameraScroll() {
       canvas.style.opacity = drawn < 0 ? "0" : String(fade);
       copy.style.opacity = String(o);
       copy.style.transform = `translate3d(0, ${(o - 1) * 24}px, 0)`;
-      cta.style.opacity = String(o);
-      const hidden = o < 0.01 ? "hidden" : "";
-      copy.style.visibility = hidden;
-      cta.style.visibility = hidden;
+      copy.style.visibility = o < 0.01 ? "hidden" : "";
       // Örtülürken sahne hafifçe geri çekilir ve kararır
       scene.style.transform = cover ? `translate3d(0, ${-cover * 12}vh, 0)` : "";
       scene.style.opacity = cover ? String(1 - cover * 0.6) : "";
@@ -212,16 +206,6 @@ export default function CameraScroll() {
           </span>
           <span>{camera.rebate.city} {time}</span>
         </div>
-
-        <header className={s.bar}>
-          <a href="#" className={s.logo} aria-label={brand.name}>
-            <Eye className={s.eye} inner="#050505" />
-            <span>{brand.wordmark}<b>.</b></span>
-          </a>
-          <a ref={ctaRef} className={s.cta} href={whatsappLink(brand.ctaMessage)} target="_blank" rel="noopener" aria-label={brand.ctaAria}>
-            {brand.cta}
-          </a>
-        </header>
 
         <div ref={copyRef} className={s.copy}>
           <h1 id="hero-title" className={s.title}>{camera.headline}</h1>

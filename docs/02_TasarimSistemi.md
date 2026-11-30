@@ -17,6 +17,7 @@
 ## Yapma
 
 - Mor/mavi degrade, glassmorphism, neon parıltı, "glow" gölgeler
+  - İstisna (K-12): navbar kapsülünün kamera sahnesindeki **şeffaf hali** ince buzlu cam olabilir. Başka hiçbir yerde cam/bulanıklık efekti yok.
 - Üç eşit sütunlu ikonlu hizmet kartları, stok "el sıkışan iş insanları"
 - Emoji ikon, yapay zekâ ile üretilmiş insan yüzü
 - "Dijital dünyada fark yaratın", "360° çözümler" gibi içi boş sloganlar

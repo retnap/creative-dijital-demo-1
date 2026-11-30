@@ -1,0 +1,220 @@
+/*
+ * Hizmetler (K-12). Baskı kâğıdı zeminde yuvarlak köşeli büyük kart; içinde sabah puslu tepeler.
+ * Görselin üstü açık gökyüzü: metin koyu. Alt kısım puslu bir örtüyle açılır ki açıklama ve
+ * sekmeler yeşilin üstünde okunsun.
+ * Kamera sahnesinin üstüne kayar: relative + z-index + opak zemin şart (bkz. CameraScroll.module.css).
+ */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: var(--frame);
+  background: var(--print);
+  color: var(--film);
+}
+
+.card {
+  /* Ortadaki kartın genişliği; yükseklik 4:5. Hem genişliğe hem yüksekliğe göre küçülür. */
+  --cw: clamp(190px, min(22vw, 26svh), 330px);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100svh - 2 * var(--frame));
+  padding: clamp(104px, 13svh, 128px) 16px clamp(14px, 2.6svh, 26px);
+  border-radius: var(--radius);
+  overflow: clip;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+/* Pus örtüsü: üstte çok hafif, altta belirgin (zemin rengi baskı beyazı) */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(233, 231, 227, 0.18) 0%,
+    rgba(233, 231, 227, 0) 34%,
+    rgba(233, 231, 227, 0) 52%,
+    rgba(233, 231, 227, 0.58) 76%,
+    rgba(233, 231, 227, 0.82) 100%
+  );
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.label {
+  font: 500 15px/1.2 var(--body);
+  color: rgba(5, 5, 5, 0.62);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: clamp(2.5rem, min(5.6vw, 7.6svh), 5rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+/* Üst üste binmiş kartlar */
+.stack {
+  --drag: 0px;
+  position: relative;
+  width: calc(var(--cw) * 2.1);
+  max-width: 100%;
+  height: calc(var(--cw) * 1.25);
+  margin-top: clamp(28px, 4.5svh, 48px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  translate: var(--drag) 0;
+  transition: translate 0.5s var(--ease);
+}
+
+.stack[data-dragging] { transition: none; }
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--cw) / 2);
+  width: var(--cw);
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #c9cbbf;
+  box-shadow: 0 26px 48px -26px rgba(5, 5, 5, 0.55);
+  transition: transform 0.75s var(--ease), opacity 0.5s var(--ease);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Arkadaki kartlar: hafif soluk (örtü opaklığıyla, filtre yok) */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(233, 231, 227, 0.22);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.photo[data-slot="0"] { z-index: 3; }
+.photo[data-slot="-1"],
+.photo[data-slot="1"] { z-index: 2; cursor: pointer; }
+.photo[data-slot="-1"]::after,
+.photo[data-slot="1"]::after { opacity: 1; }
+
+.photo[data-slot="-1"] { transform: translate3d(-48%, 4%, 0) rotate(-7deg) scale(0.84); }
+.photo[data-slot="1"] { transform: translate3d(48%, 4%, 0) rotate(7deg) scale(0.84); }
+.photo[data-slot="-2"] { transform: translate3d(-86%, 8%, 0) rotate(-12deg) scale(0.7); opacity: 0; }
+.photo[data-slot="2"] { transform: translate3d(86%, 8%, 0) rotate(12deg) scale(0.7); opacity: 0; }
+.photo[data-slot="-3"] { transform: translate3d(0, 10%, 0) scale(0.6); opacity: 0; }
+
+.desc {
+  --lines: 3; /* en uzun açıklamaya yer: sekme değişince başlık zıplamasın */
+  max-width: 48ch;
+  min-height: calc(var(--lines) * 1.5em);
+  margin-top: clamp(24px, 3.6svh, 40px);
+  font: 500 clamp(1rem, 0.92rem + 0.25vw, 1.125rem)/1.5 var(--body);
+  color: rgba(5, 5, 5, 0.78);
+  text-wrap: pretty;
+  animation: descIn 0.6s var(--ease) both;
+}
+
+@keyframes descIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+}
+
+/* Sekme çubuğu: beyaz hap, etkin sekmenin arkasında kayan koyu hap */
+.tabs {
+  justify-self: center;
+  max-width: 100%;
+  margin-top: clamp(20px, 3svh, 32px);
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 14px 30px -20px rgba(5, 5, 5, 0.4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.list {
+  position: relative;
+  display: flex;
+  width: max-content;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--film);
+}
+
+.indicator[data-ready] {
+  transition: transform 0.55s var(--ease), width 0.55s var(--ease);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 500 15px/1 var(--body);
+  color: rgba(5, 5, 5, 0.6);
+  white-space: nowrap;
+  transition: color 0.4s var(--ease);
+}
+
+.tab:hover { color: var(--film); }
+.tab[aria-selected="true"] { color: #fff; }
+.tab:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 860px) {
+  .card {
+    --cw: clamp(180px, min(56vw, 34svh), 300px);
+    padding: 108px 12px 14px;
+  }
+  .bg img { object-position: 58% 50%; }
+  .title { font-size: clamp(2.4rem, 11.5vw, 3.75rem); }
+  .stack { width: 100%; }
+  .photo[data-slot="-1"] { transform: translate3d(-44%, 5%, 0) rotate(-6deg) scale(0.82); }
+  .photo[data-slot="1"] { transform: translate3d(44%, 5%, 0) rotate(6deg) scale(0.82); }
+  .desc { --lines: 5; max-width: 34ch; }
+  .tab { padding: 0 16px; font-size: 14px; }
+}

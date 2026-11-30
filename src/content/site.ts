@@ -50,17 +50,67 @@ export const brand = {
   ctaMessage: "Merhaba, sitenizden yazıyorum.",
 };
 
+// Sabit üst menü (Navbar.tsx). solidFrom: bu bölüme gelince kapsül beyaza döner (K-12).
+export const nav = {
+  aria: "Ana menü",
+  homeHref: "#top",
+  solidFrom: "hizmetler",
+  links: [
+    { label: "Hizmetler", href: "#hizmetler" },
+    { label: "İşler", href: "#isler" },
+    { label: "Hakkımızda", href: "#hakkimizda" },
+  ],
+  menu: "menü.",
+  close: "kapat.",
+};
+
+// Hizmetler bölümü (Services.tsx, K-12).
+// Kart görselleri GEÇİCİ: Pexels lisanslı fotoğraflar, gerçek iş örnekleriyle değiştirilecek (docs/04_Icerik.md).
 export const services = {
+  id: "hizmetler",
+  label: "Hizmetler",
+  title: ["Fikirden yayına", "aynı ekip."],
+  tabsAria: "Hizmetler",
+  background: {
+    desktop: "/media/hizmetler/arka-plan.webp",
+    mobile: "/media/hizmetler/arka-plan-960.webp",
+    width: 1920,
+    height: 1272,
+  },
   intro:
     "İstanbul ve Aydın'dan; yerel işletmelerden kurumsal markalara kadar, markaları tek tek hizmetlerle değil, birbirine bağlı bir sistemle büyütüyoruz.",
   items: [
-    { title: "Kurumsal Kimlik", shape: "bars", text: "Logodan renk paletine, tipografiden kartvizite; markanın her yerde aynı sesle konuşmasını sağlayan görsel bir sistem kuruyoruz." },
-    { title: "Sosyal Medya Yönetimi", shape: "triangle", text: "İçerik planı, tasarım, Reels ve topluluk yönetimi. Takipçiyi değil, markayı hatırlayan bir kitle büyütüyoruz." },
-    { title: "Meta & Google Reklam", shape: "circle", text: "Instagram, Facebook ve Google'da hedefli kampanyalar. Bütçeyi gösterime değil; mesaja, aramaya ve satışa dönüştürüyoruz." },
-    { title: "Web Tasarım & SEO", shape: "square", text: "Hızlı açılan, mobilde kusursuz, Google'da bulunan siteler. Tasarımı da altyapıyı da aynı ekip kuruyor." },
-    { title: "E-Ticaret", shape: "hex", text: "Mağaza kurulumu, ürün içerikleri ve satış kampanyaları. Sepete ekleme ile ödeme arasındaki her adımı sadeleştiriyoruz." },
-    { title: "Fotoğraf & Video Prodüksiyon", shape: "diamond", text: "Ürün çekimi, tanıtım filmi, sosyal medya videoları. Fikri kâğıttan kadraja kendi ekibimizle taşıyoruz." },
-  ] as const,
+    {
+      title: "Kurumsal Kimlik", tab: "Kimlik", shape: "bars",
+      text: "Logodan renk paletine, tipografiden kartvizite; markanın her yerde aynı sesle konuşmasını sağlayan görsel bir sistem kuruyoruz.",
+      image: { src: "/media/hizmetler/kurumsal-kimlik.webp", small: "/media/hizmetler/kurumsal-kimlik-400.webp", alt: "Gri zeminde renk örnekleri, not kartları ve marka stratejisi panosu" },
+    },
+    {
+      title: "Sosyal Medya Yönetimi", tab: "Sosyal Medya", shape: "triangle",
+      text: "İçerik planı, tasarım, Reels ve topluluk yönetimi. Takipçiyi değil, markayı hatırlayan bir kitle büyütüyoruz.",
+      image: { src: "/media/hizmetler/sosyal-medya.webp", small: "/media/hizmetler/sosyal-medya-400.webp", alt: "Sabitleyicideki telefonla kendini çeken bir içerik üreticisi" },
+    },
+    {
+      title: "Meta & Google Reklam", tab: "Reklam", shape: "circle",
+      text: "Instagram, Facebook ve Google'da hedefli kampanyalar. Bütçeyi gösterime değil; mesaja, aramaya ve satışa dönüştürüyoruz.",
+      image: { src: "/media/hizmetler/reklam.webp", small: "/media/hizmetler/reklam-400.webp", alt: "Masa başında telefonda sosyal medya akışına bakan biri" },
+    },
+    {
+      title: "Web Tasarım & SEO", tab: "Web & SEO", shape: "square",
+      text: "Hızlı açılan, mobilde kusursuz, Google'da bulunan siteler. Tasarımı da altyapıyı da aynı ekip kuruyor.",
+      image: { src: "/media/hizmetler/web-tasarim.webp", small: "/media/hizmetler/web-tasarim-400.webp", alt: "Dizüstü bilgisayar ve grafik tabletle tasarım yapan biri" },
+    },
+    {
+      title: "E-Ticaret", tab: "E-Ticaret", shape: "hex",
+      text: "Mağaza kurulumu, ürün içerikleri ve satış kampanyaları. Sepete ekleme ile ödeme arasındaki her adımı sadeleştiriyoruz.",
+      image: { src: "/media/hizmetler/e-ticaret.webp", small: "/media/hizmetler/e-ticaret-400.webp", alt: "Kucağında gönderime hazır kargo kutuları taşıyan bir kadın" },
+    },
+    {
+      title: "Fotoğraf & Video Prodüksiyon", tab: "Prodüksiyon", shape: "diamond",
+      text: "Ürün çekimi, tanıtım filmi, sosyal medya videoları. Fikri kâğıttan kadraja kendi ekibimizle taşıyoruz.",
+      image: { src: "/media/hizmetler/produksiyon.webp", small: "/media/hizmetler/produksiyon-400.webp", alt: "Çekim setinde monitöründe sahne görünen bir kamera" },
+    },
+  ],
 };
 
 // Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul)
@@ -74,11 +124,6 @@ export const testimonials = [
   { quote: "Kısa süre önce tanışmamıza rağmen uzun bir yol kat ettik. Özellikle çekim konusunda çok başarılılar.", name: "Taha Soydan", role: "Diş Hekimi" },
   { quote: "Creative ile uzun yıllardır çalışıyoruz. Her zaman proaktif yaklaşımlarıyla bizi memnun ettiler. Teşekkür ederiz.", name: "Onur Kulahcıoğlu", role: "Turizm" },
 ];
-
-// Geçici bölüm: kamera geçişini görmek için. TempSection ile birlikte silinecek.
-export const tempSection = {
-  title: "Hizmetler — geçici",
-};
 
 export const founder = {
   name: "Derin Yarımca",

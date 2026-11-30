@@ -86,44 +86,7 @@
 
 .count { color: var(--print-dim); }
 
-/* Üst çubuk */
-.bar {
-  position: absolute;
-  top: 48px;
-  left: var(--pad);
-  right: var(--pad);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font: 700 26px/1 var(--display);
-  letter-spacing: -0.02em;
-}
-
-.logo b { color: var(--orange); font-weight: inherit; }
-.eye { width: 34px; height: auto; color: var(--print); }
-
-.cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 22px;
-  border: 1.5px solid var(--print);
-  border-radius: 999px;
-  font: 600 15px/1 var(--body);
-  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-.cta:hover {
-  background: var(--print);
-  color: var(--film);
-}
+/* Logo ve WhatsApp butonu sabit menüde (Navbar.tsx, K-12) */
 
 /* Başlık ve alt cümle: açılışta görünür, kaydırma başlayınca söner (JS) */
 .copy {
@@ -170,10 +133,6 @@
   .rebateBottom { font-size: 11px; }
   .rebateTop { top: 14px; }
   .rebateBottom { bottom: 14px; }
-  .bar { top: 34px; }
-  .logo { font-size: 22px; gap: 8px; }
-  .eye { width: 28px; }
-  .cta { padding: 0 16px; font-size: 14px; }
   .copy {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
