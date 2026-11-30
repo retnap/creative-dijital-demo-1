@@ -5,8 +5,8 @@ import { services } from "@/content/site";
 import s from "./Services.module.css";
 
 /*
- * Hizmetler (K-12). Yuvarlak köşeli büyük kart, içinde sabah puslu tepeler. Ortada başlık,
- * üst üste binmiş üç kart (etkin hizmet önde, komşuları arkada ve eğik), açıklama, sekme çubuğu.
+ * Hizmetler (K-12, K-13). Yuvarlak köşeli büyük kart, içinde sisli tepeler: başlık gökyüzünde,
+ * kartlar sisli ortada. Üst üste binmiş üç kart (etkin önde, komşular arkada ve eğik), açıklama, sekmeler.
  * Bütün kartlar aynı anda DOM'da; konumu (etkin olana uzaklığı) data-slot ile CSS'ten gelir,
  * sekme değişince transform geçişiyle kayarlar. Mobilde kartlar parmakla kaydırılır.
  * Kamera sahnesinin son 100svh'ında onun üstüne kayar: relative + z-index + opak zemin şart.
@@ -120,18 +120,20 @@ export default function Services() {
   return (
     <section id={services.id} className={s.section} aria-labelledby="hizmetler-title">
       <div className={s.card}>
-        <picture className={s.bg} aria-hidden="true">
-          <source media="(max-width: 860px)" srcSet={services.background.mobile} />
+        <div className={s.bg} aria-hidden="true">
+          {/* Dikey ekranda görsel yüksekliğe göre kaplar: genişliği ≈ 1,5 × yükseklik */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={services.background.desktop}
+            src={services.background.src}
+            srcSet={services.background.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ")}
+            sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             width={services.background.width}
             height={services.background.height}
             alt=""
             loading="lazy"
             decoding="async"
           />
-        </picture>
+        </div>
 
         <div className={s.body}>
           <p className={s.label}>{services.label}</p>

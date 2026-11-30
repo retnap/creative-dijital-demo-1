@@ -1,7 +1,8 @@
 /*
- * Hizmetler (K-12). Baskı kâğıdı zeminde yuvarlak köşeli büyük kart; içinde sabah puslu tepeler.
- * Görselin üstü açık gökyüzü: metin koyu. Alt kısım puslu bir örtüyle açılır ki açıklama ve
- * sekmeler yeşilin üstünde okunsun.
+ * Hizmetler (K-12, K-13). Baskı kâğıdı zeminde yuvarlak köşeli büyük kart; içinde sisli tepeler.
+ * Görsel üstten hizalanır: başlık gökyüzüne (görselin üst ~%34'ü), kartlar sisli ortaya oturur.
+ * Kart yığını aşağı itilir (margin-top: auto); başlık ile kartlar arasında sırt görünür.
+ * Alt kısım puslu bir örtüyle açılır ki açıklama ve sekmeler okunsun.
  * Kamera sahnesinin üstüne kayar: relative + z-index + opak zemin şart (bkz. CameraScroll.module.css).
  */
 .section {
@@ -14,7 +15,7 @@
 
 .card {
   /* Ortadaki kartın genişliği; yükseklik 4:5. Hem genişliğe hem yüksekliğe göre küçülür. */
-  --cw: clamp(190px, min(22vw, 26svh), 330px);
+  --cw: clamp(170px, min(20vw, 21svh), 300px);
 
   position: relative;
   isolation: isolate;
@@ -37,7 +38,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 62%;
+  object-position: 50% 0%;
 }
 
 /* Pus örtüsü: üstte çok hafif, altta belirgin (zemin rengi baskı beyazı) */
@@ -59,7 +60,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
 }
 
@@ -75,19 +75,20 @@
   font-family: var(--display);
   font-weight: 700;
   font-stretch: 78%;
+  margin-bottom: clamp(28px, 6svh, 72px); /* kartlarla arasındaki en az boşluk */
   font-size: clamp(2.5rem, min(5.6vw, 7.6svh), 5rem);
   line-height: 0.94;
   letter-spacing: -0.02em;
 }
 
-/* Üst üste binmiş kartlar */
+/* Üst üste binmiş kartlar: kalan boşluğun altına, sisli banda itilir */
 .stack {
   --drag: 0px;
   position: relative;
   width: calc(var(--cw) * 2.1);
   max-width: 100%;
   height: calc(var(--cw) * 1.25);
-  margin-top: clamp(28px, 4.5svh, 48px);
+  margin-top: auto;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -143,7 +144,7 @@
   --lines: 3; /* en uzun açıklamaya yer: sekme değişince başlık zıplamasın */
   max-width: 48ch;
   min-height: calc(var(--lines) * 1.5em);
-  margin-top: clamp(24px, 3.6svh, 40px);
+  margin-top: clamp(16px, 2.6svh, 28px);
   font: 500 clamp(1rem, 0.92rem + 0.25vw, 1.125rem)/1.5 var(--body);
   color: rgba(5, 5, 5, 0.78);
   text-wrap: pretty;
@@ -158,7 +159,7 @@
 .tabs {
   justify-self: center;
   max-width: 100%;
-  margin-top: clamp(20px, 3svh, 32px);
+  margin-top: clamp(16px, 2.2svh, 24px);
   padding: 6px;
   border-radius: 999px;
   background: #fff;

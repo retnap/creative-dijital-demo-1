@@ -1,16 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { camera, frameSrc } from "@/content/site";
-import { useIstanbulTime } from "@/lib/useIstanbulTime";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import s from "./CameraScroll.module.css";
 
 /*
- * Açılış: kontakt baskısı. Sayfa birleşik kamerayla açılır (net fotoğraf, .poster);
- * kaydırınca Kling dizisi ters oynar ve parçalar dağılır (K-11). Kadraj CSS'te:
+ * Açılış. Sayfa birleşik kamerayla açılır (net fotoğraf, .poster); kaydırınca Kling dizisi
+ * ters oynar ve parçalar dağılır (K-11). Kaydırma üç eşit aşamaya bölünür, her aşamada
+ * camera.steps'ten başlık ve açıklama değişir (K-13). Kadraj CSS'te:
  * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer. Sahnenin son 100svh'ında
  * alttaki bölüm sabit sahnenin üstüne kayar (bkz. .section margin-bottom).
- * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11)
+ * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13)
  */
 
 const { desktop, mobile, mobileQuery } = camera.sequence;
@@ -21,7 +21,7 @@ const PATCH = [0.85, 0.9, 0.15, 0.1] as const;
 
 /** Zaman çizelgesi (animasyon ilerlemesi a: 0–1, örtülme hariç) */
 const FADE_IN = 0.05;   // fotoğraf → canvas
-const COPY_OUT = 0.06;  // başlık ve alt cümle söner
+const STEPS = camera.steps.length; // metin aşamaları: ilerleme eşit dilimlere bölünür
 const SPLIT_END = 0.92; // dağılma biter, kalan kısımda son kare durur
 
 /** Kareleri kabadan inceye sırala; birleşik uçtan (n-1) başla. */
@@ -40,7 +40,6 @@ export default function CameraScroll() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const time = useIstanbulTime();
 
   useEffect(() => {
     const el = section.current;
@@ -54,8 +53,7 @@ export default function CameraScroll() {
     const set: FrameSet = isMobile ? mobile : desktop;
     const n = set.count;
     const frames: (HTMLImageElement | null)[] = new Array(n).fill(null);
-    const counters = el.querySelectorAll<HTMLElement>("[data-frame]");
-    el.querySelectorAll<HTMLElement>("[data-total]").forEach((t) => { t.textContent = String(n); });
+    const steps = Array.from(copy.children) as HTMLElement[];
     if (prefersReducedMotion()) return; // Hareketi azalt: CSS'teki fotoğraf + metin yeter
 
     let drawn = -1;       // canvas'ta çizili kare
@@ -99,9 +97,6 @@ export default function CameraScroll() {
       const [px, py, pw, ph] = PATCH;
       ctx.fillRect(x + px * w, y + py * h, pw * w, ph * h);
       drawn = i;
-      // Kenar baskısı kaydırmayla ileri sayar: birleşik = 1
-      const label = String(n - want);
-      counters.forEach((t) => { t.textContent = label; });
     };
 
     const load = (i: number) =>
@@ -143,6 +138,7 @@ export default function CameraScroll() {
     window.addEventListener("resize", onResize);
 
     let last = "";
+    let step = 0;
     const unsub = subscribe(() => {
       if (!visible) return;
       const vh = window.innerHeight;
@@ -158,15 +154,18 @@ export default function CameraScroll() {
       if (Math.abs(target - current) < 0.02) current = target;
       draw(Math.round(current));
 
+      // Metin aşaması: yalnızca değişince DOM'a yazılır; geçiş CSS'te (söner / aşağıdan gelir)
+      const nextStep = Math.min(STEPS - 1, Math.floor(a * STEPS));
+      if (nextStep !== step) {
+        step = nextStep;
+        steps.forEach((node, i) => { node.dataset.active = String(i === step); });
+      }
+
       const fade = smooth(a / FADE_IN);
-      const o = 1 - smooth(a / COPY_OUT);
-      const key = `${drawn >= 0}|${fade}|${o}|${cover}`;
+      const key = `${drawn >= 0}|${fade}|${cover}`;
       if (key === last) return;
       last = key;
       canvas.style.opacity = drawn < 0 ? "0" : String(fade);
-      copy.style.opacity = String(o);
-      copy.style.transform = `translate3d(0, ${(o - 1) * 24}px, 0)`;
-      copy.style.visibility = o < 0.01 ? "hidden" : "";
       // Örtülürken sahne hafifçe geri çekilir ve kararır
       scene.style.transform = cover ? `translate3d(0, ${-cover * 12}vh, 0)` : "";
       scene.style.opacity = cover ? String(1 - cover * 0.6) : "";
@@ -198,24 +197,17 @@ export default function CameraScroll() {
         </picture>
         <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />
 
-        <div className={s.rebateTop} aria-hidden="true">
-          <span>{camera.rebate.roll}</span>
-          <span className={s.mark}>
-            <svg viewBox="0 0 8 10"><path d="M0 0L8 5L0 10Z" /></svg>
-            <span><span data-frame>1</span>A</span>
-          </span>
-          <span>{camera.rebate.city} {time}</span>
-        </div>
-
         <div ref={copyRef} className={s.copy}>
-          <h1 id="hero-title" className={s.title}>{camera.headline}</h1>
-          <p className={s.lede}>{camera.lede}</p>
-        </div>
-
-        <div className={s.rebateBottom} aria-hidden="true">
-          <span className={s.count}>
-            {camera.rebate.frameWord} <span data-frame>1</span> / <span data-total>{desktop.count}</span>
-          </span>
+          {camera.steps.map((st, i) => (
+            <div key={st.title} className={s.step} data-active={i === 0}>
+              {i === 0 ? (
+                <h1 id="hero-title" className={s.title}>{st.title}</h1>
+              ) : (
+                <p className={s.title}>{st.title}</p>
+              )}
+              <p className={s.lede}>{st.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -28,7 +28,7 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 
 | Dosya | Kullanım | Fotoğraf | Fotoğrafçı | Durum |
 |---|---|---|---|---|
-| `arka-plan.webp`, `arka-plan-960.webp` | Hizmetler arka planı | [Foggy Hills](https://www.pexels.com/photo/foggy-hills-3892172/) | [Aliona & Pasha](https://www.pexels.com/@aliona-pasha-1687920/) | Kalıcı olabilir. Not: Ege değil, Toskana; Ege'den uygun puslu sabah fotoğrafı bulunamadı |
+| `hizmetler-bg-960.webp`, `hizmetler-bg-1600.webp`, `hizmetler-bg-2400.webp` | Hizmetler arka planı (K-13) | [Pexels 29256713](https://www.pexels.com/photo/29256713/) | suju | Kullanıcı seçti. `srcset` ile ekrana göre seçilir |
 | `kurumsal-kimlik(-400).webp` | Kart: Kurumsal Kimlik | [Notepad and Memo Cards on Gray Background](https://www.pexels.com/photo/notepad-and-memo-cards-on-gray-background-7598021/) | [Leeloo The First](https://www.pexels.com/@leeloothefirst/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `sosyal-medya(-400).webp` | Kart: Sosyal Medya Yönetimi | [A Man Filming Himself Using His Mobile Phone](https://www.pexels.com/photo/a-man-filming-himself-using-his-mobile-phone-8359955/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `reklam(-400).webp` | Kart: Meta & Google Reklam | [Person Using Her Smartphone](https://www.pexels.com/photo/person-using-her-smartphone-7616841/) | [Los Muertos Crew](https://www.pexels.com/@cristian-rojas/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |

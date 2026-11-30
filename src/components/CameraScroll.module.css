@@ -1,4 +1,4 @@
-/* Açılış — kontakt baskısı. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
+/* Açılış. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
 
 /*
  * 340svh: kaydırma payı 240svh = dağılma 140svh + örtülme 100svh. margin-bottom ile alttaki bölüm
@@ -51,58 +51,43 @@
   opacity: 0; /* JS: kaydırmanın ilk %5'inde fotoğrafın üstüne gelir */
 }
 
-/* Film kenarı yazıları */
-.rebateTop,
-.rebateBottom {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font: 500 13px/1 var(--display);
-  font-stretch: 85%;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  color: var(--rebate);
-  pointer-events: none;
-}
-
-.rebateTop { top: 22px; }
-.rebateBottom { bottom: 22px; justify-content: flex-end; }
-
-.mark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.mark svg {
-  width: 7px;
-  height: 9px;
-  fill: currentColor;
-  align-self: center;
-}
-
-.count { color: var(--print-dim); }
-
 /* Logo ve WhatsApp butonu sabit menüde (Navbar.tsx, K-12) */
 
-/* Başlık ve alt cümle: açılışta görünür, kaydırma başlayınca söner (JS) */
+/*
+ * Üç aşamalı metin (K-13). Kamera karede dikeyde %31–69 arasında kalır; metinler alttaki
+ * boş bantta durur, kameraya binmez. Aşamalar aynı ızgara hücresinde üst üste; JS yalnızca
+ * data-active'i değiştirir. Giden söner (yerinde), gelen kısa bir gecikmeyle aşağıdan çıkar.
+ */
 .copy {
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  bottom: 84px;
+  bottom: clamp(40px, 8svh, 84px);
+  display: grid;
+}
+
+.step {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
   align-items: end;
   gap: 32px 48px;
-  will-change: opacity, transform;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 22px, 0);
+  /* Çıkış: yalnızca söner; söndükten sonra görünmez olur ve sessizce aşağı iner */
+  transition: opacity 0.35s ease-out, visibility 0s linear 0.35s, transform 0s linear 0.35s;
+}
+
+.step[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.6s var(--ease) 0.28s, visibility 0s linear 0.28s, transform 0.9s var(--ease) 0.28s;
 }
 
 .title {
-  max-width: 18ch;
+  max-width: 14ch;
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 72%;
@@ -129,19 +114,45 @@
 }
 
 @media (max-width: 860px) {
-  .rebateTop,
-  .rebateBottom { font-size: 11px; }
-  .rebateTop { top: 14px; }
-  .rebateBottom { bottom: 14px; }
-  .copy {
+  .copy { bottom: clamp(28px, 5svh, 48px); }
+  .step {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    bottom: 48px;
   }
   .title { font-size: clamp(2.6rem, 12.5vw, 4.25rem); }
 }
 
+/*
+ * Hareketi azalt: yapışkan alan yok, fotoğraf üstte durur, üç metin altında alt alta.
+ * Sahne uzadığı için kamera merkezi sahne yüksekliğine değil ekrana (svh) bağlanır.
+ */
 @media (prefers-reduced-motion: reduce) {
-  .section { height: 100vh; height: 100svh; margin-bottom: 0; }
-  .scene { will-change: auto; }
+  .section { height: auto; margin-bottom: 0; }
+  .scene {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding: 64svh var(--pad) 72px;
+    will-change: auto;
+  }
+  .poster { --cy: 42svh; }
+  .copy {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    gap: 56px;
+  }
+  .step {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .scene { padding-top: 54svh; }
+  .copy { gap: 40px; }
 }

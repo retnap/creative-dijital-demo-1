@@ -3,7 +3,7 @@
  * - şeffaf (kamera sahnesi): ince buzlu cam, baskı beyazı metin. 02'deki "glassmorphism yapma"
  *   kuralı yalnızca bu hal için esnetildi.
  * - beyaz (Hizmetler ve sonrası): beyaz zemin, koyu metin, ofsetli yumuşak gölge.
- * Kamera sahnesindeki film kenarı yazıları üstte 22 px'te (mobil 14 px); kapsül onların altında başlar.
+ * Sayfanın en üstünde durur (K-13). Göz simgesi her iki halde de marka turuncusu.
  */
 .nav {
   --fg: var(--print);
@@ -19,7 +19,7 @@
   --t: 0.6s var(--ease);
 
   position: fixed;
-  top: 44px;
+  top: 16px;
   left: 0;
   right: 0;
   z-index: 50;
@@ -72,7 +72,7 @@
   border-radius: 999px;
 }
 
-.eye { width: 36px; height: auto; color: currentColor; }
+.eye { width: 36px; height: auto; color: var(--orange); }
 .eyeInner { fill: var(--inner); transition: fill var(--t); }
 
 .rule {
@@ -132,7 +132,7 @@
 
 /* Mobil: simge + "menü." + WhatsApp; bağlantılar açılır panelde */
 @media (max-width: 640px) {
-  .nav { top: 32px; }
+  .nav { top: 12px; }
   .capsule { height: 56px; padding: 0 5px 0 8px; }
   .rule { margin: 0 4px 0 4px; }
   .links { display: none; }

@@ -28,15 +28,22 @@ export const camera = {
   still: { desktop: "/media/kamera/03-birlesik.webp", mobile: "/media/kamera/03-birlesik-960.webp", width: 1920, height: 1080 },
   alt: "Lensi, kafesi, monitörü ve bataryası takılı, birleşik bir sinema kamerası",
 
-  headline: "Çekimi de biz yapıyoruz.",
-  lede: "Kimliğin, reklamın, siten ve çekimin tek ekipte. İstanbul ve Aydın.",
-
-  // Kontakt baskısı kenar yazıları (film kenarı)
-  rebate: {
-    roll: "CD-İST 03",
-    city: "İstanbul",
-    frameWord: "Kare",
-  },
+  // Kaydırma üç eşit aşamaya bölünür; her aşamada başlık ve açıklama değişir (K-13).
+  // Yalnızca ilk başlık h1, diğerleri p. Hareketi azalt modunda üçü alt alta.
+  steps: [
+    {
+      title: "Fikirden kareye, tek ekip.",
+      text: "Kimliğinden çekim gününe, reklamından sitene kadar her adım aynı masada konuşulur. Muhatabın tek.",
+    },
+    {
+      title: "Her parçası bizde.",
+      text: "Kurumsal kimlik, sosyal medya, Meta ve Google reklamları, web ve SEO, fotoğraf ve video. Hiçbirini dışarıya vermiyoruz, kalite de hız da elimizde.",
+    },
+    {
+      title: "Sıra senin markanda.",
+      text: "İstanbul ve Aydın'dan çalışıyoruz. WhatsApp'tan yaz, hızlıca dönelim.",
+    },
+  ],
 } as const;
 
 /** Dizideki n. karenin adresi (1'den başlar): 001.webp … */
@@ -71,11 +78,16 @@ export const services = {
   label: "Hizmetler",
   title: ["Fikirden yayına", "aynı ekip."],
   tabsAria: "Hizmetler",
+  // Arka plan: Pexels, suju (29256713), docs/04_Icerik.md. Ekrana göre srcset'ten seçilir (K-13).
   background: {
-    desktop: "/media/hizmetler/arka-plan.webp",
-    mobile: "/media/hizmetler/arka-plan-960.webp",
-    width: 1920,
-    height: 1272,
+    src: "/media/hizmetler/hizmetler-bg-1600.webp",
+    srcSet: [
+      { src: "/media/hizmetler/hizmetler-bg-960.webp", w: 960 },
+      { src: "/media/hizmetler/hizmetler-bg-1600.webp", w: 1600 },
+      { src: "/media/hizmetler/hizmetler-bg-2400.webp", w: 2400 },
+    ],
+    width: 2400,
+    height: 1601,
   },
   intro:
     "İstanbul ve Aydın'dan; yerel işletmelerden kurumsal markalara kadar, markaları tek tek hizmetlerle değil, birbirine bağlı bir sistemle büyütüyoruz.",
