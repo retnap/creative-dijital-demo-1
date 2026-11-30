@@ -17,12 +17,15 @@ export const whatsappLink = (text?: string) =>
 // Kamera sahnesi. Kaynak video kaynak/kamera/ içinde; siteye WebP kareler konur.
 export const camera = {
   // Kling AI birleşme videosundan kare dizisi (K-10, docs/13_KameraDizisi.md).
-  // 001 = dağınık, son kare = birleşik. Ekran ≤ 860 px ise mobil set.
+  // 001 = dağınık, son kare = birleşik. Sahnede ters oynar: birleşikten dağınığa (K-11).
+  // Ekran ≤ 860 px ise mobil set.
   sequence: {
     desktop: { dir: "/media/kamera-dizi/masaustu/", count: 61, width: 1280, height: 720 },
     mobile: { dir: "/media/kamera-dizi/mobil/", count: 41, width: 768, height: 432 },
     mobileQuery: "(max-width: 860px)",
   },
+  // Açılışta canvas'tan önce görünen net fotoğraf (son kareyle aynı kadraj)
+  still: { desktop: "/media/kamera/03-birlesik.webp", mobile: "/media/kamera/03-birlesik-960.webp", width: 1920, height: 1080 },
   alt: "Lensi, kafesi, monitörü ve bataryası takılı, birleşik bir sinema kamerası",
 
   headline: "Çekimi de biz yapıyoruz.",
@@ -71,6 +74,11 @@ export const testimonials = [
   { quote: "Kısa süre önce tanışmamıza rağmen uzun bir yol kat ettik. Özellikle çekim konusunda çok başarılılar.", name: "Taha Soydan", role: "Diş Hekimi" },
   { quote: "Creative ile uzun yıllardır çalışıyoruz. Her zaman proaktif yaklaşımlarıyla bizi memnun ettiler. Teşekkür ederiz.", name: "Onur Kulahcıoğlu", role: "Turizm" },
 ];
+
+// Geçici bölüm: kamera geçişini görmek için. TempSection ile birlikte silinecek.
+export const tempSection = {
+  title: "Hizmetler — geçici",
+};
 
 export const founder = {
   name: "Derin Yarımca",

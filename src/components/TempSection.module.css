@@ -1,0 +1,22 @@
+/* GEÇİCİ. Kamera sahnesinin üstüne kayar: relative + z-index + opak zemin şart. */
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(64px, 12svh, 140px) var(--pad);
+  background: var(--print);
+  color: var(--film);
+}
+
+.title {
+  font: 800 clamp(2.25rem, 6vw, 4.5rem)/0.95 var(--display);
+  font-stretch: 72%;
+  letter-spacing: -0.02em;
+}
+
+.list {
+  margin-top: 48px;
+  list-style: none;
+  font: 500 clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem)/1.6 var(--body);
+}

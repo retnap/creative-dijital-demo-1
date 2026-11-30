@@ -3,14 +3,15 @@ import { useEffect, useRef } from "react";
 import { brand, camera, frameSrc, whatsappLink } from "@/content/site";
 import { Eye } from "@/components/Logo";
 import { useIstanbulTime } from "@/lib/useIstanbulTime";
-import { clamp, prefersReducedMotion, sectionProgress, smooth, subscribe } from "@/lib/ticker";
+import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import s from "./CameraScroll.module.css";
 
 /*
- * Açılış: kontakt baskısı. Kling birleşme videosunun kareleri kaydırdıkça tek bir
- * canvas'a çizilir; parçalar uçup yerine oturur, geri kaydırınca ters oynar.
- * Kadraj CSS'te: .poster (ilk kare) yerleşimi belirler, canvas aynı dikdörtgene çizer.
- * Ayrıntı: docs/13_KameraDizisi.md (K-10)
+ * Açılış: kontakt baskısı. Sayfa birleşik kamerayla açılır (net fotoğraf, .poster);
+ * kaydırınca Kling dizisi ters oynar ve parçalar dağılır (K-11). Kadraj CSS'te:
+ * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer. Sahnenin son 100svh'ında
+ * alttaki bölüm sabit sahnenin üstüne kayar (bkz. .section margin-bottom).
+ * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11)
  */
 
 const { desktop, mobile, mobileQuery } = camera.sequence;
@@ -19,41 +20,49 @@ type FrameSet = typeof desktop | typeof mobile;
 /** Sağ alttaki filigran yamasının karedeki yeri (oran: x, y, genişlik, yükseklik) */
 const PATCH = [0.85, 0.9, 0.15, 0.1] as const;
 
-/** Kalan kareleri kabadan inceye sırala: önce her 8., sonra 4., 2., 1. kare. */
+/** Zaman çizelgesi (animasyon ilerlemesi a: 0–1, örtülme hariç) */
+const FADE_IN = 0.05;   // fotoğraf → canvas
+const COPY_OUT = 0.06;  // başlık, alt cümle, buton söner
+const SPLIT_END = 0.92; // dağılma biter, kalan kısımda son kare durur
+
+/** Kareleri kabadan inceye sırala; birleşik uçtan (n-1) başla. */
 function loadOrder(n: number) {
-  const seen = new Set<number>([0, n - 1]);
-  const order = [n - 1];
+  const seen = new Set<number>([n - 1]);
+  const order: number[] = [];
   for (const step of [8, 4, 2, 1]) {
-    for (let i = 0; i < n; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    for (let i = n - 1; i >= 0; i -= step) if (!seen.has(i)) { seen.add(i); order.push(i); }
   }
   return order;
 }
 
 export default function CameraScroll() {
   const section = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
   const time = useIstanbulTime();
 
   useEffect(() => {
     const el = section.current;
+    const scene = sceneRef.current;
     const canvas = canvasRef.current;
     const poster = posterRef.current;
     const copy = copyRef.current;
+    const cta = ctaRef.current;
     const ctx = canvas?.getContext("2d", { alpha: false });
-    if (!el || !canvas || !poster || !copy || !ctx) return;
-
+    if (!el || !scene || !canvas || !poster || !copy || !cta || !ctx) return;
     const isMobile = window.matchMedia(mobileQuery).matches;
     const set: FrameSet = isMobile ? mobile : desktop;
     const n = set.count;
     const frames: (HTMLImageElement | null)[] = new Array(n).fill(null);
-    const reduced = prefersReducedMotion();
     const counters = el.querySelectorAll<HTMLElement>("[data-frame]");
     el.querySelectorAll<HTMLElement>("[data-total]").forEach((t) => { t.textContent = String(n); });
+    if (prefersReducedMotion()) return; // Hareketi azalt: CSS'teki fotoğraf + metin yeter
 
     let drawn = -1;       // canvas'ta çizili kare
-    let current = 0;      // yumuşatılmış kare indeksi (ondalıklı)
+    let current = n - 1;  // yumuşatılmış kare indeksi (ondalıklı)
     let visible = true;
     let sizeDirty = true;
     const film = getComputedStyle(el).backgroundColor;
@@ -93,9 +102,9 @@ export default function CameraScroll() {
       const [px, py, pw, ph] = PATCH;
       ctx.fillRect(x + px * w, y + py * h, pw * w, ph * h);
       drawn = i;
-      const label = String(Math.round(want) + 1);
+      // Kenar baskısı kaydırmayla ileri sayar: birleşik = 1
+      const label = String(n - want);
       counters.forEach((t) => { t.textContent = label; });
-      if (!canvas.hasAttribute("data-ready")) canvas.setAttribute("data-ready", "");
     };
 
     const load = (i: number) =>
@@ -106,21 +115,10 @@ export default function CameraScroll() {
         img.decode().then(() => { frames[i] = img; drawn = -1; }, () => {}).finally(done);
       });
 
-    // Hareketi azalt: yapışkan alan yok, doğrudan son kare + metin
-    if (reduced) {
-      copy.style.opacity = "1";
-      load(n - 1).then(() => draw(n - 1));
-      const onResize = () => { sizeDirty = true; drawn = -1; draw(n - 1); };
-      window.addEventListener("resize", onResize);
-      return () => window.removeEventListener("resize", onResize);
-    }
+    // Birleşik kare (n-1): net fotoğrafın kendisi; geçişte fark görünmez
+    const usePoster = () => { frames[n - 1] = poster; drawn = -1; };
 
-    // İlk kare: poster zaten yüklendiyse onu kullan
-    const usePoster = () => { frames[0] = poster; drawn = -1; };
-    if (poster.complete && poster.naturalWidth && poster.currentSrc.includes(set.dir)) usePoster();
-    else load(0);
-
-    // Kalanlar: sahne görünüme yaklaşınca, aynı anda en fazla 4 istek
+    // Kalanlar fotoğraftan sonra, aynı anda en fazla 4 istek (LCP önce)
     let started = false;
     const startLoading = () => {
       if (started) return;
@@ -134,38 +132,54 @@ export default function CameraScroll() {
       };
       for (let w = 0; w < 4; w++) worker();
     };
-    const near = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { startLoading(); near.disconnect(); } },
-      { rootMargin: "100% 0px" },
-    );
-    near.observe(el);
+    const onPoster = () => { usePoster(); startLoading(); };
+    if (poster.complete && poster.naturalWidth) onPoster();
+    else {
+      poster.addEventListener("load", onPoster, { once: true });
+      poster.addEventListener("error", () => { load(n - 1); startLoading(); }, { once: true });
+    }
+
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     seen.observe(el);
 
     const onResize = () => { sizeDirty = true; drawn = -1; };
     window.addEventListener("resize", onResize);
 
-    let lastCopy = -1;
+    let last = "";
     const unsub = subscribe(() => {
       if (!visible) return;
-      const p = sectionProgress(el);
-      // Birleşme ilerlemenin ilk %85'inde biter; kalan kısımda son kare durur
-      const target = clamp(p / 0.85) * (n - 1);
+      const vh = window.innerHeight;
+      const scrolled = -el.getBoundingClientRect().top;
+      const range = Math.max(1, el.offsetHeight - vh);
+      // Son vh: alttaki bölüm sahnenin üstüne kayar (örtülme)
+      const coverStart = Math.max(1, range - vh);
+      const a = clamp(scrolled / coverStart);
+      const cover = clamp((scrolled - coverStart) / vh);
+
+      const target = (1 - clamp((a - FADE_IN) / (SPLIT_END - FADE_IN))) * (n - 1);
       current += (target - current) * 0.35;
       if (Math.abs(target - current) < 0.02) current = target;
       draw(Math.round(current));
 
-      const o = smooth((p - 0.8) / 0.2);
-      if (o !== lastCopy) {
-        lastCopy = o;
-        copy.style.opacity = String(o);
-        copy.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
-      }
+      const fade = smooth(a / FADE_IN);
+      const o = 1 - smooth(a / COPY_OUT);
+      const key = `${drawn >= 0}|${fade}|${o}|${cover}`;
+      if (key === last) return;
+      last = key;
+      canvas.style.opacity = drawn < 0 ? "0" : String(fade);
+      copy.style.opacity = String(o);
+      copy.style.transform = `translate3d(0, ${(o - 1) * 24}px, 0)`;
+      cta.style.opacity = String(o);
+      const hidden = o < 0.01 ? "hidden" : "";
+      copy.style.visibility = hidden;
+      cta.style.visibility = hidden;
+      // Örtülürken sahne hafifçe geri çekilir ve kararır
+      scene.style.transform = cover ? `translate3d(0, ${-cover * 12}vh, 0)` : "";
+      scene.style.opacity = cover ? String(1 - cover * 0.6) : "";
     });
 
     return () => {
       unsub();
-      near.disconnect();
       seen.disconnect();
       window.removeEventListener("resize", onResize);
     };
@@ -173,22 +187,22 @@ export default function CameraScroll() {
 
   return (
     <section ref={section} className={s.section} aria-labelledby="hero-title">
-      <div className={s.scene}>
+      <div ref={sceneRef} className={s.scene}>
         <picture>
-          <source media={mobileQuery} srcSet={frameSrc(mobile, 1)} width={mobile.width} height={mobile.height} />
+          <source media={mobileQuery} srcSet={camera.still.mobile} width={camera.still.width / 2} height={camera.still.height / 2} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={posterRef}
             className={s.poster}
-            src={frameSrc(desktop, 1)}
-            width={desktop.width}
-            height={desktop.height}
-            alt=""
+            src={camera.still.desktop}
+            width={camera.still.width}
+            height={camera.still.height}
+            alt={camera.alt}
             fetchPriority="high"
             decoding="async"
           />
         </picture>
-        <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={camera.alt} />
+        <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />
 
         <div className={s.rebateTop} aria-hidden="true">
           <span>{camera.rebate.roll}</span>
@@ -204,7 +218,7 @@ export default function CameraScroll() {
             <Eye className={s.eye} inner="#050505" />
             <span>{brand.wordmark}<b>.</b></span>
           </a>
-          <a className={s.cta} href={whatsappLink(brand.ctaMessage)} target="_blank" rel="noopener" aria-label={brand.ctaAria}>
+          <a ref={ctaRef} className={s.cta} href={whatsappLink(brand.ctaMessage)} target="_blank" rel="noopener" aria-label={brand.ctaAria}>
             {brand.cta}
           </a>
         </header>

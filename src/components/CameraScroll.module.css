@@ -1,9 +1,16 @@
 /* Açılış — kontakt baskısı. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
 
+/*
+ * 340svh: kaydırma payı 240svh = dağılma 140svh + örtülme 100svh. margin-bottom ile alttaki bölüm
+ * son 100svh'a biner ve yapışkan sahnenin üstüne kayar. Alttaki bölüm
+ * position: relative, z-index ve opak zemin taşımalı.
+ */
 .section {
   position: relative;
-  height: 250vh;
-  height: 250svh;
+  height: 340vh;
+  height: 340svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   background: var(--film);
   color: var(--print);
 }
@@ -14,6 +21,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 /*
@@ -40,10 +48,8 @@
   width: 100%;
   height: 100%;
   max-width: none;
-  opacity: 0;
+  opacity: 0; /* JS: kaydırmanın ilk %5'inde fotoğrafın üstüne gelir */
 }
-
-.canvas[data-ready] { opacity: 1; }
 
 /* Film kenarı yazıları */
 .rebateTop,
@@ -119,7 +125,7 @@
   color: var(--film);
 }
 
-/* Başlık ve alt cümle: birleşmenin sonunda belirir (JS) */
+/* Başlık ve alt cümle: açılışta görünür, kaydırma başlayınca söner (JS) */
 .copy {
   position: absolute;
   left: var(--pad);
@@ -129,7 +135,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
   align-items: end;
   gap: 32px 48px;
-  opacity: 0;
   will-change: opacity, transform;
 }
 
@@ -178,6 +183,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section { height: 100vh; height: 100svh; }
-  .copy { opacity: 1; }
+  .section { height: 100vh; height: 100svh; margin-bottom: 0; }
+  .scene { will-change: auto; }
 }
