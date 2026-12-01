@@ -10,11 +10,11 @@ Animasyonlu bir site olduğu için performans hedefi Simge/Ancın'dan biraz dü�
 
 ## Ölçümler (Lighthouse 12, mobil, yerel `npx serve out`)
 
-| | K-19 sonrası (taban) | K-20 sonrası (3 ölçüm ortancası) |
+| | K-19 sonrası (taban) | K-20 sonrası (6 ölçüm) |
 |---|---|---|
-| Performans | 84 | 97 |
-| LCP | 4,1 sn | 2,6 sn |
-| FCP | 2,3 sn | 1,4 sn |
+| Performans | 84 | 95–97 (ortanca 96) |
+| LCP | 4,1 sn | 2,6–2,8 sn |
+| FCP | 2,3 sn | 1,4–1,5 sn |
 | TBT | 20 ms | 20–40 ms |
 | CLS | 0 | 0 |
 | İlk boyamadan önce inen (gzip) | ~800 KB (60 kamera karesi, Hizmetler/Hakkımızda görselleri dahil) | ~265 KB (HTML + gömülü CSS 14, JS 153, fontlar 83, açılış fotoğrafı 15) |
