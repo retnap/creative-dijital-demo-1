@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import CameraScroll from "@/components/CameraScroll";
 import Services from "@/components/Services";
 import About from "@/components/About";
+import Packages from "@/components/Packages";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <CameraScroll />
         <Services />
         <About />
+        <Packages />
       </main>
     </>
   );

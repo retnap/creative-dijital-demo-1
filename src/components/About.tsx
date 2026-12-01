@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { about, brand, whatsappLink } from "@/content/site";
-import { useCoverEntry } from "@/lib/cover";
+import { useCoverEntry, useRecede } from "@/lib/cover";
 import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
 import { Eye } from "./Logo";
 import s from "./About.module.css";
@@ -13,6 +13,7 @@ import s from "./About.module.css";
  * Kesik çizgi: panelin dışından (sol boşluk) girer, butonun altından geçip fotoğraflara varır.
  * Yol gerçek yerleşimden (panel, buton, fotoğraflar, adımlar) hesaplanır, boyut değişince yeniden
  * kurulur. Kaydırdıkça maskeyle çizilir; ucunda turuncu göz durur. ≤ 860 px'te gizli.
+ * Ürünlerimiz gelirken kart yapışık kalır ve geri çekilir (K-16, lib/cover.ts).
  */
 
 const MOBILE = "(max-width: 860px)";
@@ -45,6 +46,7 @@ export default function About() {
   const eyeRef = useRef<HTMLSpanElement>(null);
 
   useCoverEntry(sectionRef, cardRef);
+  useRecede(sectionRef, cardRef);
 
   // Kesik çizgi: yolu kur, kaydırmaya göre çiz
   useEffect(() => {

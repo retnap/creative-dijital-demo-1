@@ -4,16 +4,29 @@
  * Kart: sisli manzaranın çimenli alt kısmı (bulanık, dosyaya işlenmiş; CSS filtresi yok).
  * İçinde, kenarlardan içeride beyaz panel. Kesik çizgi SVG'si kartı kaplar; panelin üstünde,
  * metin ve fotoğrafların altında durur (panel kendi katman bağlamını kurmaz).
+ * Ürünlerimiz bu bölümün son 100svh'ına biner (K-16): kart yapışık (top JS'te, lib/cover.ts),
+ * ::after örtülme payı, margin-bottom ile sonraki bölüm o paya kayar.
  */
 .section {
   position: relative;
   z-index: 2;
   padding: var(--frame);
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   color: var(--film);
 }
 
+.section::after {
+  content: "";
+  display: block;
+  height: 100vh;
+  height: 100svh;
+}
+
 .card {
-  position: relative;
+  position: sticky;
+  top: var(--frame);
+  will-change: transform, opacity;
   isolation: isolate;
   display: flex;
   flex-direction: column;

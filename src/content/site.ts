@@ -176,6 +176,78 @@ export const about = {
   },
 };
 
+// "Ürünlerimiz" bölümü (Packages.tsx, K-16). Fiyat ve uydurma rakam yok.
+// Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağını seç." ·
+// "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
+// Kart görselleri: kamera dizisinin üç aşaması, aynı kadrajdan kesit (Starter dağınık,
+// Yükseliş yarı birleşik, Dijital 360 tam birleşik).
+// href: ileride paket detay sayfası; boşken kart bağlantısız.
+export const products = {
+  id: "urunler",
+  label: "Ürünlerimiz",
+  title: "Nereden başlayacağını seç.",
+  listAria: "Paketler",
+  showAria: (name: string) => `${name} paketini öne getir`,
+  cta: "Bu paketi konuşalım",
+  ctaAria: (name: string) => `${name} paketini WhatsApp'tan konuşalım`,
+  ctaMessage: (name: string) => `Merhaba, ${name} paketi hakkında konuşmak istiyorum.`,
+  // Arka plan: Hizmetler manzarasının (Pexels 29256713) üst, gökyüzü kısmı; hafif bulanık.
+  background: {
+    srcSet: [
+      { src: "/media/urunler/urunler-bg-1200.webp", w: 1200 },
+      { src: "/media/urunler/urunler-bg-2400.webp", w: 2400 },
+    ],
+    src: "/media/urunler/urunler-bg-2400.webp",
+    width: 2400,
+    height: 680,
+  },
+  // Sıra: açılışta ilki ortada, ikincisi sağda, üçüncüsü solda.
+  packages: [
+    {
+      name: "Starter",
+      slogan: "İlk adımını at.",
+      audience: "Sosyal medyada profesyonel bir başlangıç yapmak isteyen markalar için.",
+      items: [
+        "Marka ve hedef kitle analizi",
+        "Aylık içerik takvimi",
+        "Kimliğine uygun görsel ve metin",
+        "Küçük bütçeli reklam yönetimi",
+        "Dönem sonu raporu",
+      ],
+      href: "",
+      image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
+    },
+    {
+      name: "Yükseliş",
+      slogan: "Markana hız kat.",
+      audience: "Sosyal medyada büyümek ve daha geniş kitleye ulaşmak isteyen işletmeler için.",
+      items: [
+        "Ayda 2 profesyonel çekim (ürün, mekân ya da konsept)",
+        "Fotoğraf, video ve kreatif tasarım",
+        "Hedefli reklam kampanyaları",
+        "Yorum ve mesaj yönetimi",
+        "Performans raporu",
+      ],
+      href: "",
+      image: { src: "/media/urunler/yukselis-800.webp", small: "/media/urunler/yukselis-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
+    },
+    {
+      name: "Dijital 360",
+      slogan: "Yıl boyu, uçtan uca.",
+      audience: "Yıl boyu profesyonel yönetim isteyen kurumsal markalar için.",
+      items: [
+        "Yıllık sosyal medya yol haritası",
+        "Aylık çekim, video ve motion grafik",
+        "Instagram, Facebook ve Google'da sınırsız kampanya",
+        "SEO, web içeriği ve influencer yönetimi",
+        "Raporlama ve strateji toplantıları",
+      ],
+      href: "",
+      image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
+    },
+  ],
+};
+
 // Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul)
 
 export const testimonials = [

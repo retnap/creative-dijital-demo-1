@@ -11,6 +11,7 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `camera` (3 kare) | Hazır |
 | `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15) |
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
+| `products` (Ürünlerimiz, 3 paket) | Paket adları, sloganlar ve maddeler kullanıcıdan (K-16). Başlık seçimi kullanıcıda; `href` boş (detay sayfası yok) |
 | `services.title`, `services.label` | "Fikirden yayına / aynı ekip." kullanıcı seçti (K-12) |
 
 ## Eksikler (uydurma, yer tutucu bırak)
@@ -38,5 +39,8 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `e-ticaret(-400).webp` | Kart: E-Ticaret | [A Woman Holding Cardboard Boxes](https://www.pexels.com/photo/a-woman-holding-cardboard-boxes-7552575/) | [Hanna Pad](https://www.pexels.com/@anna-nekrashevich/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `produksiyon(-400).webp` | Kart: Fotoğraf & Video Prodüksiyon | [Preview on Camera Screen](https://www.pexels.com/photo/preview-on-camera-screen-8089248/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `hakkimizda-bg-1200.webp`, `hakkimizda-bg-2400.webp`, `hakkimizda-bg-mobil.webp` | Hakkımızda arka planı (K-15) | [Pexels 29256713](https://www.pexels.com/photo/29256713/) | suju | Hizmetler arka planının alt kısmından kırpıldı, bulanıklaştırıldı |
+| `urunler-bg-1200.webp`, `urunler-bg-2400.webp` | Ürünlerimiz arka planı (K-16) | [Pexels 29256713](https://www.pexels.com/photo/29256713/) | suju | Hizmetler arka planının üst, gökyüzü kısmından kırpıldı, bulanıklaştırıldı |
 | `ekip-800.webp`, `ekip-480.webp` | Hakkımızda: arkadaki fotoğraf | [Top View Photo Of People Near Wooden Table](https://www.pexels.com/photo/3183150/) | [fauxels](https://www.pexels.com/@fauxels/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
 | `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
+
+Ürünlerimiz kart görselleri (`public/media/urunler/{starter,yukselis,dijital-360}-{480,800}.webp`) lisanslı fotoğraf değil; sitenin kendi kamera karelerinden (`public/media/kamera/`) aynı kadrajla kesildi (K-16).
