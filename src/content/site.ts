@@ -256,15 +256,17 @@ export const products = {
   ],
 };
 
-// "Müşteri yorumları" bölümü (Testimonials.tsx, K-18). Yorumların kendisi aşağıdaki testimonials dizisinde.
+// "Müşteri yorumları" bölümü (Testimonials.tsx, K-18, sarmal K-19). Yorumların kendisi aşağıdaki testimonials dizisinde.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Bizi bir de onlardan dinle." ·
 // "Söz müşterilerimizde." · "Birlikte çalıştıklarımız anlatsın."
-// mobileCards: dar ekranda sahnede gösterilen kart sayısı (hepsi gizli listede ve hareketi azalt ızgarasında).
 export const reviews = {
   id: "yorumlar",
   title: "Bizi bir de onlardan dinle.",
   listLabel: "Müşteri yorumları",
-  mobileCards: 5,
+  // Sarmalın altındaki ilerleme göstergesi ve ekran okuyucu duyurusu ({n}, {total}, {name}, {role}, {quote})
+  navLabel: "Yorum seç",
+  itemLabel: "{n}. yorum: {name}",
+  live: "{n}. yorum, {total} yorumdan. {name}, {role}: {quote}",
 };
 
 // Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul). Metin, isim ve unvan değiştirilmez.

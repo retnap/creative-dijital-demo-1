@@ -1,11 +1,16 @@
 /*
- * Yorum sahnesi (K-18). İlk denemedeki kendi yorum sahnemizden uyarlandı; yalnızca Testimonials.tsx
- * bölüm görünüme yaklaşınca dinamik import eder, three.js ana pakete girmez.
- * Kartlar ortadaki sırada, desenli karolar üst ve alt sıralarda, hepsi yavaşça dönen bir halkada;
- * düzlemler birbirinin içinden geçmez. Kaydırınca kartlar ortaya akıp tek destede birleşir,
- * karolar küçülüp kaybolur. Dokular canvas'ta çizilir (Archivo + Manrope, fontlar yüklendikten sonra).
- * Çizim tek döngüden (lib/ticker.ts) beslenir; sahne görünmüyorken abonelik kalkar, birleşme bitip
- * her şey durduğunda kare çizilmez. DPR: masaüstünde en fazla 2, dar ekranda 1,5.
+ * Yorum sahnesi (K-18, sarmal K-19). Yalnızca Testimonials.tsx bölüm görünüme yaklaşınca dinamik
+ * import eder, three.js ana pakete girmez.
+ * Yorum kartları dikey eksen etrafında dönen bir sarmal merdivende: her kart bir öncekinden biraz
+ * yukarıda ve döndürülmüş, komşusuyla hafifçe üst üste biner. Desenli karolar kartların arasında
+ * (yarım adımda, kart bandının üstünde ve altında sırayla; dar ekranda yalnızca altında) ve sarmalın
+ * iki ucunda aynı sarmalı izler.
+ * Sarmalın konumu tek bir sayıdır: ilerleme (0 … kart sayısı − 1). Tam sayıda o kart tam karşıda,
+ * kameraya en yakın; diğerleri uzaklaştıkça küçülür ve kararır. İlerleme yalnızca sayfa kaydırmasından
+ * okunur (yatay geçiş de sayfayı kaydırır, Testimonials.tsx), böylece iki giriş hiç çakışmaz.
+ * Dokular canvas'ta çizilir (Archivo + Manrope, fontlar yüklendikten sonra).
+ * Çizim tek döngüden (lib/ticker.ts) beslenir; sahne görünmüyorken abonelik kalkar, hiçbir şey
+ * kıpırdamıyorsa kare çizilmez. DPR: masaüstünde en fazla 2, dar ekranda 1,5.
  */
 import * as THREE from "three";
 import { clamp, lerp, smooth, subscribe } from "@/lib/ticker";
@@ -14,12 +19,12 @@ import { EYE } from "./Logo";
 export type Review = { quote: string; name: string; role: string };
 
 type Options = {
-  /** Dar ekranda (< 860 px) sahnedeki kart sayısı */
-  mobileCards: number;
   /** Kartın zemin rengi: sis buna erir */
   fog: string;
-  /** Birleşme ilerlemesi (0–1, yumuşatılmış) */
-  onProgress: (p: number) => void;
+  /** Bölümün kaydırma ilerlemesini (0–1) sarmal ilerlemesine (0 … n − 1) çevirir */
+  toIndex: (p: number) => number;
+  /** Öndeki kart değişince (kaydırma hedefine göre, yuvarlanmış) */
+  onIndex: (i: number) => void;
 };
 
 const MOBILE_W = 860;
@@ -182,71 +187,103 @@ function tileTexture(kind: TileKind, c: Palette) {
 /** Sabit tohumlu sözde rastgele (her açılışta aynı dizilim) */
 const rnd = (i: number) => ((Math.sin(i * 91.345 + 7.1) * 43758.5453) % 1 + 1) % 1;
 
-export function initReviewScene(canvas: HTMLCanvasElement, section: HTMLElement, all: Review[], opts: Options) {
+/** Kartın arka yüzü: sarmalın arka yarısında görünür (yazı aynalanmasın diye ayrı doku) */
+function backTexture(c: Palette) {
+  const cv = document.createElement("canvas");
+  cv.width = CW / 4; cv.height = CH / 4;
+  const g = cv.getContext("2d")!;
+  roundRect(g, 0, 0, cv.width, cv.height, 10);
+  g.fillStyle = "#efe9e2"; g.fill();
+  g.save();
+  g.translate(cv.width / 2 - 30, cv.height / 2 - 17); g.scale(0.5, 0.5);
+  g.fillStyle = c.burnt; g.fill(new Path2D(EYE.outer));
+  g.fillStyle = "#efe9e2"; g.beginPath(); g.arc(60, 32, 22, 0, Math.PI * 2); g.fill();
+  g.fillStyle = c.burnt; g.fill(new Path2D(EYE.star));
+  g.restore();
+  return cv;
+}
+
+/** Ortada yavaş, uçlara yakın hızlı: kaydırma her kartta hafifçe oturur, kesin durak yok */
+const settle = (s: number) => {
+  const k = Math.floor(s), f = s - k;
+  return k + f - (Math.sin(f * Math.PI * 2) / (Math.PI * 2)) * 0.55;
+};
+
+export function initReviewScene(canvas: HTMLCanvasElement, section: HTMLElement, items: Review[], opts: Options) {
   // WebGL yoksa burada hata fırlar; çağıran ızgaraya döner
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x000000, 0);
 
   const mobile = window.innerWidth < MOBILE_W;
-  const items = mobile ? all.slice(0, opts.mobileCards) : all;
-  const tileCount = mobile ? 8 : 16;
   const c = palette();
+  const n = items.length;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(new THREE.Color(opts.fog), 17, 30);
+  const fog = new THREE.Fog(new THREE.Color(opts.fog), 10, 24);
+  scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-
-  type Node = { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; card: boolean; k: number; th: number; y: number; rz: number; delay: number };
-  const nodes: Node[] = [];
   const texture = (cv: HTMLCanvasElement) => {
     const t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = aniso;
     return t;
   };
-  const cardGeo = new THREE.PlaneGeometry(CARD_W, (CARD_W * CH) / CW);
-  const tileGeo = new THREE.PlaneGeometry(TILE_W, TILE_W);
+  const material = (cv: HTMLCanvasElement, side: THREE.Side) =>
+    // Derinlik testi yok: sarmalda üst üste binen düzlemler birbirinin içinden geçmesin diye
+    // arkadan öne sırayla boyanır (renderOrder, frame içinde)
+    new THREE.MeshBasicMaterial({ map: texture(cv), transparent: true, alphaTest: 0.02, fog: true, side, depthTest: false, depthWrite: false });
 
-  // Kartlar ortadaki sırada eşit aralıkla, karolar üst ve alt sıralarda (yarım adım kaydırılmış)
-  const n = items.length;
-  const specs: { card: boolean; k: number; kind?: TileKind; th: number; y: number }[] = [];
-  items.forEach((_, k) => specs.push({ card: true, k, th: (k / n) * Math.PI * 2, y: 0 }));
-  const perRow = tileCount / 2;
-  for (let i = 0; i < tileCount; i++) {
-    const row = i % 2, j = Math.floor(i / 2);
-    specs.push({
-      card: false, k: -1, kind: TILE_KINDS[i % TILE_KINDS.length],
-      th: ((j + (row ? 0.5 : 0)) / perRow) * Math.PI * 2 + 0.2,
-      y: row ? -2.55 : 2.55,
-    });
+  const CARD_H = (CARD_W * CH) / CW;
+  const cardGeo = new THREE.PlaneGeometry(CARD_W, CARD_H);
+  const tileGeo = new THREE.PlaneGeometry(TILE_W, TILE_W);
+  const backMat = material(backTexture(c), THREE.FrontSide);
+
+  /*
+   * Sarmal üzerindeki yerler (t: adım). Kart k → t = k. Karolar: kartların arasında t = k + ½,
+   * bandın üstünde ve altında sırayla; uçlarda kart yerlerinde (sarmal kartlardan önce ve sonra sürer).
+   */
+  type Node = {
+    obj: THREE.Object3D; mats: THREE.MeshBasicMaterial[]; card: boolean;
+    t: number; band: number; rz: number;
+  };
+  const nodes: Node[] = [];
+  items.forEach((it, k) => {
+    const front = material(cardTexture(it, c), THREE.FrontSide);
+    const bm = backMat.clone();
+    const g = new THREE.Group();
+    const f = new THREE.Mesh(cardGeo, front);
+    const b = new THREE.Mesh(cardGeo, bm);
+    b.rotation.y = Math.PI;
+    g.add(f, b);
+    scene.add(g);
+    nodes.push({ obj: g, mats: [front, bm], card: true, t: k, band: 0, rz: 0 });
+  });
+  const tails = mobile ? 1 : 3;
+  const tileSlots: { t: number; band: number }[] = [];
+  // Dar ekranda başlık üstte: aradaki karolar yalnızca bandın altında
+  for (let k = 0; k < n - 1; k++) tileSlots.push({ t: k + 0.5, band: mobile || k % 2 ? -1 : 1 });
+  for (let j = 1; j <= tails; j++) {
+    tileSlots.push({ t: -j, band: 0 });
+    tileSlots.push({ t: n - 1 + j, band: 0 });
   }
-  specs.forEach((o, i) => {
-    const map = texture(o.card ? cardTexture(items[o.k], c) : tileTexture(o.kind!, c));
-    const mat = new THREE.MeshBasicMaterial({
-      map, transparent: true, alphaTest: 0.02, fog: true,
-      side: o.card ? THREE.FrontSide : THREE.DoubleSide,
-    });
-    const mesh = new THREE.Mesh(o.card ? cardGeo : tileGeo, mat);
+  tileSlots.forEach((o, i) => {
+    const m = material(tileTexture(TILE_KINDS[i % TILE_KINDS.length], c), THREE.DoubleSide);
+    const mesh = new THREE.Mesh(tileGeo, m);
     scene.add(mesh);
-    nodes.push({
-      mesh, mat, card: o.card, k: o.k, th: o.th,
-      y: o.y + (rnd(i + 20) - 0.5) * (o.card ? 0.5 : 0.4),
-      rz: (rnd(i + 50) - 0.5) * 0.22,
-      delay: rnd(i + 80) * 0.16,
-    });
+    nodes.push({ obj: mesh, mats: [m], card: false, t: o.t, band: o.band, rz: (rnd(i + 50) - 0.5) * 0.3 });
   });
 
   let W = 0, H = 0;
-  let cur = -1, lastT = 0, dirty = true;
+  let cur = -1, lastT = 0, dirty = true, shownIndex = -1;
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight;
     if (!W || !H) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < MOBILE_W ? 1.5 : 2));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    camera.fov = camera.aspect < 0.8 ? 52 : 34;
+    camera.fov = camera.aspect < 0.8 ? 40 : 34;
     camera.updateProjectionMatrix();
     dirty = true;
   };
@@ -257,50 +294,65 @@ export function initReviewScene(canvas: HTMLCanvasElement, section: HTMLElement,
   const onPointer = (e: PointerEvent) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; };
   if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
 
-  const MERGED = 0.16 + 0.16 + 0.45; // en geç kartın birleşme sonu
-
   function frame(now: number) {
     const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 0;
     lastT = now;
     const r = section.getBoundingClientRect();
-    const target = clamp(-r.top / Math.max(1, section.offsetHeight - window.innerHeight));
+    const target = opts.toIndex(clamp(-r.top / Math.max(1, section.offsetHeight - window.innerHeight)));
+    const idx = Math.round(target);
+    if (idx !== shownIndex) { shownIndex = idx; opts.onIndex(idx); }
     const before = cur;
-    cur = cur < 0 ? target : cur + (target - cur) * (1 - Math.exp(-dt * 6));
+    cur = cur < 0 ? target : cur + (target - cur) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - cur) < 1e-4) cur = target;
     pmx += (mx - pmx) * (1 - Math.exp(-dt * 3));
     pmy += (my - pmy) * (1 - Math.exp(-dt * 3));
     if (Math.abs(mx - pmx) < 1e-4) pmx = mx;
     if (Math.abs(my - pmy) < 1e-4) pmy = my;
 
-    // Birleşme tamam ve hiçbir şey kıpırdamıyorsa çizme (halka dönüşü yalnızca birleşmeden önce görünür)
-    const still = cur === before && pmx === mx && pmy === my;
-    if (still && cur >= MERGED && !dirty) return;
+    // Hiçbir şey kıpırdamıyorsa çizme
+    if (cur === before && pmx === mx && pmy === my && !dirty) return;
     dirty = false;
-    opts.onProgress(cur);
 
     const narrow = W < MOBILE_W;
-    const R = narrow ? 2.8 : 6.6;
-    const phi = now / 1000 * 0.1 + cur * 1.6 + pmx * 0.4;
+    const R = narrow ? 1.9 : 2.8;       // yarıçap
+    const A = narrow ? 0.66 : 0.6;      // kart başına dönüş (radyan)
+    const DY = narrow ? 0.62 : 0.66;    // kart başına yükselme
+    const s = settle(cur);
 
-    camera.position.set(pmx * 0.8, -pmy * 0.6 + 0.2, narrow ? 15 : 17);
-    // Başlangıçta halka biraz yukarıda (başlık altta), destede ortada
-    camera.lookAt(0, lerp(narrow ? -1.1 : -0.7, narrow ? -0.35 : 0, smooth((cur - 0.15) / 0.5)), 0);
+    // Kamera: öndeki kart ekranın belli bir oranını kaplayacak uzaklıkta
+    const tan = 2 * Math.tan((camera.fov * Math.PI) / 360);
+    const fitH = narrow ? 0.44 : 0.56;
+    const fitW = narrow ? 0.7 : 0.34;
+    const d = Math.max(CARD_H / (fitH * tan), CARD_W / (fitW * tan * camera.aspect));
+    // Masaüstünde sarmal biraz sağda (başlık sol altta), dar ekranda biraz aşağıda (başlık üstte)
+    const ox = narrow ? 0 : -d * tan * camera.aspect * 0.09;
+    const oy = narrow ? d * tan * 0.115 : -d * tan * 0.02;
+    camera.position.set(ox + pmx * 0.6, oy - pmy * 0.4, R + d);
+    camera.lookAt(ox, oy, 0);
+    fog.near = d + 0.5;
+    fog.far = d + 2 * R + 9;
 
-    const deckScale = narrow ? 1.3 : 1.25;
+    const bandY = CARD_H / 2 + TILE_W / 2 + 0.12;
     for (const nd of nodes) {
-      const m = smooth((cur - 0.16 - nd.delay) / 0.45);
-      let a = nd.th + phi;
-      a = Math.atan2(Math.sin(a), Math.cos(a)); // -π..π: birleşirken fazladan tur atmasın
-      const rx = Math.sin(a) * R, rz = Math.cos(a) * R;
-      const fx = nd.card ? (nd.k - (n - 1) / 2) * 0.04 : 0;
-      const fy = nd.card ? -(n - 1 - nd.k) * 0.03 : 0;
-      const fz = nd.card ? 6.2 + nd.k * 0.18 : 3;
-      nd.mesh.position.set(lerp(rx, fx, m), lerp(nd.y, fy, m), lerp(rz, fz, m));
-      nd.mesh.rotation.set(0, lerp(a, 0, m), lerp(0, nd.card && nd.k !== n - 1 ? nd.rz : 0, m));
-      nd.mesh.scale.setScalar(nd.card ? lerp(1, deckScale, m) : lerp(1, 0.3, m));
-      nd.mat.opacity = nd.card ? 1 : 1 - smooth(m * 1.3);
-      nd.mesh.visible = nd.mat.opacity > 0.01;
-      nd.mesh.renderOrder = (nd.card ? 0 : -1000) + Math.round(nd.mesh.position.z * 10);
+      const u = nd.t - s;                 // öndeki karttan uzaklık (adım)
+      const a = u * A;
+      const near = 1 - smooth(Math.abs(u));       // 1: tam önde
+      // Öndeki kart sarmaldan biraz dışarı çıkar: komşularının önünde, tam karşıdan
+      const rad = nd.card ? R + near * 0.55 : R - 0.1;
+      const x = Math.sin(a) * rad, z = Math.cos(a) * rad;
+      nd.obj.position.set(x, u * DY + nd.band * bandY, z);
+      nd.obj.rotation.set(0, a, nd.rz);
+      nd.obj.scale.setScalar(nd.card ? 1 + near * 0.05 : 1);
+      // Arkaya gittikçe kararır; uçlar kaybolur
+      const facing = (Math.cos(a) + 1) / 2;
+      const lum = lerp(0.18, 1, Math.pow(facing, 1.8)) * (1 - Math.min(0.62, Math.abs(u) * 0.34));
+      const op = 1 - smooth((Math.abs(u) - (narrow ? 3.2 : 4.5)) / 1.5);
+      for (const m of nd.mats) { m.color.setScalar(nd.card && near > 0.98 ? 1 : lum); m.opacity = op; }
+      nd.obj.visible = op > 0.01;
+      // Saydam düzlemler arkadan öne çizilsin
+      const order = Math.round(z * 100);
+      if (nd.card) nd.obj.children.forEach((ch) => (ch.renderOrder = order));
+      else nd.obj.renderOrder = order;
     }
     renderer.render(scene, camera);
   }
@@ -321,7 +373,9 @@ export function initReviewScene(canvas: HTMLCanvasElement, section: HTMLElement,
     io.disconnect();
     ro.disconnect();
     window.removeEventListener("pointermove", onPointer);
-    nodes.forEach((nd) => { nd.mat.map?.dispose(); nd.mat.dispose(); });
+    nodes.forEach((nd) => nd.mats.forEach((m) => { if (m.map !== backMat.map) m.map?.dispose(); m.dispose(); }));
+    backMat.map?.dispose();
+    backMat.dispose();
     cardGeo.dispose();
     tileGeo.dispose();
     renderer.dispose();

@@ -1,7 +1,7 @@
 /*
  * Müşteri yorumları (K-18). Ürünlerimiz'in üstüne biner: relative + z-index (Ürünlerimiz'den yüksek),
  * bölüm zemini şeffaf; yalnızca kart opak, çevresinde geri çekilen Ürünlerimiz görünür.
- * Kart ekranı kaplar ve 200svh yapışık kalır (birleşme alanı). Zemin sıcak koyu: gün batımından
+ * Kart ekranı kaplar ve 300svh yapışık kalır (sarmal, K-19: 7 yorum sırayla öne gelir). Zemin sıcak koyu: gün batımından
  * sonra beyaz yorum kartları öne çıkar. Sis rengi kartın zemininden okunur (Testimonials.tsx).
  * Izgara modu (data-mode="grid": hareketi azalt ya da WebGL yok): yapışma ve canvas yok, yorumlar
  * düz ızgarada beyaz kartlar.
@@ -9,8 +9,8 @@
 .section {
   position: relative;
   z-index: 4;
-  height: 300vh;
-  height: 300svh;
+  height: 400vh;
+  height: 400svh;
   padding: var(--frame);
   color: #fff;
 }
@@ -24,6 +24,8 @@
   border-radius: var(--radius);
   overflow: clip;
   background: #18120e;
+  /* Yatay parmak hareketi sarmalı çevirir, dikey kaydırma tarayıcıda kalır */
+  touch-action: pan-y;
 }
 
 /* Halkanın arkasında hafif ışık: kartın ortası kenarlarından bir ton açık */
@@ -71,6 +73,55 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
   list-style: none;
+}
+
+/* İlerleme göstergesi: 7 ince çizgi, öndeki yorum turuncu ve uzun; tıklanınca o yoruma gider */
+.nav {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 4svh, 40px);
+  z-index: 3;
+  display: flex;
+  padding: 0 8px;
+  border-radius: 999px;
+  /* Kartın zemini: altından geçen karolar çizgileri yutmasın */
+  background: #18120e;
+  transform: translateX(-50%);
+}
+
+.dot {
+  position: relative;
+  width: 34px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.32);
+  transform-origin: center;
+  transform: scaleX(0.6);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+}
+
+.dot:hover::before { background: rgba(255, 255, 255, 0.7); }
+.dot[aria-current="true"]::before { background: var(--orange); transform: scaleX(1); }
+.dot:focus-visible { outline: 2px solid var(--orange); outline-offset: -6px; border-radius: 8px; }
+
+/* Duyuru: görünmez, ekran okuyucuya açık */
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Izgara modu */
@@ -147,6 +198,8 @@
 }
 
 @media (max-width: 860px) {
-  .section { height: 260vh; height: 260svh; }
+  .section { height: 360vh; height: 360svh; }
   .title { font-size: clamp(2.3rem, 10.5vw, 3.25rem); }
+  /* Dar ekranda başlık üstte (navbarın altında), sarmal ortada, gösterge altta */
+  .section:not([data-mode="grid"]) .head { top: clamp(76px, 10svh, 96px); bottom: auto; }
 }

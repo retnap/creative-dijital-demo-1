@@ -20,7 +20,8 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+/* Yatay trackpad hareketi geri/ileri sayfa geçişi yapmasın (yorum sarmalı yatay hareketi kullanır, K-19) */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { background: var(--film); color: var(--print); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
