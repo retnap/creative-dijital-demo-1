@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { camera, frameSrc } from "@/content/site";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
+import { coverProgress, recede } from "@/lib/cover";
 import s from "./CameraScroll.module.css";
 
 /*
@@ -11,6 +12,7 @@ import s from "./CameraScroll.module.css";
  * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer; .melt karenin kenarlarını zemine eritir.
  * Sahnenin son 100svh'ında Hizmetler kartı yapışkan sahnenin üstüne biner (bkz. .section
  * margin-bottom): sahne %40'a kadar kararır ve %96'ya küçülür, metin kart değmeden söner (K-14).
+ * Geri çekilme Hizmetler → Hakkımızda geçişiyle aynı koddan gelir: lib/cover.ts (K-15).
  * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13, K-14)
  */
 
@@ -152,7 +154,7 @@ export default function CameraScroll() {
       // Son vh: Hizmetler kartı sahnenin üstüne biner (örtülme)
       const coverStart = Math.max(1, range - vh);
       const a = clamp(scrolled / coverStart);
-      const cover = clamp((scrolled - coverStart) / vh);
+      const cover = coverProgress(el, vh);
 
       const target = (1 - clamp((a - FADE_IN) / (SPLIT_END - FADE_IN))) * (n - 1);
       current += (target - current) * 0.35;
@@ -176,9 +178,8 @@ export default function CameraScroll() {
       if (key === last) return;
       last = key;
       canvas.style.opacity = drawn < 0 ? "0" : String(fade);
-      // Kart binerken sahne %96'ya küçülür ve %40'a kadar kararır
-      scene.style.transform = cover ? `scale(${1 - cover * 0.04})` : "";
-      scene.style.opacity = cover ? String(1 - cover * 0.6) : "";
+      // Kart binerken sahne %96'ya küçülür ve %40'a kadar kararır (lib/cover.ts)
+      recede(scene, cover);
       copy.style.opacity = text < 1 ? String(text) : "";
     });
 

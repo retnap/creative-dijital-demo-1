@@ -9,7 +9,8 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı |
 | `founder` (Derin Yarımca, Kurucu) | Ad gerçek; fotoğraf/video yok |
 | `camera` (3 kare) | Hazır |
-| `nav` (menü bağlantıları) | Hazır; "İşler" ve "Hakkımızda" bölümleri henüz yok (K-12) |
+| `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15) |
+| `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `services.title`, `services.label` | "Fikirden yayına / aynı ekip." kullanıcı seçti (K-12) |
 
 ## Eksikler (uydurma, yer tutucu bırak)
@@ -19,12 +20,13 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | Açılış başlığı ve kısa cümle | Kullanıcı ile birlikte |
 | Gerçek iş örnekleri / portfolyo görselleri (Hizmetler kartları şimdilik Pexels, aşağıdaki tablo) | Ajans |
 | Kurucu fotoğrafı ya da videosu | Ajans |
+| Gerçek ekip fotoğrafları (Hakkımızda şimdilik Pexels, aşağıdaki tablo) | Ajans |
 | Müşteri logoları (izinli) | Ajans |
 | OG görseli, favicon | Tasarım aşamasında |
 
 ## Lisanslı fotoğraflar (Pexels)
 
-Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zorunlu değil ama kayıt burada tutulur. Orijinaller `kaynak/hizmetler/` içinde (siteye girmez), WebP kopyalar `public/media/hizmetler/`.
+Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zorunlu değil ama kayıt burada tutulur. Orijinaller `kaynak/hizmetler/` ve `kaynak/hakkimizda/` içinde (siteye girmez), WebP kopyalar `public/media/hizmetler/` ve `public/media/hakkimizda/`.
 
 | Dosya | Kullanım | Fotoğraf | Fotoğrafçı | Durum |
 |---|---|---|---|---|
@@ -35,3 +37,6 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `web-tasarim(-400).webp` | Kart: Web Tasarım & SEO | [Person Working with Graphic](https://www.pexels.com/photo/person-working-with-graphic-12902944/) | [Mizuno K](https://www.pexels.com/@mizunokozuki/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `e-ticaret(-400).webp` | Kart: E-Ticaret | [A Woman Holding Cardboard Boxes](https://www.pexels.com/photo/a-woman-holding-cardboard-boxes-7552575/) | [Hanna Pad](https://www.pexels.com/@anna-nekrashevich/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
 | `produksiyon(-400).webp` | Kart: Fotoğraf & Video Prodüksiyon | [Preview on Camera Screen](https://www.pexels.com/photo/preview-on-camera-screen-8089248/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: gerçek iş örneğiyle değiştirilecek** |
+| `hakkimizda-bg-1200.webp`, `hakkimizda-bg-2400.webp`, `hakkimizda-bg-mobil.webp` | Hakkımızda arka planı (K-15) | [Pexels 29256713](https://www.pexels.com/photo/29256713/) | suju | Hizmetler arka planının alt kısmından kırpıldı, bulanıklaştırıldı |
+| `ekip-800.webp`, `ekip-480.webp` | Hakkımızda: arkadaki fotoğraf | [Top View Photo Of People Near Wooden Table](https://www.pexels.com/photo/3183150/) | [fauxels](https://www.pexels.com/@fauxels/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
+| `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |

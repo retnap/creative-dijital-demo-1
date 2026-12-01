@@ -125,6 +125,57 @@ export const services = {
   ],
 };
 
+// "Peki biz kimiz?" bölümü (About.tsx, K-15).
+// Fotoğraflar GEÇİCİ: Pexels lisanslı çekimler, ajansın gerçek ekip fotoğraflarıyla değiştirilecek (docs/04_Icerik.md).
+export const about = {
+  id: "hakkimizda",
+  title: "Peki biz kimiz?",
+  paragraphs: [
+    "Creative Dijital, İstanbul ve Aydın'da ekipleri olan bir kreatif dijital ajans. Her markanın kendine ait bir hikâyesi olduğuna inanıyoruz; bizim işimiz o hikâyeyi doğru strateji ve doğru görüntüyle anlatmak.",
+    "Kurumsal kimliğinden sosyal medyana, reklamlarından sitene ve çekimine kadar yanındayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
+  ],
+  cta: "WhatsApp'tan tanışalım",
+  ctaAria: "WhatsApp'tan Creative Dijital ile tanışalım",
+  // Arka plan: Hizmetler'deki sisli manzaranın (Pexels 29256713) alt, çimenli kısmı; hafif bulanık.
+  // Masaüstünde geniş kırpım, dar ekranda ağacın çevresi.
+  background: {
+    srcSet: [
+      { src: "/media/hakkimizda/hakkimizda-bg-1200.webp", w: 1200 },
+      { src: "/media/hakkimizda/hakkimizda-bg-2400.webp", w: 2400 },
+    ],
+    src: "/media/hakkimizda/hakkimizda-bg-2400.webp",
+    width: 2400,
+    height: 580,
+    mobile: { src: "/media/hakkimizda/hakkimizda-bg-mobil.webp", width: 560, height: 580 },
+  },
+  photos: {
+    back: {
+      src: "/media/hakkimizda/ekip-800.webp",
+      small: "/media/hakkimizda/ekip-480.webp",
+      width: 800,
+      height: 1000,
+      alt: "Ahşap bir masanın çevresinde dizüstü bilgisayar ve tabletlerle çalışan bir ekip, yukarıdan",
+    },
+    front: {
+      src: "/media/hakkimizda/set-640.webp",
+      small: "/media/hakkimizda/set-400.webp",
+      width: 640,
+      height: 682,
+      alt: "Işıklı bir çekim setinde, kamera karşısında klaket tutan bir ekip üyesi",
+    },
+  },
+  // Alt band: rakam yok, çalışma adımları (K-15)
+  process: {
+    title: "Nasıl çalışıyoruz?",
+    steps: [
+      { title: "Dinleriz", text: "Markanı ve hedefini konuşuruz" },
+      { title: "Planlarız", text: "Strateji ve içerik takvimi" },
+      { title: "Üretiriz", text: "Çekim, tasarım, kurulum" },
+      { title: "Ölçeriz", text: "Reklam ve sonuç takibi" },
+    ],
+  },
+};
+
 // Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul)
 
 export const testimonials = [

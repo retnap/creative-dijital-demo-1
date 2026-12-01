@@ -6,19 +6,32 @@
  * Kamera sahnesinin üstüne biner (K-14): relative + z-index şart. Bölüm zemini şeffaf; kartın
  * çevresinde kararan sahne (siyah) görünür, gri şerit yok. Açık zemin kart ekranı kapladıktan sonra
  * gelen bölümlerde başlar.
+ * Hakkımızda bu bölümün son 100svh'ına biner (K-15): kart yapışık (top JS'te, lib/cover.ts),
+ * ::after örtülme payı, margin-bottom ile sonraki bölüm o paya kayar.
  */
 .section {
   position: relative;
   z-index: 1;
   padding: var(--frame);
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   color: var(--film);
+}
+
+.section::after {
+  content: "";
+  display: block;
+  height: 100vh;
+  height: 100svh;
 }
 
 .card {
   /* Ortadaki kartın genişliği; yükseklik 4:5. Hem genişliğe hem yüksekliğe göre küçülür. */
   --cw: clamp(170px, min(20vw, 21svh), 300px);
 
-  position: relative;
+  position: sticky;
+  top: var(--frame);
+  will-change: transform, opacity;
   isolation: isolate;
   display: grid;
   grid-template-rows: 1fr auto;

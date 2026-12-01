@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { services } from "@/content/site";
-import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
+import { useCoverEntry, useRecede } from "@/lib/cover";
 import s from "./Services.module.css";
 
 /*
@@ -13,6 +13,7 @@ import s from "./Services.module.css";
  * Kamera sahnesinin son 100svh'ında kart onun üstüne biner (K-14): bölüm zemini şeffaf, kart
  * yanlardan içeride ve daha yuvarlak köşeyle girer, ekranı kapladığında normal çerçeveye açılır
  * (clip-path: inset(… round …); genişlik değişmez). Navbar kartın üst kenarını izler (data-nav-edge).
+ * Hakkımızda gelirken kart yapışık kalır ve geri çekilir (K-15). Her iki geçiş de lib/cover.ts'ten.
  */
 
 const items = services.items;
@@ -26,12 +27,6 @@ function slotOf(i: number, active: number) {
 }
 
 const SWIPE = 40; // px
-
-/** Kartın girişteki daralması: yan boşluk (ekran genişliğinin oranı, px sınırlı) ve köşe çarpanı */
-const ENTRY_INSET = 0.085;
-const ENTRY_INSET_MIN = 18;
-const ENTRY_INSET_MAX = 132;
-const ENTRY_RADIUS = 2.4;
 
 export default function Services() {
   const [active, setActive] = useState(0);
@@ -74,40 +69,9 @@ export default function Services() {
     return () => ro.disconnect();
   }, [active]);
 
-  // Giriş: kart yükseldikçe yanlardan açılır, köşeleri normale döner. Tek ticker döngüsünden,
-  // yalnızca değer değişince yazar. Hareketi azalt: kart olduğu gibi gelir.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const card = cardRef.current;
-    if (!section || !card || prefersReducedMotion()) return;
-    let inset = 0;
-    let radius = 0;
-    const measure = () => {
-      inset = clamp(window.innerWidth * ENTRY_INSET, ENTRY_INSET_MIN, ENTRY_INSET_MAX);
-      radius = parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    let last = "";
-    const unsub = subscribe(() => {
-      const vh = window.innerHeight;
-      const top = section.getBoundingClientRect().top;
-      if (top > vh * 1.5 && last) return; // henüz uzakta
-      const e = smooth((vh - top) / vh); // 0: alt kenarda, 1: ekranı kapladı
-      const value = e >= 1
-        ? ""
-        : `inset(0 ${(inset * (1 - e)).toFixed(1)}px round ${(radius * (ENTRY_RADIUS - (ENTRY_RADIUS - 1) * e)).toFixed(1)}px)`;
-      const key = value || "none";
-      if (key === last) return;
-      last = key;
-      card.style.clipPath = value;
-    });
-    return () => {
-      unsub();
-      window.removeEventListener("resize", measure);
-      card.style.clipPath = "";
-    };
-  }, []);
+  // Giriş: kart kamera sahnesinin üstüne biner; çıkış: Hakkımızda gelirken yapışık kalıp geri çekilir
+  useCoverEntry(sectionRef, cardRef);
+  useRecede(sectionRef, cardRef);
 
   // Gösterge ilk ölçümden sonra kaysın (ilk yerleşimde kaymasın)
   useEffect(() => {
