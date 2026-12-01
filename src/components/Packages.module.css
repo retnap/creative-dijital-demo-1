@@ -105,7 +105,7 @@
 }
 
 .stack {
-  --pw: clamp(300px, min(32vw, 52svh), 460px);
+  --pw: clamp(300px, min(36vw, 52svh), 460px);
   --ph: 60svh;
   --drag: 0px;
   --t-l: translate3d(-58%, 4%, 0) rotate(-6deg) scale(0.88);
