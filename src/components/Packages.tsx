@@ -1,19 +1,20 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
-import { products, whatsappLink } from "@/content/site";
+import type { PointerEvent } from "react";
+import { products } from "@/content/site";
 import { useCoverEntry } from "@/lib/cover";
 import s from "./Packages.module.css";
 
 /*
- * Ürünlerimiz (K-16). Hakkımızda'nın üstüne biner (lib/cover.ts; Hakkımızda yapışık kalıp geri
- * çekilir). Kartın içinde manzaranın gökyüzü kısmı. Masaüstünde başlık ve paket adları solda,
- * kart yelpazesi sağda; dar ekranda alt alta.
+ * Ürünlerimiz (K-16, K-17). Hakkımızda'nın üstüne biner (lib/cover.ts; Hakkımızda yapışık kalıp geri
+ * çekilir). Arka planda soluklaştırılmış gün batımı. Etiket, başlık ve kısa açıklama orta üstte,
+ * altında büyük kart yelpazesi.
  * Üç paket kartı aynı anda DOM'da; konumu (etkin olana uzaklığı) data-slot ile CSS'ten gelir.
  * Kart değişince komşular transform geçişiyle kayar; karşı kenara geçen kart ortadakinin
- * arkasından dolaşır (data-wrap → keyframe). Yandaki karta tıklama, ← → tuşları (bölüm ekrandayken),
- * paket adları ve mobilde parmakla kaydırma kartı değiştirir.
+ * arkasından dolaşır (data-wrap → keyframe). Yandaki karta tıklama, ← → tuşları (bölüm ekrandayken)
+ * ve mobilde parmakla kaydırma kartı değiştirir.
  * Yandaki kartlar inert: içerikleri ekran okuyucuya ve sekmeye kapalı, öne getirme düğmesi açık.
+ * "Detayları gör": products.detailsLive false iken bağlantı değil, hiçbir yere gitmeyen düğme.
  */
 
 const pkgs = products.packages;
@@ -33,17 +34,11 @@ export default function Packages() {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
   const swiped = useRef(false); // kaydırmanın ardından gelen tıklamayı yut
 
   const step = (by: number) =>
     setState((p) => ({ active: (((p.active + by) % n) + n) % n, dir: by > 0 ? 1 : -1 }));
-  const goTo = (i: number) => {
-    const d = slotOf(i, active);
-    if (d) step(d);
-  };
-
   useCoverEntry(sectionRef, frameRef);
 
   // ← →: bölüm ekranın ortasındayken ve odak başka bir denetimde değilken
@@ -55,7 +50,7 @@ export default function Packages() {
       if (!section) return;
       const el = document.activeElement;
       const free = !el || el === document.body || section.contains(el);
-      if (!free || listRef.current?.contains(el)) return; // sekme listesi kendi tuşlarını işler
+      if (!free) return;
       const r = section.getBoundingClientRect();
       const mid = window.innerHeight / 2;
       if (r.top > mid || r.bottom < mid) return;
@@ -65,16 +60,6 @@ export default function Packages() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  // Paket adları: ok tuşları, Home, End
-  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const keys: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: n - 1 };
-    if (!(e.key in keys)) return;
-    e.preventDefault();
-    const next = ((keys[e.key] % n) + n) % n;
-    goTo(next);
-    (listRef.current?.children[next] as HTMLElement | undefined)?.focus();
-  };
 
   // Parmakla kaydırma: yatay sürükleme kartları izler, eşik aşılırsa komşuya geçer
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -109,8 +94,8 @@ export default function Packages() {
     }
   };
 
-  const current = pkgs[active];
   const bg = products.background;
+  const live = products.detailsLive;
 
   return (
     <section ref={sectionRef} id={products.id} className={s.section} aria-labelledby="urunler-title">
@@ -120,7 +105,7 @@ export default function Packages() {
           <img
             src={bg.src}
             srcSet={bg.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ")}
-            sizes="(max-aspect-ratio: 60/17) 353vh, 100vw"
+            sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
             width={bg.width}
             height={bg.height}
             alt=""
@@ -133,24 +118,7 @@ export default function Packages() {
           <div className={s.head}>
             <p className={s.label}>{products.label}</p>
             <h2 id="urunler-title" className={s.title}>{products.title}</h2>
-
-            <div ref={listRef} role="tablist" aria-label={products.listAria} className={s.list} onKeyDown={onTabKey}>
-              {pkgs.map((p, i) => (
-                <button
-                  key={p.name}
-                  id={`paket-tab-${i}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  aria-controls="paket-panel"
-                  tabIndex={i === active ? 0 : -1}
-                  className={s.tab}
-                  onClick={() => goTo(i)}
-                >
-                  {p.name}
-                </button>
-              ))}
-            </div>
+            <p className={s.intro}>{products.intro}</p>
           </div>
 
           <div className={s.stage}>
@@ -170,18 +138,24 @@ export default function Packages() {
                 return (
                   <div key={p.name} className={s.slot} data-slot={slot} data-wrap={wrap}>
                     <article
-                      id={side ? undefined : "paket-panel"}
-                      role={side ? undefined : "tabpanel"}
-                      aria-labelledby={side ? undefined : `paket-tab-${i}`}
                       className={s.card}
+                      data-tone={p.tone}
                       inert={side}
                     >
+                      <h3 className={s.name}>{p.name}</h3>
+                      <p className={s.slogan}>{p.slogan}</p>
+                      <p className={s.audience}>{p.audience}</p>
+                      <ul className={s.items}>
+                        {p.items.map((it) => (
+                          <li key={it}>{it}</li>
+                        ))}
+                      </ul>
                       <div className={s.media}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.image.src}
                           srcSet={`${p.image.small} 480w, ${p.image.src} 800w`}
-                          sizes="(max-width: 860px) 72vw, 360px"
+                          sizes="(max-width: 860px) 76vw, 420px"
                           width={800}
                           height={500}
                           alt={p.image.alt}
@@ -190,18 +164,17 @@ export default function Packages() {
                           draggable={false}
                         />
                       </div>
-                      <div className={s.body}>
-                        <h3 className={s.name}>
-                          {p.href ? <a href={p.href}>{p.name}</a> : p.name}
-                        </h3>
-                        <p className={s.slogan}>{p.slogan}</p>
-                        <p className={s.audience}>{p.audience}</p>
-                        <ul className={s.items}>
-                          {p.items.map((it) => (
-                            <li key={it}>{it}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      {live ? (
+                        <a className={s.details} href={p.href} aria-label={products.detailsAria(p.name)}>
+                          {products.details}
+                          <Arrow />
+                        </a>
+                      ) : (
+                        <button type="button" className={s.details} aria-label={products.detailsAria(p.name)} aria-disabled="true">
+                          {products.details}
+                          <Arrow />
+                        </button>
+                      )}
                     </article>
                     {side && (
                       <button
@@ -215,19 +188,17 @@ export default function Packages() {
                 );
               })}
             </div>
-
-            <a
-              className={s.cta}
-              href={whatsappLink(products.ctaMessage(current.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={products.ctaAria(current.name)}
-            >
-              {products.cta}
-            </a>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg className={s.arrow} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

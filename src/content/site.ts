@@ -66,6 +66,7 @@ export const nav = {
     { label: "Hizmetler", href: "#hizmetler" },
     { label: "İşler", href: "#isler" },
     { label: "Hakkımızda", href: "#hakkimizda" },
+    { label: "Ürünlerimiz", href: "#urunler" },
   ],
   menu: "menü.",
   close: "kapat.",
@@ -176,30 +177,34 @@ export const about = {
   },
 };
 
-// "Ürünlerimiz" bölümü (Packages.tsx, K-16). Fiyat ve uydurma rakam yok.
+// "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17). Fiyat ve uydurma rakam yok.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağını seç." ·
 // "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
 // Kart görselleri: kamera dizisinin üç aşaması, aynı kadrajdan kesit (Starter dağınık,
 // Yükseliş yarı birleşik, Dijital 360 tam birleşik).
-// href: ileride paket detay sayfası; boşken kart bağlantısız.
+// tone: kart rengi (white #ffffff, green --forest, orange --orange), Packages.module.css.
+// href: paket detay sayfası. detailsLive false iken "Detayları gör" görünür ama hiçbir yere gitmez;
+// sayfalar eklenince detailsLive: true yapmak yeter (K-17).
 export const products = {
   id: "urunler",
   label: "Ürünlerimiz",
   title: "Nereden başlayacağını seç.",
-  listAria: "Paketler",
+  intro: "Üç paket, aynı ekip. Bugünkü ihtiyacına uyanla başla, markan büyüdükçe bir üst pakete geç.",
   showAria: (name: string) => `${name} paketini öne getir`,
-  cta: "Bu paketi konuşalım",
-  ctaAria: (name: string) => `${name} paketini WhatsApp'tan konuşalım`,
-  ctaMessage: (name: string) => `Merhaba, ${name} paketi hakkında konuşmak istiyorum.`,
-  // Arka plan: Hizmetler manzarasının (Pexels 29256713) üst, gökyüzü kısmı; hafif bulanık.
+  details: "Detayları gör",
+  detailsAria: (name: string) => `Detayları gör: ${name}`,
+  detailsLive: false,
+  // Arka plan: Pexels 3580629, jplenio (docs/04_Icerik.md). Ekrana göre srcset'ten seçilir;
+  // üstüne sıcak koyu katman ve renk azaltma CSS'te (K-17).
   background: {
+    src: "/media/urunler/gunbatimi-1600.webp",
     srcSet: [
-      { src: "/media/urunler/urunler-bg-1200.webp", w: 1200 },
-      { src: "/media/urunler/urunler-bg-2400.webp", w: 2400 },
+      { src: "/media/urunler/gunbatimi-960.webp", w: 960 },
+      { src: "/media/urunler/gunbatimi-1600.webp", w: 1600 },
+      { src: "/media/urunler/gunbatimi-2400.webp", w: 2400 },
     ],
-    src: "/media/urunler/urunler-bg-2400.webp",
     width: 2400,
-    height: 680,
+    height: 1350,
   },
   // Sıra: açılışta ilki ortada, ikincisi sağda, üçüncüsü solda.
   packages: [
@@ -214,7 +219,8 @@ export const products = {
         "Küçük bütçeli reklam yönetimi",
         "Dönem sonu raporu",
       ],
-      href: "",
+      tone: "white",
+      href: "/paketler/starter",
       image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
     },
     {
@@ -228,7 +234,8 @@ export const products = {
         "Yorum ve mesaj yönetimi",
         "Performans raporu",
       ],
-      href: "",
+      tone: "green",
+      href: "/paketler/yukselis",
       image: { src: "/media/urunler/yukselis-800.webp", small: "/media/urunler/yukselis-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
     },
     {
@@ -242,7 +249,8 @@ export const products = {
         "SEO, web içeriği ve influencer yönetimi",
         "Raporlama ve strateji toplantıları",
       ],
-      href: "",
+      tone: "orange",
+      href: "/paketler/dijital-360",
       image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
     },
   ],

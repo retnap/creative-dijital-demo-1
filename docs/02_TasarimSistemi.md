@@ -5,6 +5,7 @@
 ## Sabitler
 
 - **Marka turuncusu** `#ee7432` (logodaki ton `#f5965a`). Logo göz simgesi `src/components/Logo.tsx`.
+- **Orman yeşili** `#2f4a3d` (`--forest`, K-17): koyu, parlak değil; yalnızca Ürünlerimiz'deki Yükseliş kartının zemini, üstünde beyaz metin. Turuncu kartta (`--orange` zemin) metin koyu (`--ink`); turuncu üstünde beyaz küçük metin yok.
 - **Zemin:** kamera kareleri neredeyse siyah (`#050505`) zeminde çekildi. Açılış bölümü bu tona birebir oturmalı; kenarda ton farkı ya da çizgi görünmemeli.
 - Fontlar Archivo (başlık, K-06) + Manrope (metin), self-hosted. Değişebilir (K-03), ama en fazla 2–3 aile.
 
