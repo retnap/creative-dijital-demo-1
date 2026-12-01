@@ -8,7 +8,20 @@
 
 Animasyonlu bir site olduğu için performans hedefi Simge/Ancın'dan biraz düşük tutuldu; erişilebilirlik ve SEO hedefleri aynı.
 
-> Henüz Lighthouse ölçümü yapılmadı. İlk ölçüm sonuçları bu dosyaya eklenecek.
+## Ölçümler (Lighthouse 12, mobil, yerel `npx serve out`)
+
+| | K-19 sonrası (taban) | K-20 sonrası (3 ölçüm ortancası) |
+|---|---|---|
+| Performans | 84 | 97 |
+| LCP | 4,1 sn | 2,6 sn |
+| FCP | 2,3 sn | 1,4 sn |
+| TBT | 20 ms | 20–40 ms |
+| CLS | 0 | 0 |
+| İlk boyamadan önce inen (gzip) | ~800 KB (60 kamera karesi, Hizmetler/Hakkımızda görselleri dahil) | ~265 KB (HTML + gömülü CSS 14, JS 153, fontlar 83, açılış fotoğrafı 15) |
+| Fontlar | 213 KB (Archivo latin + latin-ext, Manrope latin + latin-ext) | 83 KB (tek dosya/aile, Türkçe alt küme) |
+| Toplam sayfa ağırlığı (yükleme sonrası) | 1.307 KB | 768 KB |
+
+LCP hedefi (< 2,5 sn) sınırda: kalan gecikme Lighthouse'un simülasyonunda ana JS'nin (Next + React, ~153 KB gzip) çalışma süresi. Gerçek tarayıcıda gözlenen LCP ~0,17 sn.
 
 ## WebGL
 
@@ -20,7 +33,8 @@ Animasyonlu bir site olduğu için performans hedefi Simge/Ancın'dan biraz dü�
 
 ## Görseller
 
-- Kamera kareleri: 1920 px (~25 KB) ve 960 px (~10 KB) WebP; ilk kare `fetchpriority="high"`, diğer ikisi hemen ardından önceden yüklenir.
+- Kamera kareleri: 1920 px (~25 KB) ve 960 px (~10 KB) WebP. Açılış fotoğrafı `<head>` içinde `preload` (`fetchpriority="high"`, mobil/masaüstü `media` ile). Dizinin kalanı sayfa yüklendikten sonra (tarayıcı boşta, en geç 1,5 sn) ya da ilk kaydırma/dokunma anında başlar (K-20).
+- Alttaki bölümlerin görselleri (Hizmetler, Hakkımızda) bölüm bir ekran kala `src` alır (`useInView`); yalnızca `loading="lazy"` yetmiyordu, tarayıcının eşiği açılışta indiriyordu (K-20).
 - Yerel dosyalar `public/media/` içinde; adı küçük harf ve tireli (`kurumsal-kimlik.webp`).
 - Dönüştürme örneği: `npx sharp-cli -i kaynak.jpg -o public/media/kurumsal-kimlik.webp resize 1800 --format webp --quality 80`
 
@@ -39,9 +53,9 @@ Süre 6–8 sn, ses yok. Hedef: masaüstü < 4 MB, mobil < 1,5 MB. Video bölüm
 
 ## Fontlar
 
-- 4 aile, yalnızca kullanılan ağırlıklar. Değişken fontlar (Archivo, Manrope) tek dosya.
-- Fontlar `font-display: swap`; açılış animasyonu fontları en fazla 1,2 sn bekler.
-- İyileştirme fırsatı: Türkçe alt kümeye indirme (Simge projesindeki K-24 gibi).
+- İki aile, değişken, her biri tek dosya: `src/fonts/archivo-tr-var.woff2` (59 KB), `src/fonts/manrope-tr-var.woff2` (24 KB). `@font-face` `globals.css` başında, `font-display: swap` (K-20).
+- Türkçe alt küme: Temel Latin, Latin-1, ğĞ ıİ şŞ, tırnaklar, tireler, üç nokta, ₺, oklar. Archivo'nun genişlik ekseni 72–100 aralığına daraltıldı. Yeni bir karakter gerekirse `kaynak/fontlar/subset.py` (içindeki talimatla) yeniden çalıştırılır.
+- CSS HTML'e gömülür (`experimental.inlineCss`), ayrı CSS isteği yok.
 
 ## Önbellek ve sıkıştırma (`public/.htaccess`)
 

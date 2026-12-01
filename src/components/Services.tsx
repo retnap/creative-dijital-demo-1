@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { services } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
+import { useInView } from "@/lib/useInView";
 import s from "./Services.module.css";
 
 /*
@@ -35,6 +36,9 @@ export default function Services() {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  // Görseller bölüm bir ekran kala yüklenir: tarayıcının tembel yükleme eşiği açılışta indirip
+  // LCP ile yarıştırıyordu (K-20)
+  const near = useInView(sectionRef, { rootMargin: "100% 0px" });
   const cardRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
   const userMoved = useRef(false);
@@ -134,8 +138,8 @@ export default function Services() {
           {/* Dikey ekranda görsel yüksekliğe göre kaplar: genişliği ≈ 1,5 × yükseklik */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={services.background.src}
-            srcSet={services.background.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ")}
+            src={near ? services.background.src : undefined}
+            srcSet={near ? services.background.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ") : undefined}
             sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             width={services.background.width}
             height={services.background.height}
@@ -174,8 +178,8 @@ export default function Services() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={it.image.src}
-                    srcSet={`${it.image.small} 400w, ${it.image.src} 720w`}
+                    src={near ? it.image.src : undefined}
+                    srcSet={near ? `${it.image.small} 400w, ${it.image.src} 720w` : undefined}
                     sizes="(max-width: 860px) 60vw, 320px"
                     width={720}
                     height={900}

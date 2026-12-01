@@ -1,3 +1,26 @@
+/*
+ * Fontlar (K-20): Archivo ve Manrope değişken fontlarının Türkçe alt kümesi, kendi sunucumuzda.
+ * Kaynak: Google Fonts deposundaki tam değişken TTF'ler (OFL). Archivo'nun genişlik ekseni sitede
+ * kullanılan 72–100 aralığına daraltıldı (font-stretch 72–80 %, canvas'ta "condensed" = 75 %).
+ * Karakterler: Temel Latin, Latin-1, ğĞ ıİ şŞ, tırnaklar, tireler, üç nokta, ₺, oklar.
+ * Yeniden üretme: docs/08_Performans.md → Fontlar.
+ */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 72% 100%;
+  src: url("../fonts/archivo-tr-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/manrope-tr-var.woff2") format("woff2");
+}
+
 :root {
   --orange: #ee7432;          /* marka turuncusu — yeni tasarımda gözden geçirilecek */
   --orange-soft: #f5965a;

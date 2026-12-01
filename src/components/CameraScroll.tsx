@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { camera, frameSrc } from "@/content/site";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import { coverProgress, recede } from "@/lib/cover";
@@ -38,6 +39,9 @@ function loadOrder(n: number) {
 }
 
 export default function CameraScroll() {
+  // Açılış fotoğrafı (LCP) <head> içinde önceden yüklenir: gömülü CSS'i beklemeden istenir (K-20)
+  preload(camera.still.mobile, { as: "image", fetchPriority: "high", media: mobileQuery });
+  preload(camera.still.desktop, { as: "image", fetchPriority: "high", media: `not all and ${mobileQuery}` });
   const section = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -116,9 +120,27 @@ export default function CameraScroll() {
     // Birleşik kare (n-1): net fotoğrafın kendisi; geçişte fark görünmez
     const usePoster = () => { frames[n - 1] = poster; drawn = -1; };
 
-    // Kalanlar fotoğraftan sonra, aynı anda en fazla 4 istek (LCP önce)
+    // Kalanlar sayfa yüklendikten sonra (tarayıcı boşta, en geç 1,5 sn) ya da ilk kaydırma/dokunma
+    // anında başlar, aynı anda en fazla 4 istek: açılıştaki font, JS ve fotoğrafla yarışmasın (K-20)
     let started = false;
-    const startLoading = () => {
+    const INTENTS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+    let idleId = 0;
+    const stopWaiting = () => {
+      INTENTS.forEach((t) => window.removeEventListener(t, startLoading));
+      window.removeEventListener("load", whenIdle);
+      if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+    };
+    function whenIdle() {
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(startLoading, { timeout: 1500 });
+      else setTimeout(startLoading, 300);
+    }
+    const waitThenLoad = () => {
+      INTENTS.forEach((t) => window.addEventListener(t, startLoading, { passive: true }));
+      if (document.readyState === "complete") whenIdle();
+      else window.addEventListener("load", whenIdle, { once: true });
+    };
+    function startLoading() {
+      stopWaiting();
       if (started) return;
       started = true;
       const queue = loadOrder(n);
@@ -129,12 +151,12 @@ export default function CameraScroll() {
         }
       };
       for (let w = 0; w < 4; w++) worker();
-    };
-    const onPoster = () => { usePoster(); startLoading(); };
+    }
+    const onPoster = () => { usePoster(); waitThenLoad(); };
     if (poster.complete && poster.naturalWidth) onPoster();
     else {
       poster.addEventListener("load", onPoster, { once: true });
-      poster.addEventListener("error", () => { load(n - 1); startLoading(); }, { once: true });
+      poster.addEventListener("error", () => { load(n - 1); waitThenLoad(); }, { once: true });
     }
 
     const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
@@ -185,6 +207,7 @@ export default function CameraScroll() {
 
     return () => {
       unsub();
+      stopWaiting();
       seen.disconnect();
       window.removeEventListener("resize", onResize);
     };

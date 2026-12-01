@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  // CSS (~8 KB gzip) HTML'e gömülür: ayrı CSS isteği ilk boyamayı engellemesin (K-20)
+  experimental: { inlineCss: true },
 };
 
 export default nextConfig;

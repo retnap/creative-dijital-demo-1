@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { about, brand, whatsappLink } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
+import { useInView } from "@/lib/useInView";
 import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
 import { Eye } from "./Logo";
 import s from "./About.module.css";
@@ -35,6 +36,9 @@ function curve(pts: Pt[]) {
 
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
+  // Görseller bölüm bir ekran kala yüklenir: tarayıcının tembel yükleme eşiği açılışta indirip
+  // LCP ile yarıştırıyordu (K-20)
+  const near = useInView(sectionRef, { rootMargin: "100% 0px" });
   const cardRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
@@ -142,11 +146,11 @@ export default function About() {
     <section ref={sectionRef} id={about.id} className={s.section} aria-labelledby="hakkimizda-title">
       <div ref={cardRef} className={s.card}>
         <picture className={s.bg} aria-hidden="true">
-          <source media={MOBILE} srcSet={bg.mobile.src} width={bg.mobile.width} height={bg.mobile.height} />
+          <source media={MOBILE} srcSet={near ? bg.mobile.src : undefined} width={bg.mobile.width} height={bg.mobile.height} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={bg.src}
-            srcSet={bg.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ")}
+            src={near ? bg.src : undefined}
+            srcSet={near ? bg.srcSet.map((b) => `${b.src} ${b.w}w`).join(", ") : undefined}
             sizes="(max-aspect-ratio: 4/1) 415vh, 100vw"
             width={bg.width}
             height={bg.height}
@@ -188,8 +192,8 @@ export default function About() {
               <figure className={s.back}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={ph.back.src}
-                  srcSet={`${ph.back.small} 480w, ${ph.back.src} 800w`}
+                  src={near ? ph.back.src : undefined}
+                  srcSet={near ? `${ph.back.small} 480w, ${ph.back.src} 800w` : undefined}
                   sizes="(max-width: 860px) 62vw, 330px"
                   width={ph.back.width}
                   height={ph.back.height}
@@ -201,8 +205,8 @@ export default function About() {
               <figure className={s.front}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={ph.front.src}
-                  srcSet={`${ph.front.small} 400w, ${ph.front.src} 640w`}
+                  src={near ? ph.front.src : undefined}
+                  srcSet={near ? `${ph.front.small} 400w, ${ph.front.src} 640w` : undefined}
                   sizes="(max-width: 860px) 46vw, 250px"
                   width={ph.front.width}
                   height={ph.front.height}
