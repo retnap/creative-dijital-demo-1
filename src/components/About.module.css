@@ -147,13 +147,13 @@
   margin-top: clamp(22px, 3.6svh, 34px);
   padding: 0 28px;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--orange-burnt); /* beyaz metin 4.6:1 (K-18) */
   color: #fff;
   font: 600 15px/1 var(--body);
   transition: background-color 0.3s ease-out, transform 0.5s var(--ease);
 }
 
-.cta:hover { background: #e0631f; transform: translate3d(0, -2px, 0); }
+.cta:hover { background: #ab4512; transform: translate3d(0, -2px, 0); }
 .cta:active { transform: none; }
 
 /* İki fotoğraf: arkadaki düz, öndeki sağ altta hafif eğik */
@@ -231,7 +231,7 @@
 .num {
   font: 600 12px/1 var(--body);
   font-variant-numeric: tabular-nums;
-  color: var(--orange);
+  color: var(--orange-burnt); /* beyaz üstünde 4.6:1 (K-18) */
 }
 
 .stepTitle {

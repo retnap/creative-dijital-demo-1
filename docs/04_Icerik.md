@@ -6,7 +6,8 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 |---|---|
 | `contact` (telefon, e-posta, adresler, sosyal hesaplar), `whatsappLink()` | Gerçek, taşındı |
 | `services` (hizmetler) | Taşındı; v2 metinleri kullanıcıyla gözden geçirilecek |
-| `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı |
+| `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı. Müşteri yorumları bölümünde (K-18); metin, isim ve unvan değiştirilmez |
+| `reviews` (Müşteri yorumları bölümü) | Başlık seçimi kullanıcıda (K-18): "Bizi bir de onlardan dinle." (şimdilik), "Söz müşterilerimizde.", "Birlikte çalıştıklarımız anlatsın." |
 | `founder` (Derin Yarımca, Kurucu) | Ad gerçek; fotoğraf/video yok |
 | `camera` (3 kare) | Hazır |
 | `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15) |

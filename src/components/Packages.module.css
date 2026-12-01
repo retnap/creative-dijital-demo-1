@@ -2,20 +2,33 @@
  * Ürünlerimiz (K-16, K-17). Hakkımızda'nın üstüne biner: relative + z-index (Hakkımızda'dan yüksek),
  * bölüm zemini şeffaf; yalnızca çerçeve opak, çevresinde geri çekilen Hakkımızda görünür.
  * Çerçeve: gün batımı fotoğrafı, renk azaltılmış ve üstünde sıcak koyu katman (mor/pembe bastırılır).
- * Kartlar üç renk (data-tone): beyaz, orman yeşili, marka turuncusu. Kamera karesi kartın içinde
+ * Kartlar üç renk (data-tone): beyaz, orman yeşili, yanık turuncu (K-18). Kamera karesi kartın içinde
  * koyu, yuvarlak köşeli bir çerçevede; karenin zemini (#030303) çerçeveye erir.
  * Kart konumları .stack üzerindeki değişkenlerden gelir; karşı kenara geçen kartın
  * keyframe'i aynı değişkenleri kullanır (dar ekranda değişkenler değişir, keyframe aynı kalır).
+ * Yorumlar bu bölümün son 100svh'ına biner (K-18): çerçeve yapışık (top JS'te), ::after örtülme payı.
  */
 .section {
   position: relative;
   z-index: 3;
   padding: var(--frame);
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   color: #fff;
 }
 
+/* Örtülme payı (K-18): Yorumlar bu 100svh'a biner */
+.section::after {
+  content: "";
+  display: block;
+  height: 100vh;
+  height: 100svh;
+}
+
 .frame {
-  position: relative;
+  position: sticky;
+  top: var(--frame);
+  will-change: transform, opacity;
   isolation: isolate;
   display: flex;
   flex-direction: column;
@@ -186,13 +199,19 @@
   background: var(--forest);
 }
 
-/* Turuncu üstünde yalnızca koyu metin */
+/* Yanık turuncu zemin, beyaz metin (K-18). Beyaz 4.6:1'de kalır: soluk metin yok, küçük metin kalın */
 .card[data-tone="orange"] {
-  --c-dim: rgba(12, 12, 12, 0.78);
-  --c-line: rgba(12, 12, 12, 0.16);
-  --c-mark: var(--ink);
-  background: var(--orange);
+  --c-text: #fff;
+  --c-dim: #fff;
+  --c-line: rgba(255, 255, 255, 0.24);
+  --c-mark: #fff;
+  --c-btn: #fff;
+  --c-btn-text: var(--ink);
+  background: var(--orange-burnt);
 }
+
+.card[data-tone="orange"] .audience { font-weight: 600; }
+.card[data-tone="orange"] .items li { font-weight: 600; }
 
 .name {
   font-family: var(--display);

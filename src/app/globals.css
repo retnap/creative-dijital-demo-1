@@ -1,6 +1,7 @@
 :root {
   --orange: #ee7432;          /* marka turuncusu — yeni tasarımda gözden geçirilecek */
   --orange-soft: #f5965a;
+  --orange-burnt: #c4521a;    /* yanık turuncu: beyaz metin zemininde 4.6:1 (K-18) */
   --forest: #2f4a3d;          /* koyu orman yeşili: Yükseliş kartı (K-17) */
   --ink: #0c0c0c;
   --navy: #141414;

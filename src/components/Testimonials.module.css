@@ -1,0 +1,152 @@
+/*
+ * Müşteri yorumları (K-18). Ürünlerimiz'in üstüne biner: relative + z-index (Ürünlerimiz'den yüksek),
+ * bölüm zemini şeffaf; yalnızca kart opak, çevresinde geri çekilen Ürünlerimiz görünür.
+ * Kart ekranı kaplar ve 200svh yapışık kalır (birleşme alanı). Zemin sıcak koyu: gün batımından
+ * sonra beyaz yorum kartları öne çıkar. Sis rengi kartın zemininden okunur (Testimonials.tsx).
+ * Izgara modu (data-mode="grid": hareketi azalt ya da WebGL yok): yapışma ve canvas yok, yorumlar
+ * düz ızgarada beyaz kartlar.
+ */
+.section {
+  position: relative;
+  z-index: 4;
+  height: 300vh;
+  height: 300svh;
+  padding: var(--frame);
+  color: #fff;
+}
+
+.card {
+  position: sticky;
+  top: var(--frame);
+  isolation: isolate;
+  height: calc(100vh - 2 * var(--frame));
+  height: calc(100svh - 2 * var(--frame));
+  border-radius: var(--radius);
+  overflow: clip;
+  background: #18120e;
+}
+
+/* Halkanın arkasında hafif ışık: kartın ortası kenarlarından bir ton açık */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, #2a1e16 0%, rgba(42, 30, 22, 0) 100%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.head {
+  position: absolute;
+  left: clamp(20px, 5.6vw, 96px);
+  bottom: clamp(24px, 6svh, 64px);
+  z-index: 2;
+  right: clamp(20px, 5.6vw, 96px);
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: clamp(2.6rem, min(5.2vw, 8svh), 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 8.5em;
+}
+
+/* Sahne modunda liste görünmez ama ekran okuyucuya açık (.sr-only ile aynı) */
+.list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  list-style: none;
+}
+
+/* Izgara modu */
+/* Ekranı tam kaplar: altında yapışık Ürünlerimiz görünmesin */
+.section[data-mode="grid"] { height: auto; min-height: 100vh; min-height: 100svh; }
+
+.section[data-mode="grid"] .card {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100svh - 2 * var(--frame));
+  padding: clamp(92px, 11svh, 112px) clamp(16px, 5.6vw, 96px) clamp(32px, 6svh, 72px);
+}
+
+.section[data-mode="grid"] .canvas { display: none; }
+
+.section[data-mode="grid"] .head {
+  position: static;
+  margin-bottom: clamp(24px, 4svh, 40px);
+}
+
+.section[data-mode="grid"] .list {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.item {
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.item figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+}
+
+.quote {
+  flex: 1;
+  font: 600 1rem/1.5 var(--body);
+  text-wrap: pretty;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(12, 12, 12, 0.12);
+}
+
+.name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.role {
+  font: 500 14px/1.4 var(--body);
+  color: #55524e;
+}
+
+@media (max-width: 860px) {
+  .section { height: 260vh; height: 260svh; }
+  .title { font-size: clamp(2.3rem, 10.5vw, 3.25rem); }
+}

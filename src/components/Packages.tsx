@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { products } from "@/content/site";
-import { useCoverEntry } from "@/lib/cover";
+import { useCoverEntry, useRecede } from "@/lib/cover";
 import s from "./Packages.module.css";
 
 /*
@@ -15,6 +15,7 @@ import s from "./Packages.module.css";
  * ve mobilde parmakla kaydırma kartı değiştirir.
  * Yandaki kartlar inert: içerikleri ekran okuyucuya ve sekmeye kapalı, öne getirme düğmesi açık.
  * "Detayları gör": products.detailsLive false iken bağlantı değil, hiçbir yere gitmeyen düğme.
+ * Yorumlar gelirken çerçeve yapışık kalır ve geri çekilir (K-18, lib/cover.ts).
  */
 
 const pkgs = products.packages;
@@ -40,6 +41,7 @@ export default function Packages() {
   const step = (by: number) =>
     setState((p) => ({ active: (((p.active + by) % n) + n) % n, dir: by > 0 ? 1 : -1 }));
   useCoverEntry(sectionRef, frameRef);
+  useRecede(sectionRef, frameRef);
 
   // ← →: bölüm ekranın ortasındayken ve odak başka bir denetimde değilken
   useEffect(() => {

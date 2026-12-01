@@ -5,7 +5,8 @@
 ## Sabitler
 
 - **Marka turuncusu** `#ee7432` (logodaki ton `#f5965a`). Logo göz simgesi `src/components/Logo.tsx`.
-- **Orman yeşili** `#2f4a3d` (`--forest`, K-17): koyu, parlak değil; yalnızca Ürünlerimiz'deki Yükseliş kartının zemini, üstünde beyaz metin. Turuncu kartta (`--orange` zemin) metin koyu (`--ink`); turuncu üstünde beyaz küçük metin yok.
+- **Yanık turuncu** `#c4521a` (`--orange-burnt`, K-18): beyaz metin taşıyan ya da beyaz zemin üstünde metin olan her turuncu. Beyazla kontrast 4.6:1 (AA). Marka turuncusu `#ee7432` beyazla yalnızca 2.9:1 verir; bu yüzden **beyaz yazı marka turuncusunun üstüne, marka turuncusu da beyaz zemine küçük metin olarak konmaz**. Kullanım: Dijital 360 kartının zemini (beyaz metin, soluk metin yok, küçük metin 600 ağırlık), Hakkımızda'daki WhatsApp butonu (üzerine gelince `#ab4512`), "Nasıl çalışıyoruz?" sıra numaraları 01–04. Kullanıcının verdiği `#c8561a` beyazla 4.37:1'de kaldığı için bir ton koyusu seçildi. Marka turuncusu metinsiz yerlerde kalır: göz simgesi, ince işaretler, yorum sahnesinin karoları.
+- **Orman yeşili** `#2f4a3d` (`--forest`, K-17): koyu, parlak değil; Ürünlerimiz'deki Yükseliş kartının zemini (üstünde beyaz metin), yorum sahnesinin karoları ve kartlardaki baş harf dairesi (K-18).
 - **Zemin:** kamera kareleri neredeyse siyah (`#050505`) zeminde çekildi. Açılış bölümü bu tona birebir oturmalı; kenarda ton farkı ya da çizgi görünmemeli.
 - Fontlar Archivo (başlık, K-06) + Manrope (metin), self-hosted. Değişebilir (K-03), ama en fazla 2–3 aile.
 

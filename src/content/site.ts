@@ -182,7 +182,7 @@ export const about = {
 // "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
 // Kart görselleri: kamera dizisinin üç aşaması, aynı kadrajdan kesit (Starter dağınık,
 // Yükseliş yarı birleşik, Dijital 360 tam birleşik).
-// tone: kart rengi (white #ffffff, green --forest, orange --orange), Packages.module.css.
+// tone: kart rengi (white #ffffff, green --forest, orange --orange-burnt #c4521a, K-18), Packages.module.css.
 // href: paket detay sayfası. detailsLive false iken "Detayları gör" görünür ama hiçbir yere gitmez;
 // sayfalar eklenince detailsLive: true yapmak yeter (K-17).
 export const products = {
@@ -220,7 +220,7 @@ export const products = {
         "Dönem sonu raporu",
       ],
       tone: "white",
-      href: "/paketler/starter",
+      href: "/paketler/starter/",
       image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
     },
     {
@@ -235,7 +235,7 @@ export const products = {
         "Performans raporu",
       ],
       tone: "green",
-      href: "/paketler/yukselis",
+      href: "/paketler/yukselis/",
       image: { src: "/media/urunler/yukselis-800.webp", small: "/media/urunler/yukselis-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
     },
     {
@@ -250,13 +250,24 @@ export const products = {
         "Raporlama ve strateji toplantıları",
       ],
       tone: "orange",
-      href: "/paketler/dijital-360",
+      href: "/paketler/dijital-360/",
       image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
     },
   ],
 };
 
-// Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul)
+// "Müşteri yorumları" bölümü (Testimonials.tsx, K-18). Yorumların kendisi aşağıdaki testimonials dizisinde.
+// Başlık seçenekleri (kesin seçim kullanıcıda): "Bizi bir de onlardan dinle." ·
+// "Söz müşterilerimizde." · "Birlikte çalıştıklarımız anlatsın."
+// mobileCards: dar ekranda sahnede gösterilen kart sayısı (hepsi gizli listede ve hareketi azalt ızgarasında).
+export const reviews = {
+  id: "yorumlar",
+  title: "Bizi bir de onlardan dinle.",
+  listLabel: "Müşteri yorumları",
+  mobileCards: 5,
+};
+
+// Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul). Metin, isim ve unvan değiştirilmez.
 
 export const testimonials = [
   { quote: "Profesyonel ekibi ve yaratıcı fikirleriyle gerçekten fark yaratan bir ajans. Dijital dünyada güvenle çalışabileceğiniz bir adres.", name: "Gül Eser", role: "Citroën · Müşteri İlişkileri Müdürü" },

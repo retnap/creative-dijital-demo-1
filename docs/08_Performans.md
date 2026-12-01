@@ -12,7 +12,7 @@ Animasyonlu bir site olduğu için performans hedefi Simge/Ancın'dan biraz dü�
 
 ## WebGL
 
-- Ağır kütüphaneler (three.js vb.) eklenirse dinamik import ile, ana pakete girmez. Kamera sahnesi için WebGL gerekmez (K-02).
+- Ağır kütüphaneler (three.js vb.) eklenirse dinamik import ile, ana pakete girmez. Kamera sahnesi için WebGL gerekmez (K-02). three.js yalnızca Müşteri yorumları sahnesinde, bölüm yaklaşınca yüklenir (K-18).
 - Sahne yalnızca bölüm görünürken çizilir; bölümden çıkınca döngü durur.
 - Piksel oranı ≤ 2 (mobil ≤ 1,5). Doku boyutu ≤ 4096 px.
 - Bulanıklık: masaüstünde 12, mobilde 6 örnek.
