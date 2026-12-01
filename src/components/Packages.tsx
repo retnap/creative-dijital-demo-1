@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { products } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
+import { SELECT_PACKAGE } from "@/lib/select";
 import s from "./Packages.module.css";
 
 /*
@@ -42,6 +43,17 @@ export default function Packages() {
     setState((p) => ({ active: (((p.active + by) % n) + n) % n, dir: by > 0 ? 1 : -1 }));
   useCoverEntry(sectionRef, frameRef);
   useRecede(sectionRef, frameRef);
+
+  // Footer'daki paket bağlantısı: sayfa bölüme kayarken o paket öne gelir (K-22)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const i = (e as CustomEvent<number>).detail;
+      if (!Number.isInteger(i)) return;
+      setState((p) => (p.active === i ? p : { active: i, dir: 1 }));
+    };
+    window.addEventListener(SELECT_PACKAGE, on);
+    return () => window.removeEventListener(SELECT_PACKAGE, on);
+  }, []);
 
   // ← →: bölüm ekranın ortasındayken ve odak başka bir denetimde değilken
   useEffect(() => {

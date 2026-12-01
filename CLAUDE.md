@@ -32,7 +32,7 @@ Tek sayfa, Türkçe. Veritabanı, admin paneli, üyelik yok. İletişim WhatsApp
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict), **statik çıktı** (`output: "export"` → `out/`)
 - **CSS Modules** + `src/app/globals.css`. Tailwind ya da UI kütüphanesi yok.
 - **Lenis** yumuşak kaydırma + tek `requestAnimationFrame` döngüsü (`src/lib/ticker.ts`)
-- Fontlar self-hosted (Fontsource): Archivo, Manrope. Google Fonts CDN yok.
+- Fontlar kendi sunucumuzda: Archivo ve Manrope değişken fontlarının Türkçe alt kümesi (`src/fonts/`, `@font-face` `globals.css`'te, K-20). Google Fonts CDN yok.
 - Animasyon kütüphanesi (GSAP/Motion vb.) **henüz seçilmedi** (K-04); gerekirse öner, onay al.
 - Barındırma: statik (Hostinger), güvenlik ve önbellek başlıkları `public/.htaccess`.
 

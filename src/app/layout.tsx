@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Creative Dijital İstanbul: kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon. İstanbul ve Aydın.",
   openGraph: { title: "Creative Dijital İstanbul", locale: "tr_TR", type: "website" },
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };
 

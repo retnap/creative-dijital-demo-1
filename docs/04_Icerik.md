@@ -14,6 +14,7 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `products` (Ürünlerimiz, 3 paket) | Paket adları, sloganlar ve maddeler kullanıcıdan (K-16). Başlık seçimi kullanıcıda. Kısa açıklama (`intro`) Claude taslağı, onay bekliyor (K-17). `href` hazır, detay sayfaları yok (`detailsLive: false`) |
 | `services.title`, `services.label` | "Fikirden yayına / aynı ekip." kullanıcı seçti (K-12) |
+| `footer` (CTA kartı + panel, K-22) | CTA başlık seçimi kullanıcıda: "Anlat bakalım, / nereden başlıyoruz?" (şimdilik), "Fikrin hazırsa, / ekip de hazır.", "Bir sonraki kare / senin markan olsun.". Açıklama ve tanıtım cümlesi onaylı metinlerden (`camera.steps`, PRODUCT.md) |
 
 ## Eksikler (uydurma, yer tutucu bırak)
 
@@ -24,7 +25,9 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | Kurucu fotoğrafı ya da videosu | Ajans |
 | Gerçek ekip fotoğrafları (Hakkımızda şimdilik Pexels, aşağıdaki tablo) | Ajans |
 | Müşteri logoları (izinli) | Ajans |
-| OG görseli, favicon | Tasarım aşamasında |
+| OG görseli | Tasarım aşamasında (favicon yapıldı, K-22) |
+| Aydın ofisinin açık adresi (`contact.offices`, footer'da şimdilik yalnızca "Aydın") | Ajans |
+| Instagram ve LinkedIn adresleri (`contact.instagram`, `contact.linkedin` hâlâ `#`; footer'da ikon gösterilmiyor) | Ajans |
 
 ## Lisanslı fotoğraflar (Pexels)
 

@@ -25,7 +25,7 @@ LCP hedefi (< 2,5 sn) sınırda: kalan gecikme Lighthouse'un simülasyonunda ana
 
 ## WebGL
 
-- Ağır kütüphaneler (three.js vb.) eklenirse dinamik import ile, ana pakete girmez. Kamera sahnesi için WebGL gerekmez (K-02). three.js yalnızca Müşteri yorumları sahnesinde, bölüm yaklaşınca yüklenir (K-18).
+- Ağır kütüphaneler (three.js vb.) eklenirse dinamik import ile, ana pakete girmez. Kamera sahnesi için WebGL gerekmez (K-02). three.js yalnızca Müşteri yorumları sahnesinde, bölüm yaklaşınca yüklenir (K-18). Yorum halkası boşta yavaşça döndüğü için bölüm görünürken her kare çizilir; görünmezken abonelik kalkar, deste tamamlanıp fare durunca çizim durur (K-21).
 - Sahne yalnızca bölüm görünürken çizilir; bölümden çıkınca döngü durur.
 - Piksel oranı ≤ 2 (mobil ≤ 1,5). Doku boyutu ≤ 4096 px.
 - Bulanıklık: masaüstünde 12, mobilde 6 örnek.

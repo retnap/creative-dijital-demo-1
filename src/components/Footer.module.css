@@ -1,0 +1,232 @@
+/*
+ * Footer (K-22). Izgara: CTA kartı 1–2. satır, beyaz panel zemini 2–3. satır, içerik 3. satır.
+ * İki 1fr satır kartın yüksekliğini eşit böler: kart panelin üst kenarına tam yarı yarıya biner.
+ * Kart yanık turuncu (--orange-burnt, Dijital 360 kartıyla aynı ton, K-22): beyaz yazı marka turuncusunda
+ * (#ee7432, 2.9:1) okunmuyor; yanık turuncuda 4.6:1. Bütün yazılar tam beyaz, küçük metin 600 ağırlık.
+ */
+.footer {
+  position: relative;
+  z-index: 5; /* yapışık yorum kartının üstünde */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr auto;
+  padding-top: clamp(48px, 8svh, 96px);
+  color: var(--ink);
+}
+
+/* CTA kartı */
+.cta {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  z-index: 2;
+  position: relative;
+  justify-self: center;
+  width: min(1120px, calc(100% - 2 * var(--pad) - 2 * var(--frame)));
+  padding: clamp(44px, min(4.2vw, 7svh), 64px) clamp(24px, 5vw, 72px);
+  border-radius: clamp(24px, 2.6vw, 36px);
+  overflow: hidden;
+  background: var(--orange-burnt);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 30px 60px -36px rgba(5, 5, 5, 0.55);
+}
+
+/* Zeminde çok soluk, büyük kıvrımlar (göz simgesinin dış hattı): beyazın %7'si, çizginin üstünde bile
+   yazı kontrastı 4.5:1'in üstünde kalır */
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  color: #fff;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  align-items: center;
+  font-size: clamp(2.4rem, min(4.6vw, 7.6svh), 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+/* Yazının arkasında zemin renginde yumuşak hale: kıvrımlar yazıya değmeden söner, yazının altındaki her
+   piksel tam yanık turuncu kalır (beyaz 4.6:1; çizginin üstünde 4.1:1'e düşerdi).
+   Katmanlar kartın içinde: desen −2, haleler −1, yazılar üstte; hiçbir hale komşu satırın harflerini örtmez. */
+.title span { position: relative; }
+.title span::before,
+.text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--orange-burnt);
+  box-shadow: 0 0 24px 18px var(--orange-burnt);
+}
+
+.text {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  margin-top: clamp(14px, 1.6vw, 20px);
+  font: 600 clamp(1rem, 1.3vw, 1.125rem)/1.5 var(--body);
+  color: #fff;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 15px var(--body);
+  letter-spacing: 0.01em;
+  transition: background-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.button:hover { background: var(--print); }
+.button:active { transform: scale(0.98); }
+.button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Beyaz panel */
+.panel {
+  grid-row: 2 / 4;
+  grid-column: 1;
+  margin: 0 var(--frame) var(--frame);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.inner {
+  grid-row: 3;
+  grid-column: 1;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  column-gap: clamp(40px, 6vw, 96px);
+  row-gap: clamp(36px, 5svh, 56px);
+  width: min(1120px, calc(100% - 2 * var(--pad) - 2 * var(--frame)));
+  justify-self: center;
+  padding: clamp(44px, 6svh, 64px) 0 clamp(20px, 3svh, 32px);
+  margin-bottom: var(--frame);
+}
+
+.brand { max-width: 380px; }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.eye {
+  width: 46px;
+  height: auto;
+  color: var(--orange);
+}
+
+.intro {
+  margin-top: 18px;
+  font: 500 15px/1.6 var(--body);
+  color: #4a4642;
+  text-wrap: pretty;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  transition: background-color 0.3s var(--ease);
+}
+.social a:hover { background: var(--orange-burnt); }
+.social svg { width: 20px; height: 20px; }
+
+.cols {
+  display: grid;
+  /* İletişim sütunu geniş: e-posta adresi tek satıra sığsın */
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.head {
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.col ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  font: 500 15px/1.45 var(--body);
+  color: #2e2b28;
+}
+
+.col a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+.col a:hover { color: var(--orange-burnt); text-decoration-color: currentColor; }
+.col a:focus-visible, .logo:focus-visible, .social a:focus-visible { outline: 2px solid var(--orange-burnt); outline-offset: 3px; border-radius: 4px; }
+.social a:focus-visible { border-radius: 50%; }
+
+/* E-posta uzun: yine de sığmazsa bölünebilsin */
+.col li { overflow-wrap: break-word; }
+
+.office { color: #55524e; }
+
+.copy {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid rgba(12, 12, 12, 0.1);
+  font: 500 13px/1.4 var(--body);
+  color: #6b6661;
+}
+
+.footer ::selection { background: var(--orange); color: #fff; }
+
+@media (max-width: 960px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .brand { max-width: 520px; }
+}
+
+/* Mobil: CTA tam genişlik (çerçeve payı kadar içeride), sütunlar alt alta */
+@media (max-width: 640px) {
+  .cta { width: calc(100% - 2 * var(--frame)); padding: 44px 22px; }
+  .title { font-size: clamp(2.1rem, 9.6vw, 2.75rem); }
+  .inner { width: calc(100% - 2 * var(--frame) - 40px); padding-top: 48px; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}

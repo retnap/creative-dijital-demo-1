@@ -7,6 +7,12 @@ export const contact = {
   phoneIntl: "905300476895",
   address: "Sosko İş Hanı, İstanbul",
   cities: "İstanbul · Aydın",
+  // Açık adresler (footer). Aydın'ın açık adresi henüz yok: line boş kalır, yalnızca şehir yazılır (docs/04_Icerik.md).
+  offices: [
+    { city: "İstanbul", line: "Sosko İş Hanı" },
+    { city: "Aydın", line: "" },
+  ],
+  // Sosyal medya: gerçek adres yokken "#" kalır ve footer'da ikon gösterilmez (K-22)
   instagram: "#",
   linkedin: "#",
 };
@@ -53,7 +59,7 @@ export const brand = {
   wordmark: "creative",
   name: "Creative Dijital İstanbul",
   cta: "WhatsApp'tan yaz",
-  ctaAria: "WhatsApp'tan Creative Dijital'e yaz",
+  ctaAria: "WhatsApp'tan yaz: Creative Dijital İstanbul",
   ctaMessage: "Merhaba, sitenizden yazıyorum.",
 };
 
@@ -136,7 +142,7 @@ export const about = {
     "Kurumsal kimliğinden sosyal medyana, reklamlarından sitene ve çekimine kadar yanındayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
   ],
   cta: "WhatsApp'tan tanışalım",
-  ctaAria: "WhatsApp'tan Creative Dijital ile tanışalım",
+  ctaAria: "WhatsApp'tan tanışalım: Creative Dijital İstanbul",
   // Arka plan: Hizmetler'deki sisli manzaranın (Pexels 29256713) alt, çimenli kısmı; hafif bulanık.
   // Masaüstünde geniş kırpım, dar ekranda ağacın çevresi.
   background: {
@@ -256,17 +262,13 @@ export const products = {
   ],
 };
 
-// "Müşteri yorumları" bölümü (Testimonials.tsx, K-18, sarmal K-19). Yorumların kendisi aşağıdaki testimonials dizisinde.
+// "Müşteri yorumları" bölümü (Testimonials.tsx, K-18, halka K-21). Yorumların kendisi aşağıdaki testimonials dizisinde.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Bizi bir de onlardan dinle." ·
 // "Söz müşterilerimizde." · "Birlikte çalıştıklarımız anlatsın."
 export const reviews = {
   id: "yorumlar",
   title: "Bizi bir de onlardan dinle.",
   listLabel: "Müşteri yorumları",
-  // Sarmalın altındaki ilerleme göstergesi ve ekran okuyucu duyurusu ({n}, {total}, {name}, {role}, {quote})
-  navLabel: "Yorum seç",
-  itemLabel: "{n}. yorum: {name}",
-  live: "{n}. yorum, {total} yorumdan. {name}, {role}: {quote}",
 };
 
 // Eski sitedeki gerçek müşteri yorumları (creativedijital.istanbul). Metin, isim ve unvan değiştirilmez.
@@ -285,3 +287,26 @@ export const founder = {
   name: "Derin Yarımca",
   role: "Kurucu",
 };
+
+// Footer (Footer.tsx, K-22): koyu CTA kartı + beyaz panel. Yorumlardan sonra normal akışla gelir.
+// CTA başlığı seçenekleri (kesin seçim kullanıcıda): "Anlat bakalım, / nereden başlıyoruz?" ·
+// "Fikrin hazırsa, / ekip de hazır." · "Bir sonraki kare / senin markan olsun."
+export const footer = {
+  cta: {
+    title: ["Anlat bakalım,", "nereden başlıyoruz?"],
+    text: "WhatsApp'tan yaz, hızlıca dönelim.",
+    button: "WhatsApp'tan yaz",
+    buttonAria: "WhatsApp'tan yaz: Creative Dijital İstanbul",
+  },
+  // PRODUCT.md'deki tanımdan ve onaylı "her şey tek ekipte" farkından
+  intro: "İstanbul ve Aydın merkezli kreatif dijital ajans. Kimlik, sosyal medya, reklam, web ve çekim tek ekipte.",
+  socialAria: "Sosyal medya",
+  social: { instagram: "Instagram", linkedin: "LinkedIn" },
+  columns: {
+    services: "Hizmetler",
+    products: "Ürünlerimiz",
+    contact: "İletişim",
+  },
+  copyright: "© 2026 Creative Dijital İstanbul",
+};
+

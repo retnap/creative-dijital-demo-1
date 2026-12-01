@@ -4,6 +4,7 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import { services } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
 import { useInView } from "@/lib/useInView";
+import { SELECT_SERVICE } from "@/lib/select";
 import s from "./Services.module.css";
 
 /*
@@ -76,6 +77,16 @@ export default function Services() {
   // Giriş: kart kamera sahnesinin üstüne biner; çıkış: Hakkımızda gelirken yapışık kalıp geri çekilir
   useCoverEntry(sectionRef, cardRef);
   useRecede(sectionRef, cardRef);
+
+  // Footer'daki hizmet bağlantısı: sayfa bölüme kayarken o hizmetin sekmesi seçilir (K-22)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const i = (e as CustomEvent<number>).detail;
+      if (Number.isInteger(i)) setActive(((i % n) + n) % n);
+    };
+    window.addEventListener(SELECT_SERVICE, on);
+    return () => window.removeEventListener(SELECT_SERVICE, on);
+  }, []);
 
   // Gösterge ilk ölçümden sonra kaysın (ilk yerleşimde kaymasın)
   useEffect(() => {
@@ -215,7 +226,6 @@ export default function Services() {
                 role="tab"
                 aria-selected={i === active}
                 aria-controls="hizmet-panel"
-                aria-label={it.title}
                 tabIndex={i === active ? 0 : -1}
                 className={s.tab}
                 onClick={() => go(i)}

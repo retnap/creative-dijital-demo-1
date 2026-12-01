@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Göz simgesi (Logo.tsx, viewBox 0 0 120 64), marka turuncusu; iç daire beyaz -->
+  <g transform="translate(2 15) scale(0.5)">
+    <path d="M2 32 C24 4 96 4 118 32 C96 60 24 60 2 32 Z" fill="#ee7432"/>
+    <circle cx="60" cy="32" r="22" fill="#fff"/>
+    <path d="M60 10v44M38 32h44" stroke="#ee7432" stroke-width="2.6"/>
+    <path d="M60 20 C61.5 29 63 30.5 72 32 C63 33.5 61.5 35 60 44 C58.5 35 57 33.5 48 32 C57 30.5 58.5 29 60 20 Z" fill="#ee7432"/>
+  </g>
+</svg>

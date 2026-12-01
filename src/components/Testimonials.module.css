@@ -1,16 +1,18 @@
 /*
- * Müşteri yorumları (K-18). Ürünlerimiz'in üstüne biner: relative + z-index (Ürünlerimiz'den yüksek),
+ * Müşteri yorumları (K-18, halka K-21). Ürünlerimiz'in üstüne biner: relative + z-index (Ürünlerimiz'den yüksek),
  * bölüm zemini şeffaf; yalnızca kart opak, çevresinde geri çekilen Ürünlerimiz görünür.
- * Kart ekranı kaplar ve 300svh yapışık kalır (sarmal, K-19: 7 yorum sırayla öne gelir). Zemin sıcak koyu: gün batımından
- * sonra beyaz yorum kartları öne çıkar. Sis rengi kartın zemininden okunur (Testimonials.tsx).
+ * Kart ekranı kaplar ve 200svh yapışık kalır: ilk ekranda halka dönerek yorumları öne getirir, kısa bir
+ * sakinleşmeden sonra kartlar desteye toplanır; deste yapışma bitmeden oturur, kalan payda sabit durur
+ * (reviewScene.ts). Zemin sıcak koyu.
+ * Sis rengi kartın zemininden okunur (Testimonials.tsx).
  * Izgara modu (data-mode="grid": hareketi azalt ya da WebGL yok): yapışma ve canvas yok, yorumlar
  * düz ızgarada beyaz kartlar.
  */
 .section {
   position: relative;
   z-index: 4;
-  height: 400vh;
-  height: 400svh;
+  height: 300vh;
+  height: 300svh;
   padding: var(--frame);
   color: #fff;
 }
@@ -24,8 +26,6 @@
   border-radius: var(--radius);
   overflow: clip;
   background: #18120e;
-  /* Yatay parmak hareketi sarmalı çevirir, dikey kaydırma tarayıcıda kalır */
-  touch-action: pan-y;
 }
 
 /* Halkanın arkasında hafif ışık: kartın ortası kenarlarından bir ton açık */
@@ -34,7 +34,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 70% 60% at 50% 42%, #2a1e16 0%, rgba(42, 30, 22, 0) 100%);
+  background: radial-gradient(ellipse 70% 60% at 50% 56%, #2a1e16 0%, rgba(42, 30, 22, 0) 100%);
 }
 
 .canvas {
@@ -46,22 +46,25 @@
 
 .head {
   position: absolute;
-  left: clamp(20px, 5.6vw, 96px);
-  bottom: clamp(24px, 6svh, 64px);
+  top: clamp(84px, 11svh, 112px);
+  left: clamp(20px, 4vw, 64px);
+  right: clamp(20px, 4vw, 64px);
   z-index: 2;
-  right: clamp(20px, 5.6vw, 96px);
+  text-align: center;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
+/* Başlık halkanın üstünde, geniş: arkasından geçen karolar ve kartlar onu yutmasın diye üstte
+   zemine koyulaşan bant (.card::after) */
 .title {
   font-family: var(--display);
   font-weight: 700;
   font-stretch: 78%;
-  font-size: clamp(2.6rem, min(5.2vw, 8svh), 5rem);
-  line-height: 0.96;
+  font-size: clamp(2.4rem, min(6.4vw, 11svh), 6rem);
+  line-height: 0.94;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  max-width: 8.5em;
 }
 
 /* Sahne modunda liste görünmez ama ekran okuyucuya açık (.sr-only ile aynı) */
@@ -75,67 +78,15 @@
   list-style: none;
 }
 
-/* Sahne modunda başlığın arkası: sol altta zemin rengine koyulaşır, arkadan geçen açık kartlar
-   beyaz başlığı yutmasın (masaüstünde başlık sol altta) */
+/* Sahne modunda başlığın arkası: üst kenardan zemin rengine koyulaşan bant */
 .section[data-mode="scene"] .card::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
+  inset: 0 0 auto;
   z-index: 1;
-  width: min(760px, 70%);
-  height: min(420px, 55%);
-  background: radial-gradient(ellipse 100% 100% at 0% 100%, rgba(24, 18, 14, 0.94) 0%, rgba(24, 18, 14, 0.78) 38%, rgba(24, 18, 14, 0) 72%);
+  height: min(340px, 42%);
+  background: linear-gradient(to bottom, rgba(24, 18, 14, 0.92) 0%, rgba(24, 18, 14, 0.7) 45%, rgba(24, 18, 14, 0) 100%);
   pointer-events: none;
-}
-
-/* İlerleme göstergesi: 7 ince çizgi, öndeki yorum turuncu ve uzun; tıklanınca o yoruma gider */
-.nav {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(16px, 4svh, 40px);
-  z-index: 3;
-  display: flex;
-  padding: 0 8px;
-  border-radius: 999px;
-  /* Kartın zemini: altından geçen karolar çizgileri yutmasın */
-  background: #18120e;
-  transform: translateX(-50%);
-}
-
-.dot {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-}
-
-.dot::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  right: 9px;
-  top: 21px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.32);
-  transform-origin: center;
-  transform: scaleX(0.6);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
-}
-
-.dot:hover::before { background: rgba(255, 255, 255, 0.7); }
-.dot[aria-current="true"]::before { background: var(--orange); transform: scaleX(1); }
-.dot:focus-visible { outline: 2px solid var(--orange); outline-offset: -6px; border-radius: 8px; }
-
-/* Duyuru: görünmez, ekran okuyucuya açık */
-.live {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 /* Izgara modu */
@@ -156,6 +107,7 @@
 .section[data-mode="grid"] .head {
   position: static;
   margin-bottom: clamp(24px, 4svh, 40px);
+  text-align: left;
 }
 
 .section[data-mode="grid"] .list {
@@ -211,20 +163,7 @@
   color: #55524e;
 }
 
-/* Masaüstünde gösterge sağ altta, başlığın alt çizgisi hizasında: ortada başlığa binmesin */
-@media (min-width: 861px) {
-  .nav {
-    left: auto;
-    right: clamp(20px, 5.6vw, 96px);
-    bottom: clamp(24px, 6svh, 64px);
-    transform: none;
-  }
-}
-
 @media (max-width: 860px) {
-  .section { height: 360vh; height: 360svh; }
-  .section[data-mode="scene"] .card::after { display: none; }
-  .title { font-size: clamp(2.3rem, 10.5vw, 3.25rem); }
-  /* Dar ekranda başlık üstte (navbarın altında), sarmal ortada, gösterge altta */
-  .section:not([data-mode="grid"]) .head { top: clamp(76px, 10svh, 96px); bottom: auto; }
+  .title { font-size: clamp(2.3rem, 11vw, 3.5rem); }
+  .section[data-mode="scene"] .card::after { height: min(260px, 34%); }
 }
