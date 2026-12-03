@@ -7,3 +7,9 @@ out/
 next-env.d.ts
 .impeccable/config.local.json
 .claude/settings.local.json
+.vercel
+Inspirationals/
+# üçüncü taraf ekran görüntüleri (Grail karşılaştırması) public repoda olmaz
+docs/ekran/k21-karsilastirma-*.jpg
+# filigranlı Kling orijinali
+kaynak/kamera/birlesme-kling-orijinal.mp4
