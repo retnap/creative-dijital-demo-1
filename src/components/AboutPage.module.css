@@ -39,22 +39,69 @@
   color: var(--ink);
 }
 
-/* Sisli orman fotoğrafının yalnızca üst gökyüzü: çok soluk, aşağı doğru kırık beyaza erir (maske),
-   ağaçlar maskenin saydam kısmında kalır. Mobilde fotoğraf yüksekliği ekrana göre, ortadan kırpılır. */
-.sky {
-  position: absolute;
+/* Sabit fotoğraf katmanı (K-26): sayfanın arkasında, ekranı kaplar. Dosya kırık beyaza %58 karıştırılmış.
+   --t (JS, 0 → 1): açılış ekranı boyunca kaydırma. Fotoğraf opaklığı 1 → 0.224 (görünür %58 → %13).
+   Tül iki katman, rengi zeminin kendisi (--page-bg; adaçayı bölümünde adaçayı):
+   - açılış tülü (.hero::before): başlıkla birlikte kayar, yalnızca turuncu son satır ve slogan bandında;
+   - kalıcı tül (.backdrop::after): --t ile gelir, sayfanın sonuna kadar kalır.
+   Amaç: turuncu yazılar fotoğrafın en koyu noktasında da 4.5:1 kalsın (yazı değil tül koyulaşır).
+   Işığın geldiği sol üst köşe navbarın arkasında, başlıktan uzakta. Değerler kontrast ölçümüne göre. */
+.backdrop {
+  position: fixed;
+  inset: 0;
   z-index: -1;
-  top: 0;
-  left: 50%;
-  width: max(100%, 160svh);
-  max-width: none;
-  height: auto;
-  transform: translateX(-50%);
-  opacity: 0.34;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 27%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 27%);
+}
+
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: calc(1 - 0.776 * var(--t, 0));
+}
+
+/* kalıcı tül; z-index: opaklığı 1'in altına inen img kendi katmanı olur, tül her zaman üstünde kalsın */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: color-mix(in srgb, var(--page-bg, var(--offwhite)) 74%, transparent);
+  opacity: min(1, 2 * var(--t, 0)); /* açılış tülü ekrandan çıkmadan tamamlanır */
+}
+
+/* açılış tülü: bölümün alt kenarına bağlı. Siyah başlık satırları fotoğrafın üstünde (en koyu noktada
+   da 4.5:1'in çok üstünde); çiçekler ve ışık serbest. Bölümün altında 45svh boyunca söner, sert kenar
+   olmaz. Masaüstünde sola yaslı (turuncu satır solda), sağda slogan için daha ince. */
+.hero::before {
+  --veil: var(--page-bg, var(--offwhite));
+  --band: 39svh;
+  --fade: 47svh;
+  --end: 57svh;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -45svh;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    transparent 0,
+    color-mix(in srgb, var(--veil) 90%, transparent) 45svh,
+    color-mix(in srgb, var(--veil) 90%, transparent) calc(45svh + var(--band)),
+    color-mix(in srgb, var(--veil) 45%, transparent) calc(45svh + var(--fade)),
+    transparent calc(45svh + var(--end)));
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 52%, rgba(0, 0, 0, 0.5) 72%);
+  mask-image: linear-gradient(to right, #000 0%, #000 52%, rgba(0, 0, 0, 0.5) 72%);
+}
+
+@media (max-width: 767px) {
+  .hero::before {
+    --band: 29svh;
+    --fade: 37svh;
+    --end: 47svh;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .title {

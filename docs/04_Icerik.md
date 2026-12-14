@@ -51,6 +51,7 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `gunbatimi-960.webp`, `gunbatimi-1600.webp`, `gunbatimi-2400.webp` | Ürünlerimiz arka planı (K-17) | [Pexels 3580629](https://www.pexels.com/photo/3580629/) | jplenio | Kullanıcı seçti. `srcset` ile seçilir; renk azaltma ve sıcak koyu katman CSS'te |
 | `ekip-800.webp`, `ekip-480.webp` | Hakkımızda: arkadaki fotoğraf | [Top View Photo Of People Near Wooden Table](https://www.pexels.com/photo/3183150/) | [fauxels](https://www.pexels.com/@fauxels/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
 | `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
+| `cayir-1600.webp`, `cayir-2400.webp`, `cayir-mobil-720.webp`, `cayir-mobil-1080.webp` | Hakkımızda sayfası (`/hakkimizda/`) arka planı, sabit katman (K-26) | [Serene Golden Field at Sunset with Trees](https://www.pexels.com/photo/serene-golden-field-at-sunset-with-trees-35962839/) | [Stephen Leonardi](https://www.pexels.com/@stephen-leonardi-587681991/) | Kullanıcı seçti (3 aday arasından). Orijinal `kaynak/hakkimizda/altin-cayir-35962839.jpg`. Masaüstü tam kare, mobil dikey kırpım (üstten %28 kesildi, yatayda %30 merkez; çiçekler ortada, ışık sol üstte). Hafif yumuşatıldı ve kırık beyaza %58 karıştırıldı (bkz. K-26) |
 
 ## Referans logoları (K-23)
 

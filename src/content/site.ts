@@ -340,10 +340,18 @@ export const aboutPage = {
       "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
   homeLink: "Hikâyemizi oku",
-  // Açılışın arkasında sisli orman fotoğrafının yalnızca gökyüzü, çok soluk (K-25); dekoratif, alt metni boş
-  heroImage: {
-    src: "/media/hizmetler/hizmetler-bg-1600.webp",
-    srcSet: "/media/hizmetler/hizmetler-bg-960.webp 960w, /media/hizmetler/hizmetler-bg-1600.webp 1600w",
+  // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26). Pexels 35962839, Stephen Leonardi
+  // (docs/04_Icerik.md). Dosyalar kırık beyaza %58 karıştırılmış halde; dekoratif, alt metni boş.
+  backdrop: {
+    mobileMedia: "(max-width: 767px)",
+    mobile: {
+      src: "/media/hakkimizda/cayir-mobil-1080.webp",
+      srcSet: "/media/hakkimizda/cayir-mobil-720.webp 720w, /media/hakkimizda/cayir-mobil-1080.webp 1080w",
+    },
+    desktop: {
+      src: "/media/hakkimizda/cayir-1600.webp",
+      srcSet: "/media/hakkimizda/cayir-1600.webp 1600w, /media/hakkimizda/cayir-2400.webp 2400w",
+    },
   },
   title: "Her markanın anlatılmayı bekleyen bir hikâyesi var.",
   slogan: "Dijital dokunuşla markana değer katıyoruz.",

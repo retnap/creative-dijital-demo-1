@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { aboutPage, founder } from "@/content/site";
 import { useLineReveal, Words } from "@/lib/reveal";
 import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
@@ -8,8 +9,9 @@ import s from "./AboutPage.module.css";
 /*
  * Hakkımızda sayfası (/hakkimizda/, K-24). Kart animasyonu ve kartlı geçiş yok; yalnızca yazı hareketi.
  * Açık sayfa (K-25): zemin kırık beyaz; kaydırdıkça Misyon · Vizyon · Değerlerimiz'de açık adaçayına
- * geçer, kurucu bölümünde yeniden kırık beyaza döner (--page-bg, sert sınır yok). Açılışın arkasında
- * sisli orman fotoğrafının gökyüzü çok soluk, kırık beyaza erir. Sonra footer.
+ * geçer, kurucu bölümünde yeniden kırık beyaza döner (--page-bg, sert sınır yok). Sayfanın arkasında
+ * sabit bir fotoğraf katmanı (K-26): açılışta ~%58 görünür, kaydırdıkça ~%13'e söner ve öyle kalır.
+ * Sonra footer.
  *  - Açılış: dev başlık satır satır kendi maskesinden yükselir (120 ms arayla), son satır turuncu.
  *  - Manifesto: yapışık alan; kaydırdıkça kelimeler soluktan tam renge dolar (yalnızca opacity).
  *  - Biz kimiz: paragraflar ekrana girerken satır satır gelir.
@@ -43,6 +45,11 @@ function useScrollWork(ref: React.RefObject<HTMLElement | null>, work: () => voi
 }
 
 export default function AboutPage() {
+  const { backdrop } = aboutPage;
+  // Açılış fotoğrafı <head> içinde önceden yüklenir; ekran boyutuna göre yalnızca biri iner
+  preload(backdrop.mobile.src, { as: "image", fetchPriority: "high", imageSrcSet: backdrop.mobile.srcSet, imageSizes: "100vw", media: backdrop.mobileMedia });
+  preload(backdrop.desktop.src, { as: "image", fetchPriority: "high", imageSrcSet: backdrop.desktop.srcSet, imageSizes: "100vw", media: `not all and ${backdrop.mobileMedia}` });
+  const backdropRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sloganRef = useRef<HTMLParagraphElement>(null);
   const maniRef = useRef<HTMLElement>(null);
@@ -101,6 +108,21 @@ export default function AboutPage() {
     rules.forEach((el, i) => { el.style.transform = `scaleX(${vals[i]})`; });
   });
 
+  // Fotoğraf katmanı: açılış ekranı boyunca yumuşakça söner (%58 → %13), sonra sabit kalır. --t
+  // (0 → 1) CSS'te fotoğraf ve açılış tülünün opaklığına çevrilir; değer değişmedikçe yazılmaz. Konuma bağlı soluklaşma hareket sayılmaz; hareketi azaltta da çalışır.
+  useEffect(() => {
+    const el = backdropRef.current;
+    if (!el) return;
+    let last = "";
+    const unsub = subscribe(() => {
+      const t = smooth(clamp(window.scrollY / (window.innerHeight * 0.85))).toFixed(3);
+      if (t === last) return;
+      last = t;
+      el.style.setProperty("--t", t);
+    });
+    return unsub;
+  }, []);
+
   // Zemin: Misyon bölümü ekranın altından girerken adaçayına, kurucu bölümü girerken kırık beyaza döner.
   // Yalnızca renk (boyama), yerleşim yok; değer değişmedikçe yazılmaz. Hareket değil, hareketi azaltta da çalışır.
   useEffect(() => {
@@ -122,18 +144,25 @@ export default function AboutPage() {
     return () => { unsub(); root.style.removeProperty("--page-bg"); };
   }, []);
 
-  const { who, pillars, process, heroImage } = aboutPage;
+  const { who, pillars, process } = aboutPage;
 
   return (
     <>
-      {/* JS yoksa satır maskeleri açık kalsın */}
+      {/* JS yoksa satır maskeleri açık kalsın; fotoğraf katmanı kalıcı (soluk, tüllü) halde dursun */}
       <noscript>
-        <style>{`[data-reveal] .w > span{transform:none!important}[data-rule]{transform:none!important}`}</style>
+        <style>{`[data-reveal] .w > span{transform:none!important}[data-rule]{transform:none!important}[data-backdrop]{--t:1}`}</style>
       </noscript>
 
+      {/* Sabit fotoğraf katmanı ve kırık beyaz tül (K-26); dekoratif */}
+      <div ref={backdropRef} className={s.backdrop} data-backdrop aria-hidden="true">
+        <picture>
+          <source media={backdrop.mobileMedia} srcSet={backdrop.mobile.srcSet} sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={backdrop.desktop.src} srcSet={backdrop.desktop.srcSet} sizes="100vw" alt="" fetchPriority="high" decoding="async" />
+        </picture>
+      </div>
+
       <section className={s.hero} aria-labelledby="hakkimizda-baslik">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.sky} src={heroImage.src} srcSet={heroImage.srcSet} sizes="(max-width: 640px) 160svh, 100vw" alt="" aria-hidden="true" decoding="async" />
         <h1 id="hakkimizda-baslik" ref={titleRef} className={s.title} data-reveal="wait">
           <Words text={aboutPage.title} />
         </h1>
