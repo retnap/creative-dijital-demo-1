@@ -127,6 +127,8 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px; /* dokunma alanı (K-28); negatif pay yerleşimi korur */
+  margin-block: -9.5px;
   font-family: var(--display);
   font-weight: 700;
   font-stretch: 78%;

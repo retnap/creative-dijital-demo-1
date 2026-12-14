@@ -68,15 +68,26 @@ export const nav = {
   aria: "Ana menü",
   homeHref: "#top",
   solidFrom: "hizmetler",
+  // Masaüstü kapsül: Hakkımızda en sonda, WhatsApp butonunun hemen önünde (K-28)
   links: [
     { label: "Hizmetler", href: "#hizmetler" },
     // "İşler" portfolyo bölümü yapılınca geri gelecek (K-25): { label: "İşler", href: "#isler" },
+    { label: "Ürünlerimiz", href: "#urunler" },
     // Hakkımızda ayrı sayfa (K-24); "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir
     { label: "Hakkımızda", href: "/hakkimizda/" },
-    { label: "Ürünlerimiz", href: "#urunler" },
   ],
-  menu: "menü.",
-  close: "kapat.",
+  // Mobil tam ekran menü (K-28): sayfadaki sırayla
+  panelLinks: [
+    { label: "Hizmetler", href: "#hizmetler" },
+    { label: "Ürünlerimiz", href: "#urunler" },
+    { label: "Referanslar", href: "#referanslar" },
+    { label: "Hakkımızda", href: "/hakkimizda/" },
+  ],
+  open: "Menüyü aç",
+  close: "Menüyü kapat",
+  panelAria: "Menü",
+  // Mobil kapsüldeki kısa WhatsApp butonu; erişilebilir adı brand.ctaAria
+  shortCta: "Yaz",
 };
 
 // Hizmetler bölümü (Services.tsx, K-12).
@@ -139,7 +150,7 @@ export const about = {
   id: "hakkimizda",
   title: "Peki biz kimiz?",
   paragraphs: [
-    "Creative Dijital, İstanbul ve Aydın'da ekipleri olan bir kreatif dijital ajans. Her markanın kendine ait bir hikâyesi olduğuna inanıyoruz; bizim işimiz o hikâyeyi doğru strateji ve doğru görüntüyle anlatmak.",
+    "Creative Dijital, İstanbul ve Aydın'da ekipleri olan bir kreatif dijital ajans. Her markanın kendine ait bir hikayesi olduğuna inanıyoruz; bizim işimiz o hikayeyi doğru strateji ve doğru görüntüyle anlatmak.",
     "Kurumsal kimliğinden sosyal medyana, reklamlarından sitene ve çekimine kadar yanındayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
   ],
   cta: "WhatsApp'tan tanışalım",
@@ -330,7 +341,7 @@ export const aboutPage = {
     description:
       "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
-  homeLink: "Hikâyemizi oku",
+  homeLink: "Hikayemizi oku",
   // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26, K-27). Pexels 35962839, Stephen
   // Leonardi (docs/04_Icerik.md). Dosyalar kırık beyaza %58 karıştırılmış halde; dekoratif, alt metni boş.
   // İki aşama (K-27): önce küçük sürüm (~11 KB, açılışta önceden yüklenir), sayfa yüklendikten sonra
@@ -359,10 +370,10 @@ export const aboutPage = {
       },
     },
   },
-  title: "Her markanın anlatılmayı bekleyen bir hikâyesi var.",
+  title: "Her markanın anlatılmayı bekleyen bir hikayesi var.",
   slogan: "Dijital dokunuşla markana değer katıyoruz.",
   manifesto:
-    "Her markanın kendine özgü bir hikâyesi olduğuna inanıyoruz. Bizim işimiz o hikâyeyi en doğru stratejiyle, en yaratıcı şekilde anlatmak; markanın dijital dünyadaki yolculuğuna yön vermek ve arkasında güçlü, kalıcı bir iz bırakmak.",
+    "Her markanın kendine özgü bir hikayesi olduğuna inanıyoruz. Bizim işimiz o hikayeyi en doğru stratejiyle, en yaratıcı şekilde anlatmak; markanın dijital dünyadaki yolculuğuna yön vermek ve arkasında güçlü, kalıcı bir iz bırakmak.",
   who: {
     title: "Biz kimiz?",
     paragraphs: [

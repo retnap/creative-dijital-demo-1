@@ -11,11 +11,15 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `references` (Referanslarımız, K-23) | 17 marka adı ve 16 logo eski sitenin anasayfası ve referanslar sayfasından; adlar ve kısa adlar kullanıcı onaylı. Başlık seçimi kullanıcıda: "Kadrajımızdan geçen markalar." (şimdilik), "Birlikte çalıştığımız markalar.", "Bize güvenen markalar." |
 | `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından "sen" diliyle yeniden yazıldı; anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adım açıklamaları anasayfadaki adımlardan genişletildi (Claude taslağı, onay bekliyor) |
 | `camera` (3 kare) | Hazır |
-| `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15); artık `/hakkimizda/` sayfasına gider (K-24). Başka sayfada `#` bağlantılarının önüne `/` eklenir |
+| `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15); artık `/hakkimizda/` sayfasına gider (K-24). Başka sayfada `#` bağlantılarının önüne `/` eklenir. Masaüstü sırası: Hizmetler, Ürünlerimiz, Hakkımızda (K-28). Mobil tam ekran menü (`panelLinks`): Hizmetler, Ürünlerimiz, Referanslar, Hakkımızda; "menü." ve "kapat." yazıları kalktı, yerine ikon ve `aria-label` ("Menüyü aç" / "Menüyü kapat"); mobil kapsülde kısa "Yaz" butonu (K-28) |
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `products` (Ürünlerimiz, 3 paket) | Paket adları, sloganlar ve maddeler kullanıcıdan (K-16). Başlık seçimi kullanıcıda. Kısa açıklama (`intro`) Claude taslağı, onay bekliyor (K-17). `href` hazır, detay sayfaları yok (`detailsLive: false`) |
 | `services.title`, `services.label` | "Fikirden yayına / aynı ekip." kullanıcı seçti (K-12) |
 | `footer` (CTA kartı + panel, K-22) | CTA başlık seçimi kullanıcıda: "Anlat bakalım, / nereden başlıyoruz?" (şimdilik), "Fikrin hazırsa, / ekip de hazır.", "Bir sonraki kare / senin markan olsun.". Açıklama ve tanıtım cümlesi onaylı metinlerden (`camera.steps`, PRODUCT.md) |
+
+## Yazım tercihleri
+
+- **"Hikaye" şapkasız yazılır** (hikaye, Hikayemizi oku, hikayesi). Kullanıcının tercihi (K-28): TDK ve `turkce-imla` şapkalı "hikâye" önerse de sitede her yerde şapkasız kalır. Bu kelime için imla denetiminde düzeltme önerme.
 
 ## Eksikler (uydurma, yer tutucu bırak)
 

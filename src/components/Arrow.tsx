@@ -1,4 +1,4 @@
-/** Çizilmiş sağ ok (Ürünlerimiz "Detayları gör", Hakkımızda "Hikâyemizi oku") */
+/** Çizilmiş sağ ok (Ürünlerimiz "Detayları gör", Hakkımızda "Hikayemizi oku") */
 export function Arrow({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">

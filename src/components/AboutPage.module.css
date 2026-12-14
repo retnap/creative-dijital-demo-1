@@ -22,8 +22,16 @@
   transition-delay: calc(var(--i, 0) * 120ms);
 }
 
+/* Açılış başlığı: harf kuyrukları (y, ğ, ç, ş çengeli) için maskenin altında daha geniş pay (K-28) */
+.title :global(.w) {
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
+}
+
 [data-reveal="wait"] :global(.w) > span { transform: translate3d(0, 115%, 0); }
 [data-reveal="in"] :global(.w) > span { transform: none; }
+/* Başlıkta mask altı daha geniş: bekleyen kelime o payın da altında dursun */
+[data-reveal="wait"] .title :global(.w) > span { transform: translate3d(0, 140%, 0); }
 
 /* Açılış */
 .hero {
@@ -127,7 +135,7 @@
   font-weight: 700;
   font-stretch: 76%;
   font-size: clamp(3.1rem, min(9.6vw, 15svh), 9.5rem);
-  line-height: 0.9;
+  line-height: 1.02; /* 0.9'da "anlatılmayı"nın y kuyruğu alttaki satıra değiyordu (K-28) */
   letter-spacing: -0.025em;
 }
 

@@ -57,7 +57,7 @@ Kullanıcının onayladığı dört fark:
 ## Evidence on Hand
 
 - **Müşteri yorumları:** eski siteden 7 gerçek yorum (Citroën, Beyhan Özçelik Diş Klinikleri, Gast.co, Doğa Koleji, Yeşilçam / The Temple of Coffee, bir diş hekimi, turizm) → `src/content/site.ts` `testimonials`. Anlamı değiştirilmez.
-- **Kurucu:** Derin Yarımca, Kurucu. Fotoğraf/video yok.
+- **Kurucu:** Derin Yarımca, Kurucu. Kurucu bölümü Hakkımızda sayfasından kaldırıldı (K-27); sitede kurucu fotoğrafı ya da biyografisi yer almayacak.
 - **İletişim:** telefon, e-posta, adres (Sosko İş Hanı, İstanbul), şehirler → `contact`. Instagram ve LinkedIn adresleri henüz yok (`#`).
 - **Kamera kareleri:** `public/media/kamera/` (1920 ve 960 px WebP), kaynak PNG'ler `kaynak/kamera/`.
 - **İş örnekleri:** kısmen var; hangilerinin izinli ve yayın kalitesinde olduğu netleşmedi. Gelene kadar yer tutucu.

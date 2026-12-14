@@ -89,7 +89,8 @@
 
 .logo {
   display: block;
-  background-color: #6f6a64; /* baskı kâğıdında 4.3:1 */
+  /* Logoların alfası balance.py ile dengelendi; ekrandaki en koyu piksel kâğıtta 3.97–7.09:1 (K-28) */
+  background-color: #4f4a45;
   -webkit-mask: var(--src) center / contain no-repeat;
   mask: var(--src) center / contain no-repeat;
   transition: background-color 0.35s var(--ease);

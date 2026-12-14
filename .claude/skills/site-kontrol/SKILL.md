@@ -33,7 +33,7 @@ Hedefler `docs/08_Performans.md` dosyasında. Ölçülen değerleri tabloyla rap
 ## 6. Güvenlik
 - `npm audit --omit=dev` yüksek/kritik açık yok
 - Repoda sır yok (`git grep -i -E "password|secret|token|api[_-]?key"`)
-- `.htaccess` başlıkları `docs/09_Guvenlik.md` ile aynı
+- `.htaccess` başlıkları `docs/05_Guvenlik.md` ile aynı
 - Yayındaysa securityheaders.com sonucu (hedef A)
 
 ## 7. İçerik

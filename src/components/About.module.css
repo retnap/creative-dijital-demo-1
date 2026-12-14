@@ -140,7 +140,7 @@
 
 .para + .para { margin-top: 0.85em; }
 
-/* WhatsApp butonu ve "Hikâyemizi oku" bağlantısı yan yana (K-24) */
+/* WhatsApp butonu ve "Hikayemizi oku" bağlantısı yan yana (K-24) */
 .actions {
   display: flex;
   flex-wrap: wrap;
