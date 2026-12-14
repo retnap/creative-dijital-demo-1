@@ -8,7 +8,6 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `services` (hizmetler) | Taşındı; v2 metinleri kullanıcıyla gözden geçirilecek |
 | `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı. Müşteri yorumları bölümünde (K-18); metin, isim ve unvan değiştirilmez |
 | `reviews` (Müşteri yorumları bölümü) | Başlık seçimi kullanıcıda (K-18): "Bizi bir de onlardan dinle." (şimdilik), "Söz müşterilerimizde.", "Birlikte çalıştıklarımız anlatsın." |
-| `founder` (Derin Yarımca, Kurucu) | Ad gerçek; fotoğraf ve biyografi yok (`photo: null`, `bio: ""`). Hakkımızda sayfasında fotoğraf yerine baş harfler, biyografi paragrafı çıkmıyor (K-24) |
 | `references` (Referanslarımız, K-23) | 17 marka adı ve 16 logo eski sitenin anasayfası ve referanslar sayfasından; adlar ve kısa adlar kullanıcı onaylı. Başlık seçimi kullanıcıda: "Kadrajımızdan geçen markalar." (şimdilik), "Birlikte çalıştığımız markalar.", "Bize güvenen markalar." |
 | `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından "sen" diliyle yeniden yazıldı; anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adım açıklamaları anasayfadaki adımlardan genişletildi (Claude taslağı, onay bekliyor) |
 | `camera` (3 kare) | Hazır |
@@ -24,8 +23,6 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 |---|---|
 | Açılış başlığı ve kısa cümle | Kullanıcı ile birlikte |
 | Gerçek iş örnekleri / portfolyo görselleri (Hizmetler kartları şimdilik Pexels, aşağıdaki tablo) | Ajans |
-| Kurucu fotoğrafı ya da videosu (Hakkımızda sayfasında şimdilik baş harfler) | Ajans |
-| Kurucu biyografisi (`founder.bio`, Hakkımızda sayfası) | Ajans |
 | Gerçek ekip fotoğrafları (Hakkımızda şimdilik Pexels, aşağıdaki tablo) | Ajans |
 | Müşteri logoları: eski sitedeki 18 logo işlendi (K-23). Kullanım izni ajansta | Ajans |
 | **Citroën: onay bekliyor.** Doğrudan markayla mı, bir bayiyle mi çalışıldı? Cevap gelene kadar Referanslar şeridinde yok (ne adı ne logosu). Kaynak dosya `kaynak/referanslar/2116126368.png` | Ajans |
@@ -51,7 +48,7 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `gunbatimi-960.webp`, `gunbatimi-1600.webp`, `gunbatimi-2400.webp` | Ürünlerimiz arka planı (K-17) | [Pexels 3580629](https://www.pexels.com/photo/3580629/) | jplenio | Kullanıcı seçti. `srcset` ile seçilir; renk azaltma ve sıcak koyu katman CSS'te |
 | `ekip-800.webp`, `ekip-480.webp` | Hakkımızda: arkadaki fotoğraf | [Top View Photo Of People Near Wooden Table](https://www.pexels.com/photo/3183150/) | [fauxels](https://www.pexels.com/@fauxels/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
 | `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
-| `cayir-1600.webp`, `cayir-2400.webp`, `cayir-mobil-720.webp`, `cayir-mobil-1080.webp` | Hakkımızda sayfası (`/hakkimizda/`) arka planı, sabit katman (K-26) | [Serene Golden Field at Sunset with Trees](https://www.pexels.com/photo/serene-golden-field-at-sunset-with-trees-35962839/) | [Stephen Leonardi](https://www.pexels.com/@stephen-leonardi-587681991/) | Kullanıcı seçti (3 aday arasından). Orijinal `kaynak/hakkimizda/altin-cayir-35962839.jpg`. Masaüstü tam kare, mobil dikey kırpım (üstten %28 kesildi, yatayda %30 merkez; çiçekler ortada, ışık sol üstte). Hafif yumuşatıldı ve kırık beyaza %58 karıştırıldı (bkz. K-26) |
+| `cayir-net-1600.webp`, `cayir-net-2400.webp`, `cayir-net-mobil-720.webp`, `cayir-net-mobil-1080.webp`; küçük sürümler `cayir-kucuk-640.webp`, `cayir-kucuk-mobil-360.webp` | Hakkımızda sayfası (`/hakkimizda/`) arka planı, sabit katman (K-26, K-27) | [Serene Golden Field at Sunset with Trees](https://www.pexels.com/photo/serene-golden-field-at-sunset-with-trees-35962839/) | [Stephen Leonardi](https://www.pexels.com/@stephen-leonardi-587681991/) | Kullanıcı seçti (3 aday arasından). Orijinal `kaynak/hakkimizda/altin-cayir-35962839.jpg`. Masaüstü tam kare, mobil dikey kırpım (üstten %28 kesildi, yatayda %30 merkez; çiçekler ortada, ışık sol üstte). Kırık beyaza %58 karıştırıldı (K-26). Yumuşatma yok; net sürümler WebP kalite 82, çok hafif keskinleştirildi; küçük sürümler kalite 50 (K-27) |
 
 ## Referans logoları (K-23)
 

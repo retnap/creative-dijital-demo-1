@@ -320,15 +320,6 @@ export const references = {
   ],
 };
 
-export const founder = {
-  name: "Derin Yarımca",
-  role: "Kurucu",
-  // Yer tutucu: fotoğraf ve biyografi ajanstan gelecek (docs/04_Icerik.md). Boşken baş harfler
-  // gösterilir, biyografi paragrafı çıkmaz.
-  photo: null as null | { src: string; width: number; height: number; alt: string },
-  bio: "",
-};
-
 // Hakkımızda sayfası (/hakkimizda/, K-24). Metinler eski sitenin Hakkımızda sayfasından
 // (creativedijital.istanbul/sayfa-hakkimizda-1) "sen" diliyle yeniden yazıldı; anlam değişmedi,
 // bilgi eklenmedi. Başlığı kullanıcı önerdi.
@@ -340,17 +331,32 @@ export const aboutPage = {
       "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
   homeLink: "Hikâyemizi oku",
-  // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26). Pexels 35962839, Stephen Leonardi
-  // (docs/04_Icerik.md). Dosyalar kırık beyaza %58 karıştırılmış halde; dekoratif, alt metni boş.
+  // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26, K-27). Pexels 35962839, Stephen
+  // Leonardi (docs/04_Icerik.md). Dosyalar kırık beyaza %58 karıştırılmış halde; dekoratif, alt metni boş.
+  // İki aşama (K-27): önce küçük sürüm (~11 KB, açılışta önceden yüklenir), sayfa yüklendikten sonra
+  // ekran genişliği × DPR'a göre tek bir net sürüm iner ve küçüğün yerine geçer.
   backdrop: {
     mobileMedia: "(max-width: 767px)",
-    mobile: {
-      src: "/media/hakkimizda/cayir-mobil-1080.webp",
-      srcSet: "/media/hakkimizda/cayir-mobil-720.webp 720w, /media/hakkimizda/cayir-mobil-1080.webp 1080w",
+    preview: {
+      mobile: "/media/hakkimizda/cayir-kucuk-mobil-360.webp",
+      desktop: "/media/hakkimizda/cayir-kucuk-640.webp",
     },
-    desktop: {
-      src: "/media/hakkimizda/cayir-1600.webp",
-      srcSet: "/media/hakkimizda/cayir-1600.webp 1600w, /media/hakkimizda/cayir-2400.webp 2400w",
+    // aspect: genişlik / yükseklik (kaplama hesabı için); w artan sırada
+    full: {
+      mobile: {
+        aspect: 1080 / 1920,
+        files: [
+          { src: "/media/hakkimizda/cayir-net-mobil-720.webp", w: 720 },
+          { src: "/media/hakkimizda/cayir-net-mobil-1080.webp", w: 1080 },
+        ],
+      },
+      desktop: {
+        aspect: 2400 / 1600,
+        files: [
+          { src: "/media/hakkimizda/cayir-net-1600.webp", w: 1600 },
+          { src: "/media/hakkimizda/cayir-net-2400.webp", w: 2400 },
+        ],
+      },
     },
   },
   title: "Her markanın anlatılmayı bekleyen bir hikâyesi var.",
@@ -382,7 +388,6 @@ export const aboutPage = {
       { title: "Ölçeriz", text: "Reklamları ve sonuçları takip eder, gerekeni birlikte güncelleriz." },
     ],
   },
-  founder: { title: "Kurucumuz" },
 };
 
 // Footer (Footer.tsx, K-22): koyu CTA kartı + beyaz panel. Yorumlardan sonra normal akışla gelir.

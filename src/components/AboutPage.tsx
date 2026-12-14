@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
-import { aboutPage, founder } from "@/content/site";
+import { aboutPage } from "@/content/site";
 import { useLineReveal, Words } from "@/lib/reveal";
 import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
 import s from "./AboutPage.module.css";
@@ -9,8 +9,9 @@ import s from "./AboutPage.module.css";
 /*
  * Hakkımızda sayfası (/hakkimizda/, K-24). Kart animasyonu ve kartlı geçiş yok; yalnızca yazı hareketi.
  * Açık sayfa (K-25): zemin kırık beyaz; kaydırdıkça Misyon · Vizyon · Değerlerimiz'de açık adaçayına
- * geçer, kurucu bölümünde yeniden kırık beyaza döner (--page-bg, sert sınır yok). Sayfanın arkasında
+ * geçer, footer gelmeden yeniden kırık beyaza döner (--page-bg, sert sınır yok). Sayfanın arkasında
  * sabit bir fotoğraf katmanı (K-26): açılışta ~%58 görünür, kaydırdıkça ~%13'e söner ve öyle kalır.
+ * Fotoğraf iki aşamada gelir (K-27): önce küçük sürüm, sayfa yüklenince ekrana uygun net sürüm.
  * Sonra footer.
  *  - Açılış: dev başlık satır satır kendi maskesinden yükselir (120 ms arayla), son satır turuncu.
  *  - Manifesto: yapışık alan; kaydırdıkça kelimeler soluktan tam renge dolar (yalnızca opacity).
@@ -24,8 +25,30 @@ const OFFWHITE = [246, 243, 238];
 const SAGE = [233, 239, 232];
 const smooth = (x: number) => x * x * (3 - 2 * x);
 
-const initials = (name: string) =>
-  name.split(" ").map((w) => w[0]?.toLocaleUpperCase("tr-TR")).join("");
+type Full = (typeof aboutPage.backdrop.full)["desktop"];
+
+/** Ekranı kaplamak için gereken genişliğe (CSS px × DPR) yeten en küçük net sürüm; yoksa en büyüğü */
+function pickFull({ aspect, files }: Full) {
+  const need = Math.max(window.innerWidth, window.innerHeight * aspect) * Math.min(window.devicePixelRatio || 1, 3);
+  return (files.find((f) => f.w >= need * 0.9) ?? files[files.length - 1]).src;
+}
+
+/** Sayfa yüklendikten ve tarayıcı boşa çıktıktan sonra çalıştırır */
+function afterLoad(fn: () => void) {
+  let idle = 0;
+  let timer = 0;
+  const run = () => {
+    if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(fn, { timeout: 2000 });
+    else timer = window.setTimeout(fn, 200);
+  };
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run, { once: true });
+  return () => {
+    window.removeEventListener("load", run);
+    if (idle) window.cancelIdleCallback?.(idle);
+    clearTimeout(timer);
+  };
+}
 
 /** Kaydırmaya bağlı küçük iş: öğe görünürken ticker'a abone olur */
 function useScrollWork(ref: React.RefObject<HTMLElement | null>, work: () => void) {
@@ -46,17 +69,18 @@ function useScrollWork(ref: React.RefObject<HTMLElement | null>, work: () => voi
 
 export default function AboutPage() {
   const { backdrop } = aboutPage;
-  // Açılış fotoğrafı <head> içinde önceden yüklenir; ekran boyutuna göre yalnızca biri iner
-  preload(backdrop.mobile.src, { as: "image", fetchPriority: "high", imageSrcSet: backdrop.mobile.srcSet, imageSizes: "100vw", media: backdrop.mobileMedia });
-  preload(backdrop.desktop.src, { as: "image", fetchPriority: "high", imageSrcSet: backdrop.desktop.srcSet, imageSizes: "100vw", media: `not all and ${backdrop.mobileMedia}` });
+  // Küçük açılış fotoğrafı <head> içinde önceden yüklenir; ekran boyutuna göre yalnızca biri iner
+  preload(backdrop.preview.mobile, { as: "image", fetchPriority: "high", media: backdrop.mobileMedia });
+  preload(backdrop.preview.desktop, { as: "image", fetchPriority: "high", media: `not all and ${backdrop.mobileMedia}` });
   const backdropRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sloganRef = useRef<HTMLParagraphElement>(null);
   const maniRef = useRef<HTMLElement>(null);
   const maniTextRef = useRef<HTMLParagraphElement>(null);
   const whoRefs = [useRef<HTMLParagraphElement>(null), useRef<HTMLParagraphElement>(null)];
   const pillarsRef = useRef<HTMLDivElement>(null);
-  const founderRef = useRef<HTMLElement>(null);
+  const paperRef = useRef<HTMLDivElement>(null);
 
   useLineReveal([titleRef, sloganRef], "load");
   useLineReveal(whoRefs, "view");
@@ -123,18 +147,64 @@ export default function AboutPage() {
     return unsub;
   }, []);
 
-  // Zemin: Misyon bölümü ekranın altından girerken adaçayına, kurucu bölümü girerken kırık beyaza döner.
-  // Yalnızca renk (boyama), yerleşim yok; değer değişmedikçe yazılmaz. Hareket değil, hareketi azaltta da çalışır.
+  // Net fotoğraf (K-27): sayfa yüklenip tarayıcı boşa çıkınca ekran genişliği × DPR'a uygun tek sürüm
+  // iner, decode() ile hazırlanır ve küçük sürümün üstüne 400 ms'de belirir (CSS, .full). Katman sabit
+  // ve mutlak konumlu; yerleşim kaymaz. Telefon/masaüstü kırpımı değişirse (pencere boyutu) eski net
+  // sürüm kalkar, yenisi iner. Veri tasarrufu açıksa küçük sürüm kalır.
+  useEffect(() => {
+    const box = photoRef.current;
+    if (!box) return;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+    const mq = window.matchMedia(backdrop.mobileMedia);
+    let current: HTMLImageElement | null = null;
+    let cancelWait: (() => void) | null = null;
+    let token = 0;
+    const load = () => {
+      const my = ++token;
+      const src = pickFull(mq.matches ? backdrop.full.mobile : backdrop.full.desktop);
+      const img = new Image();
+      img.alt = "";
+      img.decoding = "async";
+      img.fetchPriority = "low";
+      img.src = src;
+      img.decode().then(() => {
+        if (my !== token) return;
+        img.className = s.full;
+        box.append(img);
+        current?.remove();
+        current = img;
+      }, () => {});
+    };
+    cancelWait = afterLoad(load);
+    const onChange = () => {
+      token++;
+      current?.remove();
+      current = null;
+      load();
+    };
+    mq.addEventListener("change", onChange);
+    return () => {
+      token++;
+      cancelWait?.();
+      mq.removeEventListener("change", onChange);
+      current?.remove();
+    };
+  }, [backdrop]);
+
+  // Zemin: Misyon bölümü ekranın altından girerken adaçayına geçer; sayfanın sonuna yaklaşırken kırık
+  // beyaza döner ve footer ekrana girmeden tamamlanır. Yalnızca renk (boyama), yerleşim yok; değer
+  // değişmedikçe yazılmaz. Hareket değil, hareketi azaltta da çalışır.
   useEffect(() => {
     const root = document.documentElement;
     const a = pillarsRef.current;
-    const b = founderRef.current;
+    const b = paperRef.current;
     if (!a || !b) return;
     let last = "";
     const unsub = subscribe(() => {
       const vh = window.innerHeight;
       const inT = smooth(clamp((vh * 0.9 - a.getBoundingClientRect().top) / (vh * 0.6)));
-      const outT = smooth(clamp((vh * 0.95 - b.getBoundingClientRect().top) / (vh * 0.6)));
+      const outT = smooth(clamp((vh * 1.4 - b.getBoundingClientRect().bottom) / (vh * 0.4)));
       const t = inT * (1 - outT);
       const rgb = OFFWHITE.map((c, i) => Math.round(c + (SAGE[i] - c) * t)).join(",");
       if (rgb === last) return;
@@ -155,11 +225,13 @@ export default function AboutPage() {
 
       {/* Sabit fotoğraf katmanı ve kırık beyaz tül (K-26); dekoratif */}
       <div ref={backdropRef} className={s.backdrop} data-backdrop aria-hidden="true">
-        <picture>
-          <source media={backdrop.mobileMedia} srcSet={backdrop.mobile.srcSet} sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={backdrop.desktop.src} srcSet={backdrop.desktop.srcSet} sizes="100vw" alt="" fetchPriority="high" decoding="async" />
-        </picture>
+        <div ref={photoRef} className={s.photo}>
+          <picture>
+            <source media={backdrop.mobileMedia} srcSet={backdrop.preview.mobile} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={backdrop.preview.desktop} alt="" fetchPriority="high" decoding="async" />
+          </picture>
+        </div>
       </div>
 
       <section className={s.hero} aria-labelledby="hakkimizda-baslik">
@@ -179,7 +251,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className={s.paper}>
+      <div ref={paperRef} className={s.paper}>
         <section className={s.who} aria-labelledby="biz-kimiz">
           <h2 id="biz-kimiz" className={s.h2}>{who.title}</h2>
           <div className={s.whoText}>
@@ -216,23 +288,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section ref={founderRef} className={s.founder} aria-labelledby="kurucu">
-          <div className={s.portrait}>
-            {founder.photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={founder.photo.src} width={founder.photo.width} height={founder.photo.height} alt={founder.photo.alt} loading="lazy" decoding="async" />
-            ) : (
-              <span className={s.initials} aria-hidden="true">{initials(founder.name)}</span>
-            )}
-          </div>
-          <div className={s.founderText}>
-            <h2 id="kurucu" className={s.founderLabel}>{aboutPage.founder.title}</h2>
-            <p className={s.founderName}>{founder.name}</p>
-            <p className={s.founderRole}>{founder.role}</p>
-            {founder.bio && <p className={s.founderBio}>{founder.bio}</p>}
-          </div>
         </section>
       </div>
     </>
