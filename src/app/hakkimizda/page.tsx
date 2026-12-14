@@ -18,7 +18,8 @@ export default function Hakkimizda() {
     <>
       <SmoothScroll />
       <Navbar base="/" solid />
-      <main>
+      {/* Açık zeminli sayfa (K-25): globals.css → body:has([data-page="light"]) */}
+      <main data-page="light">
         <AboutPage />
       </main>
       <Footer base="/" />

@@ -70,7 +70,7 @@ export const nav = {
   solidFrom: "hizmetler",
   links: [
     { label: "Hizmetler", href: "#hizmetler" },
-    { label: "İşler", href: "#isler" },
+    // "İşler" portfolyo bölümü yapılınca geri gelecek (K-25): { label: "İşler", href: "#isler" },
     // Hakkımızda ayrı sayfa (K-24); "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir
     { label: "Hakkımızda", href: "/hakkimizda/" },
     { label: "Ürünlerimiz", href: "#urunler" },
@@ -285,8 +285,7 @@ export const testimonials = [
 ];
 
 // "Referanslarımız" bölümü (References.tsx, K-23). Yorumların altında, footer'dan önce.
-// Başlık seçenekleri (kesin seçim kullanıcıda): "Kadrajımızdan geçen markalar." ·
-// "Birlikte çalıştığımız markalar." · "Bize güvenen markalar."
+// Başlık kesinleşti (K-25): "Kadrajımızdan geçen markalar."
 // names: üst sıra (dev tipografi). logos: alt sıra; tek renkli 2x WebP, rengi CSS maskesiyle verilir.
 // width/height: 1x görünür boyut; logolar aynı alanı kaplayacak ve aynı ağırlıkta görünecek şekilde
 // dengelendi (kaynak/referanslar/balance.py). Kaynak: eski sitenin anasayfası ve referanslar sayfası.
@@ -341,6 +340,11 @@ export const aboutPage = {
       "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
   homeLink: "Hikâyemizi oku",
+  // Açılışın arkasında sisli orman fotoğrafının yalnızca gökyüzü, çok soluk (K-25); dekoratif, alt metni boş
+  heroImage: {
+    src: "/media/hizmetler/hizmetler-bg-1600.webp",
+    srcSet: "/media/hizmetler/hizmetler-bg-960.webp 960w, /media/hizmetler/hizmetler-bg-1600.webp 1600w",
+  },
   title: "Her markanın anlatılmayı bekleyen bir hikâyesi var.",
   slogan: "Dijital dokunuşla markana değer katıyoruz.",
   manifesto:

@@ -7,14 +7,20 @@ import s from "./AboutPage.module.css";
 
 /*
  * Hakkımızda sayfası (/hakkimizda/, K-24). Kart animasyonu ve kartlı geçiş yok; yalnızca yazı hareketi.
- * Üst yarı film siyahı (açılış + manifesto), alt yarı baskı kâğıdı (biz kimiz, misyon/vizyon/değerler,
- * nasıl çalışıyoruz, kurucu), sonra footer.
+ * Açık sayfa (K-25): zemin kırık beyaz; kaydırdıkça Misyon · Vizyon · Değerlerimiz'de açık adaçayına
+ * geçer, kurucu bölümünde yeniden kırık beyaza döner (--page-bg, sert sınır yok). Açılışın arkasında
+ * sisli orman fotoğrafının gökyüzü çok soluk, kırık beyaza erir. Sonra footer.
  *  - Açılış: dev başlık satır satır kendi maskesinden yükselir (120 ms arayla), son satır turuncu.
  *  - Manifesto: yapışık alan; kaydırdıkça kelimeler soluktan tam renge dolar (yalnızca opacity).
  *  - Biz kimiz: paragraflar ekrana girerken satır satır gelir.
  *  - Misyon · Vizyon · Değerlerimiz: aralarındaki ince çizgiler kaydırdıkça soldan sağa çizilir (scaleX).
  * Tek döngü (ticker.ts), yalnızca görünürken. Hareketi azalt: her şey doğrudan görünür, yapışma yok.
  */
+
+// Zemin renkleri (globals.css'teki --offwhite ve --sage ile aynı)
+const OFFWHITE = [246, 243, 238];
+const SAGE = [233, 239, 232];
+const smooth = (x: number) => x * x * (3 - 2 * x);
 
 const initials = (name: string) =>
   name.split(" ").map((w) => w[0]?.toLocaleUpperCase("tr-TR")).join("");
@@ -43,6 +49,7 @@ export default function AboutPage() {
   const maniTextRef = useRef<HTMLParagraphElement>(null);
   const whoRefs = [useRef<HTMLParagraphElement>(null), useRef<HTMLParagraphElement>(null)];
   const pillarsRef = useRef<HTMLDivElement>(null);
+  const founderRef = useRef<HTMLElement>(null);
 
   useLineReveal([titleRef, sloganRef], "load");
   useLineReveal(whoRefs, "view");
@@ -94,7 +101,28 @@ export default function AboutPage() {
     rules.forEach((el, i) => { el.style.transform = `scaleX(${vals[i]})`; });
   });
 
-  const { who, pillars, process } = aboutPage;
+  // Zemin: Misyon bölümü ekranın altından girerken adaçayına, kurucu bölümü girerken kırık beyaza döner.
+  // Yalnızca renk (boyama), yerleşim yok; değer değişmedikçe yazılmaz. Hareket değil, hareketi azaltta da çalışır.
+  useEffect(() => {
+    const root = document.documentElement;
+    const a = pillarsRef.current;
+    const b = founderRef.current;
+    if (!a || !b) return;
+    let last = "";
+    const unsub = subscribe(() => {
+      const vh = window.innerHeight;
+      const inT = smooth(clamp((vh * 0.9 - a.getBoundingClientRect().top) / (vh * 0.6)));
+      const outT = smooth(clamp((vh * 0.95 - b.getBoundingClientRect().top) / (vh * 0.6)));
+      const t = inT * (1 - outT);
+      const rgb = OFFWHITE.map((c, i) => Math.round(c + (SAGE[i] - c) * t)).join(",");
+      if (rgb === last) return;
+      last = rgb;
+      root.style.setProperty("--page-bg", `rgb(${rgb})`);
+    });
+    return () => { unsub(); root.style.removeProperty("--page-bg"); };
+  }, []);
+
+  const { who, pillars, process, heroImage } = aboutPage;
 
   return (
     <>
@@ -104,6 +132,8 @@ export default function AboutPage() {
       </noscript>
 
       <section className={s.hero} aria-labelledby="hakkimizda-baslik">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.sky} src={heroImage.src} srcSet={heroImage.srcSet} sizes="(max-width: 640px) 160svh, 100vw" alt="" aria-hidden="true" decoding="async" />
         <h1 id="hakkimizda-baslik" ref={titleRef} className={s.title} data-reveal="wait">
           <Words text={aboutPage.title} />
         </h1>
@@ -159,7 +189,7 @@ export default function AboutPage() {
           </ol>
         </section>
 
-        <section className={s.founder} aria-labelledby="kurucu">
+        <section ref={founderRef} className={s.founder} aria-labelledby="kurucu">
           <div className={s.portrait}>
             {founder.photo ? (
               // eslint-disable-next-line @next/next/no-img-element

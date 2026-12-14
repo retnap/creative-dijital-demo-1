@@ -25,6 +25,7 @@
   --orange: #ee7432;          /* marka turuncusu — yeni tasarımda gözden geçirilecek */
   --orange-soft: #f5965a;
   --orange-burnt: #c4521a;    /* yanık turuncu: beyaz metin zemininde 4.6:1 (K-18) */
+  --orange-burnt-ink: #ad4917; /* yanık turuncunun açık zeminde yazı hali: kırık beyazda 5.07:1, adaçayında 4.80:1 (K-25) */
   --forest: #2f4a3d;          /* koyu orman yeşili: Yükseliş kartı (K-17) */
   --ink: #0c0c0c;
   --navy: #141414;
@@ -34,6 +35,8 @@
   --film: #050505;            /* kamera karelerinin zemini, birebir */
   --print: #e9e7e3;           /* baskı kâğıdı beyazı */
   --print-dim: #b9b4ac;
+  --offwhite: #f6f3ee;        /* kırık beyaz: Hakkımızda zemini (K-25) */
+  --sage: #e9efe8;            /* açık adaçayı: Hakkımızda'da Misyon · Vizyon · Değerlerimiz zemini (K-25) */
   --display: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --body: "Manrope Variable", "Helvetica Neue", Arial, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
@@ -53,6 +56,10 @@ button { cursor: pointer; }
 img, video, canvas { display: block; max-width: 100%; }
 :root { color-scheme: dark; }
 ::selection { background: var(--orange); color: var(--film); }
+
+/* Açık zeminli sayfa (Hakkımızda, K-25): zemin rengi kaydırmaya bağlı (--page-bg, AboutPage.tsx) */
+:root:has([data-page="light"]) { color-scheme: light; }
+body:has([data-page="light"]) { background: var(--page-bg, var(--offwhite)); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
 .kicker { font: 600 12px/1.2 var(--body); letter-spacing: 0.16em; text-transform: uppercase; }

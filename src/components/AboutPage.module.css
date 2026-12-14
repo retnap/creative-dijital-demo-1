@@ -1,6 +1,6 @@
 /*
- * Hakkımızda sayfası (K-24). Üst yarı film siyahı, alt yarı baskı kâğıdı paneli (çerçeve payı kadar
- * içeride, yuvarlak köşe; hareketsiz). Footer aynen arkadan gelir.
+ * Hakkımızda sayfası (K-24, açık zemin K-25). Zemin sayfanın kendisi (body, --page-bg): kırık beyaz →
+ * açık adaçayı → kırık beyaz, kaydırmaya bağlı. Yazılar koyu; turuncular yanık turuncu. Footer aynen.
  * Satır maskeleri: .w (lib/reveal.tsx) her kelimeyi kendi kutusunda kırpar; dikey dolgu Türkçe
  * işaretleri (İ noktası, Ş/Ç çengeli, ğ) kesmesin diye, negatif margin satır aralığını korur.
  */
@@ -33,8 +33,28 @@
   gap: clamp(28px, 5svh, 56px);
   min-height: 100vh;
   min-height: 100svh;
+  position: relative;
+  isolation: isolate;
   padding: clamp(120px, 18svh, 180px) clamp(20px, 5.6vw, 96px) clamp(48px, 10svh, 112px);
-  color: var(--print);
+  color: var(--ink);
+}
+
+/* Sisli orman fotoğrafının yalnızca üst gökyüzü: çok soluk, aşağı doğru kırık beyaza erir (maske),
+   ağaçlar maskenin saydam kısmında kalır. Mobilde fotoğraf yüksekliği ekrana göre, ortadan kırpılır. */
+.sky {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: max(100%, 160svh);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 27%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 27%);
 }
 
 .title {
@@ -47,14 +67,14 @@
   letter-spacing: -0.025em;
 }
 
-/* Son satır turuncu: film siyahında 7.1:1 */
-.title :global(.w[data-last]) { color: var(--orange); }
+/* Son satır yanık turuncu (yazı hali): kırık beyazda 5.07:1 */
+.title :global(.w[data-last]) { color: var(--orange-burnt-ink); }
 
 .slogan {
   align-self: flex-end;
   max-width: 28ch;
   font: 500 clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem)/1.45 var(--body);
-  color: var(--print-dim);
+  color: #4a4540;
 }
 
 .slogan :global(.w) > span { transition-delay: calc(var(--i, 0) * 120ms + 420ms); }
@@ -83,24 +103,23 @@
   font-size: clamp(2rem, min(4.4vw, 7.4svh), 4.25rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
-  color: var(--print);
+  color: var(--ink);
 }
 
 .maniText :global(.w) { display: inline; }
 
-/* Baskı kâğıdı paneli */
+/* Alt bölümler: panel yok, zemin sayfanın kendisi (renk geçişi kesintisiz) */
 .paper {
-  margin: 0 var(--frame);
   padding: clamp(72px, 12svh, 140px) clamp(20px, 5.6vw, 96px) clamp(80px, 12svh, 140px);
-  border-radius: var(--radius);
-  background: var(--print);
   color: var(--ink);
 }
 
 .paper > section { max-width: 1240px; margin-inline: auto; }
 .paper > section + section { margin-top: clamp(96px, 16svh, 176px); }
 
-.paper ::selection { background: var(--orange); color: #fff; }
+.hero ::selection,
+.manifesto ::selection,
+.paper ::selection { background: var(--orange-burnt-ink); color: #fff; }
 
 .h2 {
   font-family: var(--display);
@@ -143,7 +162,7 @@
 .rule {
   display: block;
   height: 1px;
-  background: rgba(12, 12, 12, 0.28);
+  background: var(--orange-burnt-ink);
   transform-origin: 0 50%;
 }
 
@@ -156,7 +175,7 @@
   font-size: clamp(4rem, 9vw, 8rem);
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: var(--orange-burnt); /* baskı kâğıdında 3.7:1, büyük yazı (≥ 3:1) */
+  color: var(--orange-burnt-ink); /* adaçayında 4.80:1 */
   font-variant-numeric: tabular-nums;
 }
 
@@ -201,7 +220,7 @@
 .num {
   font: 700 13px/1 var(--body);
   font-variant-numeric: tabular-nums;
-  color: #a8430f; /* yanık turuncunun koyusu: baskı kâğıdında küçük metin 4.89:1 */
+  color: var(--orange-burnt-ink); /* küçük metin: kırık beyazda 5.07:1, adaçayında 4.80:1 */
 }
 
 .stepTitle {
@@ -267,7 +286,7 @@
 .founderRole {
   margin-top: 14px;
   font: 600 clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)/1.3 var(--body);
-  color: #a8430f;
+  color: var(--orange-burnt-ink);
 }
 
 .founderBio {
