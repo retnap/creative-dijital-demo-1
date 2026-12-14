@@ -7,13 +7,17 @@
  * Sis rengi kartın zemininden okunur (Testimonials.tsx).
  * Izgara modu (data-mode="grid": hareketi azalt ya da WebGL yok): yapışma ve canvas yok, yorumlar
  * düz ızgarada beyaz kartlar.
+ * Referanslar bu bölümün son 100svh'ına biner (K-23): bölüm 300 → 400svh, margin-bottom −100svh;
+ * kart yapışık kalıp geri çekilir (useRecede). Izgara modunda pay ::after ile.
  */
 .section {
   position: relative;
   z-index: 4;
-  height: 300vh;
-  height: 300svh;
+  height: 400vh;
+  height: 400svh;
   padding: var(--frame);
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
   color: #fff;
 }
 
@@ -92,6 +96,7 @@
 /* Izgara modu */
 /* Ekranı tam kaplar: altında yapışık Ürünlerimiz görünmesin */
 .section[data-mode="grid"] { height: auto; min-height: 100vh; min-height: 100svh; }
+.section[data-mode="grid"]::after { content: ""; display: block; height: 100vh; height: 100svh; }
 
 .section[data-mode="grid"] .card {
   position: relative;

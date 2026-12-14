@@ -11,6 +11,7 @@ import s from "./Footer.module.css";
  * Kartın zemininde göz simgesinin dış hatlarından türetilmiş çok soluk, büyük kıvrımlar.
  * Hizmet ve paket bağlantıları bölüme kayar (Lenis anchors) ve o sekmeyi/paketi seçer (lib/select.ts).
  * Sosyal medya: adres "#" ise ikon gösterilmez.
+ * Başka sayfada (base="/", K-24) bölüm bağlantıları anasayfaya gider, sekme/paket seçimi yapılmaz.
  */
 
 const PHONE_HREF = `tel:+${contact.phoneIntl}`;
@@ -40,7 +41,8 @@ const SOCIAL = [
   },
 ].filter((x) => /^https?:\/\//.test(x.href));
 
-export default function Footer() {
+export default function Footer({ base = "" }: { base?: string }) {
+  const home = !base;
   return (
     <footer className={s.footer}>
       <div className={s.cta}>
@@ -74,7 +76,7 @@ export default function Footer() {
 
       <div className={s.inner}>
         <div className={s.brand}>
-          <a href={nav.homeHref} className={s.logo}>
+          <a href={base || nav.homeHref} className={s.logo}>
             <Eye className={s.eye} />
             <span>{brand.name}</span>
           </a>
@@ -98,7 +100,7 @@ export default function Footer() {
             <ul>
               {services.items.map((it, i) => (
                 <li key={it.title}>
-                  <a href={`#${services.id}`} onClick={() => select(SELECT_SERVICE, i)}>{it.title}</a>
+                  <a href={`${base}#${services.id}`} onClick={home ? () => select(SELECT_SERVICE, i) : undefined}>{it.title}</a>
                 </li>
               ))}
             </ul>
@@ -110,8 +112,8 @@ export default function Footer() {
                 <li key={p.name}>
                   {/* Detay sayfaları açılana kadar Ürünlerimiz bölümüne gider (K-17, detailsLive) */}
                   <a
-                    href={products.detailsLive ? p.href : `#${products.id}`}
-                    onClick={products.detailsLive ? undefined : () => select(SELECT_PACKAGE, i)}
+                    href={products.detailsLive ? p.href : `${base}#${products.id}`}
+                    onClick={products.detailsLive || !home ? undefined : () => select(SELECT_PACKAGE, i)}
                   >
                     {p.name}
                   </a>

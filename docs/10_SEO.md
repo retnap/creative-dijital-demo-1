@@ -6,7 +6,7 @@
 - Başlık: "Creative Dijital İstanbul — Kreatif Dijital Ajans"
 - Açıklama: hizmetler + İstanbul ve Aydın
 - Open Graph: başlık, açıklama, `tr_TR`, `website`
-- `robots.txt` (her şeye izin, sitemap adresi), `sitemap.xml` (tek URL)
+- `robots.txt` (her şeye izin, sitemap adresi), `sitemap.xml` (anasayfa ve `/hakkimizda/`, K-24)
 - Tek `h1` (açılış başlığı), bölüm başlıkları `h2`
 - Statik HTML: içerik JS çalışmadan da kaynakta var (yorumların metni dahil)
 
@@ -15,7 +15,7 @@
 - [ ] OG görseli (1200×630) ve Twitter kartı
 - [x] Favicon ve `apple-touch-icon` (göz simgesinden; `src/app/icon.svg`, `apple-icon.png`, K-22)
 - [ ] JSON-LD: `ProfessionalService` / `LocalBusiness` (ad, adres, telefon, e-posta, hizmet bölgesi İstanbul ve Aydın, `sameAs` sosyal medya). Yalnızca gerçek bilgiler.
-- [x] Kanonik URL (`alternates.canonical`, K-22)
+- [x] Kanonik URL (`alternates.canonical`, K-22; Hakkımızda sayfasının kendi başlığı, açıklaması ve kanonik adresi var, K-24)
 - [ ] Görseller yerele taşınınca anlamlı dosya adları
 - [ ] Google Search Console'a sitemap gönderimi (yayından sonra)
 - [ ] Eski sitedeki sayfa adresleri (`/hizmet-sosyal-medya-14`, `/resim-galerisi` vb.) için `.htaccess` 301 yönlendirmeleri → ana sayfadaki ilgili bölüme. Eski adreslerin listesi yayından önce çıkarılmalı.

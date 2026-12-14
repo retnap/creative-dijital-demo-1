@@ -4,6 +4,7 @@ import type { PointerEvent } from "react";
 import { products } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
 import { SELECT_PACKAGE } from "@/lib/select";
+import { Arrow } from "./Arrow";
 import s from "./Packages.module.css";
 
 /*
@@ -181,12 +182,12 @@ export default function Packages() {
                       {live ? (
                         <a className={s.details} href={p.href} aria-label={products.detailsAria(p.name)}>
                           {products.details}
-                          <Arrow />
+                          <Arrow className={s.arrow} />
                         </a>
                       ) : (
                         <button type="button" className={s.details} aria-label={products.detailsAria(p.name)} aria-disabled="true">
                           {products.details}
-                          <Arrow />
+                          <Arrow className={s.arrow} />
                         </button>
                       )}
                     </article>
@@ -209,10 +210,3 @@ export default function Packages() {
   );
 }
 
-function Arrow() {
-  return (
-    <svg className={s.arrow} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}

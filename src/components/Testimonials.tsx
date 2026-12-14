@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { reviews, testimonials } from "@/content/site";
-import { useCoverEntry } from "@/lib/cover";
+import { useCoverEntry, useRecede } from "@/lib/cover";
 import { prefersReducedMotion } from "@/lib/ticker";
 import s from "./Testimonials.module.css";
 
@@ -26,6 +26,7 @@ export default function Testimonials() {
   const [grid, setGrid] = useState(false);
 
   useCoverEntry(sectionRef, cardRef);
+  useRecede(sectionRef, cardRef); // Referanslar gelirken (K-23)
 
   useEffect(() => {
     const section = sectionRef.current;

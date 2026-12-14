@@ -1,0 +1,181 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { aboutPage, founder } from "@/content/site";
+import { useLineReveal, Words } from "@/lib/reveal";
+import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
+import s from "./AboutPage.module.css";
+
+/*
+ * Hakkımızda sayfası (/hakkimizda/, K-24). Kart animasyonu ve kartlı geçiş yok; yalnızca yazı hareketi.
+ * Üst yarı film siyahı (açılış + manifesto), alt yarı baskı kâğıdı (biz kimiz, misyon/vizyon/değerler,
+ * nasıl çalışıyoruz, kurucu), sonra footer.
+ *  - Açılış: dev başlık satır satır kendi maskesinden yükselir (120 ms arayla), son satır turuncu.
+ *  - Manifesto: yapışık alan; kaydırdıkça kelimeler soluktan tam renge dolar (yalnızca opacity).
+ *  - Biz kimiz: paragraflar ekrana girerken satır satır gelir.
+ *  - Misyon · Vizyon · Değerlerimiz: aralarındaki ince çizgiler kaydırdıkça soldan sağa çizilir (scaleX).
+ * Tek döngü (ticker.ts), yalnızca görünürken. Hareketi azalt: her şey doğrudan görünür, yapışma yok.
+ */
+
+const initials = (name: string) =>
+  name.split(" ").map((w) => w[0]?.toLocaleUpperCase("tr-TR")).join("");
+
+/** Kaydırmaya bağlı küçük iş: öğe görünürken ticker'a abone olur */
+function useScrollWork(ref: React.RefObject<HTMLElement | null>, work: () => void) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    let unsub: (() => void) | null = null;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !unsub) unsub = subscribe(work);
+      else if (!e.isIntersecting && unsub) { work(); unsub(); unsub = null; }
+    }, { rootMargin: "10% 0px" });
+    io.observe(el);
+    return () => { io.disconnect(); unsub?.(); };
+    // work her çizimde yeni; öğe sabit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
+export default function AboutPage() {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const sloganRef = useRef<HTMLParagraphElement>(null);
+  const maniRef = useRef<HTMLElement>(null);
+  const maniTextRef = useRef<HTMLParagraphElement>(null);
+  const whoRefs = [useRef<HTMLParagraphElement>(null), useRef<HTMLParagraphElement>(null)];
+  const pillarsRef = useRef<HTMLDivElement>(null);
+
+  useLineReveal([titleRef, sloganRef], "load");
+  useLineReveal(whoRefs, "view");
+
+  // Manifesto: kelime kelime dolma
+  const maniState = useRef({ words: [] as HTMLElement[], last: "" });
+  useEffect(() => {
+    const p = maniTextRef.current;
+    if (!p) return;
+    maniState.current.words = Array.from(p.querySelectorAll<HTMLElement>(".w"));
+    if (prefersReducedMotion()) p.dataset.fill = "off";
+  }, []);
+  useScrollWork(maniRef, () => {
+    const sec = maniRef.current;
+    const st = maniState.current;
+    if (!sec || !st.words.length) return;
+    const r = sec.getBoundingClientRect();
+    const span = Math.max(1, sec.offsetHeight - window.innerHeight);
+    // Yapışmanın %8'inden %82'sine kadar dolar; kalan payda tam okunur halde durur
+    const p = clamp((-r.top / span - 0.08) / 0.74);
+    const n = st.words.length;
+    const lit = p * (n + 3);
+    const key = lit.toFixed(2);
+    if (key === st.last) return;
+    st.last = key;
+    for (let i = 0; i < n; i++) {
+      const o = 0.16 + 0.84 * clamp((lit - i) / 3);
+      st.words[i].style.opacity = o.toFixed(3);
+    }
+  });
+
+  // Çizgiler: her biri ekranın altından %55 yukarı çıkana kadar soldan sağa çizilir
+  const ruleState = useRef({ last: "" });
+  useScrollWork(pillarsRef, () => {
+    const box = pillarsRef.current;
+    if (!box) return;
+    const vh = window.innerHeight;
+    const rules = box.querySelectorAll<HTMLElement>("[data-rule]");
+    let key = "";
+    const vals: string[] = [];
+    rules.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      const v = clamp((vh * 0.95 - top) / (vh * 0.45)).toFixed(3);
+      vals.push(v);
+      key += v;
+    });
+    if (key === ruleState.current.last) return;
+    ruleState.current.last = key;
+    rules.forEach((el, i) => { el.style.transform = `scaleX(${vals[i]})`; });
+  });
+
+  const { who, pillars, process } = aboutPage;
+
+  return (
+    <>
+      {/* JS yoksa satır maskeleri açık kalsın */}
+      <noscript>
+        <style>{`[data-reveal] .w > span{transform:none!important}[data-rule]{transform:none!important}`}</style>
+      </noscript>
+
+      <section className={s.hero} aria-labelledby="hakkimizda-baslik">
+        <h1 id="hakkimizda-baslik" ref={titleRef} className={s.title} data-reveal="wait">
+          <Words text={aboutPage.title} />
+        </h1>
+        <p ref={sloganRef} className={s.slogan} data-reveal="wait">
+          <Words text={aboutPage.slogan} />
+        </p>
+      </section>
+
+      <section ref={maniRef} className={s.manifesto}>
+        <div className={s.maniSticky}>
+          <p ref={maniTextRef} className={s.maniText}>
+            <Words text={aboutPage.manifesto} />
+          </p>
+        </div>
+      </section>
+
+      <div className={s.paper}>
+        <section className={s.who} aria-labelledby="biz-kimiz">
+          <h2 id="biz-kimiz" className={s.h2}>{who.title}</h2>
+          <div className={s.whoText}>
+            {who.paragraphs.map((t, i) => (
+              <p key={t.slice(0, 24)} ref={whoRefs[i]} className={s.lead} data-reveal="wait">
+                <Words text={t} />
+              </p>
+            ))}
+          </div>
+        </section>
+
+        <section ref={pillarsRef} className={s.pillars} aria-label={pillars.label}>
+          <ol className={s.pillarList}>
+            {pillars.items.map((it, i) => (
+              <li key={it.title} className={s.pillar}>
+                <span className={s.rule} data-rule aria-hidden="true" />
+                <span className={s.bigNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className={s.pillarTitle}>{it.title}</h2>
+                <p className={s.pillarText}>{it.text}</p>
+              </li>
+            ))}
+          </ol>
+          <span className={s.rule} data-rule aria-hidden="true" />
+        </section>
+
+        <section className={s.process} aria-labelledby="nasil-calisiyoruz">
+          <h2 id="nasil-calisiyoruz" className={s.h2}>{process.title}</h2>
+          <ol className={s.steps}>
+            {process.steps.map((st, i) => (
+              <li key={st.title} className={s.step}>
+                <span className={s.num} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <strong className={s.stepTitle}>{st.title}</strong>
+                <span className={s.stepText}>{st.text}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={s.founder} aria-labelledby="kurucu">
+          <div className={s.portrait}>
+            {founder.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={founder.photo.src} width={founder.photo.width} height={founder.photo.height} alt={founder.photo.alt} loading="lazy" decoding="async" />
+            ) : (
+              <span className={s.initials} aria-hidden="true">{initials(founder.name)}</span>
+            )}
+          </div>
+          <div className={s.founderText}>
+            <h2 id="kurucu" className={s.founderLabel}>{aboutPage.founder.title}</h2>
+            <p className={s.founderName}>{founder.name}</p>
+            <p className={s.founderRole}>{founder.role}</p>
+            {founder.bio && <p className={s.founderBio}>{founder.bio}</p>}
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

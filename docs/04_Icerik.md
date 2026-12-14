@@ -8,9 +8,11 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `services` (hizmetler) | Taşındı; v2 metinleri kullanıcıyla gözden geçirilecek |
 | `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı. Müşteri yorumları bölümünde (K-18); metin, isim ve unvan değiştirilmez |
 | `reviews` (Müşteri yorumları bölümü) | Başlık seçimi kullanıcıda (K-18): "Bizi bir de onlardan dinle." (şimdilik), "Söz müşterilerimizde.", "Birlikte çalıştıklarımız anlatsın." |
-| `founder` (Derin Yarımca, Kurucu) | Ad gerçek; fotoğraf/video yok |
+| `founder` (Derin Yarımca, Kurucu) | Ad gerçek; fotoğraf ve biyografi yok (`photo: null`, `bio: ""`). Hakkımızda sayfasında fotoğraf yerine baş harfler, biyografi paragrafı çıkmıyor (K-24) |
+| `references` (Referanslarımız, K-23) | 17 marka adı ve 16 logo eski sitenin anasayfası ve referanslar sayfasından; adlar ve kısa adlar kullanıcı onaylı. Başlık seçimi kullanıcıda: "Kadrajımızdan geçen markalar." (şimdilik), "Birlikte çalıştığımız markalar.", "Bize güvenen markalar." |
+| `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından "sen" diliyle yeniden yazıldı; anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adım açıklamaları anasayfadaki adımlardan genişletildi (Claude taslağı, onay bekliyor) |
 | `camera` (3 kare) | Hazır |
-| `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15) |
+| `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15); artık `/hakkimizda/` sayfasına gider (K-24). Başka sayfada `#` bağlantılarının önüne `/` eklenir |
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `products` (Ürünlerimiz, 3 paket) | Paket adları, sloganlar ve maddeler kullanıcıdan (K-16). Başlık seçimi kullanıcıda. Kısa açıklama (`intro`) Claude taslağı, onay bekliyor (K-17). `href` hazır, detay sayfaları yok (`detailsLive: false`) |
 | `services.title`, `services.label` | "Fikirden yayına / aynı ekip." kullanıcı seçti (K-12) |
@@ -22,9 +24,12 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 |---|---|
 | Açılış başlığı ve kısa cümle | Kullanıcı ile birlikte |
 | Gerçek iş örnekleri / portfolyo görselleri (Hizmetler kartları şimdilik Pexels, aşağıdaki tablo) | Ajans |
-| Kurucu fotoğrafı ya da videosu | Ajans |
+| Kurucu fotoğrafı ya da videosu (Hakkımızda sayfasında şimdilik baş harfler) | Ajans |
+| Kurucu biyografisi (`founder.bio`, Hakkımızda sayfası) | Ajans |
 | Gerçek ekip fotoğrafları (Hakkımızda şimdilik Pexels, aşağıdaki tablo) | Ajans |
-| Müşteri logoları (izinli) | Ajans |
+| Müşteri logoları: eski sitedeki 18 logo işlendi (K-23). Kullanım izni ajansta | Ajans |
+| **Citroën: onay bekliyor.** Doğrudan markayla mı, bir bayiyle mi çalışıldı? Cevap gelene kadar Referanslar şeridinde yok (ne adı ne logosu). Kaynak dosya `kaynak/referanslar/2116126368.png` | Ajans |
+| **Beyhan Özçelik: daha iyi logo dosyası gerekiyor.** Eldeki dosya düşük çözünürlüklü ve JPEG bozulmalı; şimdilik yalnızca üst sırada adıyla var, logosu alt sırada yok | Ajans |
 | OG görseli | Tasarım aşamasında (favicon yapıldı, K-22) |
 | Aydın ofisinin açık adresi (`contact.offices`, footer'da şimdilik yalnızca "Aydın") | Ajans |
 | Instagram ve LinkedIn adresleri (`contact.instagram`, `contact.linkedin` hâlâ `#`; footer'da ikon gösterilmiyor) | Ajans |
@@ -46,5 +51,9 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `gunbatimi-960.webp`, `gunbatimi-1600.webp`, `gunbatimi-2400.webp` | Ürünlerimiz arka planı (K-17) | [Pexels 3580629](https://www.pexels.com/photo/3580629/) | jplenio | Kullanıcı seçti. `srcset` ile seçilir; renk azaltma ve sıcak koyu katman CSS'te |
 | `ekip-800.webp`, `ekip-480.webp` | Hakkımızda: arkadaki fotoğraf | [Top View Photo Of People Near Wooden Table](https://www.pexels.com/photo/3183150/) | [fauxels](https://www.pexels.com/@fauxels/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
 | `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
+
+## Referans logoları (K-23)
+
+Kaynak: eski sitenin anasayfasındaki 18 logo (referanslar sayfasındaki büyük görseldeki 16 logo bunlarla aynı). Orijinaller `kaynak/referanslar/` içinde (siteye girmez). İşleme `kaynak/referanslar/extract.py` (rozet zemini ayıklanır, logo rozet renginden uzaklıkla tek renkli maskeye çevrilir; koyu zeminli ET-SA, Özbey, Gast.co ve Nazik Home böylece tersine döner) ve `balance.py` (hepsi aynı alanı kaplar, mürekkebi yoğun olanların alfası azaltılır, ince çizgili Favs ve Gast.co biraz kalınlaştırılır; 2x boyutlu kayıpsız WebP). Çıktı `public/media/referanslar/*.webp`, beyaz + alfa; sitede CSS maskesi, rengi CSS verir. Matfiz gri haliyle net, logo olarak kaldı.
 
 Ürünlerimiz kart görselleri (`public/media/urunler/{starter,yukselis,dijital-360}-{480,800}.webp`) lisanslı fotoğraf değil; sitenin kendi kamera karelerinden (`public/media/kamera/`) aynı kadrajla kesildi (K-16).

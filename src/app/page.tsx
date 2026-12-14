@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import About from "@/components/About";
 import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonials";
+import References from "@/components/References";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <About />
         <Packages />
         <Testimonials />
+        <References />
       </main>
       <Footer />
     </>

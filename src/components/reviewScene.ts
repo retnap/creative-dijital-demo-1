@@ -350,7 +350,8 @@ export async function initReviewScene(canvas: HTMLCanvasElement, section: HTMLEl
   let secTop = 0, secSpan = 1;
   const measure = () => {
     secTop = section.getBoundingClientRect().top + window.scrollY;
-    secSpan = Math.max(1, section.offsetHeight - window.innerHeight);
+    // Son 100svh örtülme payı (K-23: Referanslar biner); yapışık alan ondan önce biter
+    secSpan = Math.max(1, section.offsetHeight - 2 * window.innerHeight);
     dirty = true;
   };
   const resize = () => {

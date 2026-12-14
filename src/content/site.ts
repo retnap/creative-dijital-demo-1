@@ -71,7 +71,8 @@ export const nav = {
   links: [
     { label: "Hizmetler", href: "#hizmetler" },
     { label: "İşler", href: "#isler" },
-    { label: "Hakkımızda", href: "#hakkimizda" },
+    // Hakkımızda ayrı sayfa (K-24); "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir
+    { label: "Hakkımızda", href: "/hakkimizda/" },
     { label: "Ürünlerimiz", href: "#urunler" },
   ],
   menu: "menü.",
@@ -283,9 +284,93 @@ export const testimonials = [
   { quote: "Creative ile uzun yıllardır çalışıyoruz. Her zaman proaktif yaklaşımlarıyla bizi memnun ettiler. Teşekkür ederiz.", name: "Onur Kulahcıoğlu", role: "Turizm" },
 ];
 
+// "Referanslarımız" bölümü (References.tsx, K-23). Yorumların altında, footer'dan önce.
+// Başlık seçenekleri (kesin seçim kullanıcıda): "Kadrajımızdan geçen markalar." ·
+// "Birlikte çalıştığımız markalar." · "Bize güvenen markalar."
+// names: üst sıra (dev tipografi). logos: alt sıra; tek renkli 2x WebP, rengi CSS maskesiyle verilir.
+// width/height: 1x görünür boyut; logolar aynı alanı kaplayacak ve aynı ağırlıkta görünecek şekilde
+// dengelendi (kaynak/referanslar/balance.py). Kaynak: eski sitenin anasayfası ve referanslar sayfası.
+// Citroën: doğrudan marka mı bayi mi, onay bekliyor; o zamana kadar şeritte yok (docs/04_Icerik.md).
+// Beyhan Özçelik: yalnızca üst sırada; logo dosyası düşük kaliteli, yenisi bekleniyor.
+export const references = {
+  id: "referanslar",
+  title: "Kadrajımızdan geçen markalar.",
+  namesLabel: "Birlikte çalıştığımız markalar",
+  logosLabel: "Marka logoları",
+  names: [
+    "Özsüt", "Doğa Koleji", "Gast.co", "Sevgi Sokağı", "ET-SA", "Miniopolis", "Nazik Home", "FizyoLoop", "Beyhan Özçelik",
+    "Özbey İnşaat", "Aylin Gümüş", "Matfiz", "Favs", "Nefit", "İlosh", "Anka", "CMA",
+  ],
+  logos: [
+    { name: "Özsüt", src: "/media/referanslar/ozsut.webp", width: 140, height: 60 },
+    { name: "Doğa Koleji", src: "/media/referanslar/doga-koleji.webp", width: 61, height: 84 },
+    { name: "Nefit Diyet Yemek", src: "/media/referanslar/nefit.webp", width: 135, height: 62 },
+    { name: "Gast.co Bakery & Eatery", src: "/media/referanslar/gastco.webp", width: 77, height: 84 },
+    { name: "Sevgi Sokağı Yeşilçam", src: "/media/referanslar/sevgi-sokagi.webp", width: 124, height: 68 },
+    { name: "Özbey İnşaat", src: "/media/referanslar/ozbey.webp", width: 99, height: 84 },
+    { name: "ET-SA Et Lokantası", src: "/media/referanslar/etsa.webp", width: 160, height: 52 },
+    { name: "FizyoLoop", src: "/media/referanslar/fizyoloop.webp", width: 112, height: 75 },
+    { name: "Miniopolis Kids Playground", src: "/media/referanslar/miniopolis.webp", width: 127, height: 66 },
+    { name: "Favs Mobilya", src: "/media/referanslar/favs.webp", width: 84, height: 84 },
+    { name: "Aylin Gümüş", src: "/media/referanslar/aylin-gumus.webp", width: 162, height: 52 },
+    { name: "İlosh Tour", src: "/media/referanslar/ilosh.webp", width: 70, height: 84 },
+    { name: "Nazik Home", src: "/media/referanslar/nazik-home.webp", width: 128, height: 66 },
+    { name: "Matfiz Akademi", src: "/media/referanslar/matfiz.webp", width: 135, height: 62 },
+    { name: "CMA Mühendislik", src: "/media/referanslar/cma.webp", width: 138, height: 61 },
+    { name: "Özel Anka Kız Öğrenci Yurdu", src: "/media/referanslar/anka.webp", width: 129, height: 65 },
+  ],
+};
+
 export const founder = {
   name: "Derin Yarımca",
   role: "Kurucu",
+  // Yer tutucu: fotoğraf ve biyografi ajanstan gelecek (docs/04_Icerik.md). Boşken baş harfler
+  // gösterilir, biyografi paragrafı çıkmaz.
+  photo: null as null | { src: string; width: number; height: number; alt: string },
+  bio: "",
+};
+
+// Hakkımızda sayfası (/hakkimizda/, K-24). Metinler eski sitenin Hakkımızda sayfasından
+// (creativedijital.istanbul/sayfa-hakkimizda-1) "sen" diliyle yeniden yazıldı; anlam değişmedi,
+// bilgi eklenmedi. Başlığı kullanıcı önerdi.
+export const aboutPage = {
+  path: "/hakkimizda/",
+  meta: {
+    title: "Hakkımızda — Creative Dijital İstanbul",
+    description:
+      "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
+  },
+  homeLink: "Hikâyemizi oku",
+  title: "Her markanın anlatılmayı bekleyen bir hikâyesi var.",
+  slogan: "Dijital dokunuşla markana değer katıyoruz.",
+  manifesto:
+    "Her markanın kendine özgü bir hikâyesi olduğuna inanıyoruz. Bizim işimiz o hikâyeyi en doğru stratejiyle, en yaratıcı şekilde anlatmak; markanın dijital dünyadaki yolculuğuna yön vermek ve arkasında güçlü, kalıcı bir iz bırakmak.",
+  who: {
+    title: "Biz kimiz?",
+    paragraphs: [
+      "Creative Dijital İstanbul, İstanbul ve Aydın merkezli bir kreatif dijital ajans. Sosyal medya yönetimi, kreatif içerik üretimi, dijital reklam kampanyaları, web tasarım ve SEO ile markalara uçtan uca dijital çözümler sunuyoruz.",
+      "İçerik üretiminden reklam optimizasyonuna, marka imajını oluşturmaktan müşteri memnuniyetine kadar sürecin her aşamasında yanındayız.",
+    ],
+  },
+  pillars: {
+    label: "Misyon, vizyon ve değerlerimiz",
+    items: [
+      { title: "Misyonumuz", text: "Markanın dijital dünyada hedef kitlesiyle bağ kurmasını ve doğru stratejilerle büyümesini sağlamak." },
+      { title: "Vizyonumuz", text: "Türkiye'nin en güvenilir ve en yaratıcı dijital ajanslarından biri olmak; yenilikçi bakış açımızla global ölçekte projelere imza atmak." },
+      { title: "Değerlerimiz", text: "Başarıyı yalnızca rakamlarla değil, yarattığımız etki ve kurduğumuz güçlü iş ortaklıklarıyla ölçüyoruz; çünkü yaptığımız işe tutkuyla bağlıyız." },
+    ],
+  },
+  // Anasayfadaki dört adımın (about.process) biraz daha açıklamalı hali
+  process: {
+    title: "Nasıl çalışıyoruz?",
+    steps: [
+      { title: "Dinleriz", text: "Markanı, hedef kitleni ve ulaşmak istediğin yeri seninle konuşuruz." },
+      { title: "Planlarız", text: "Stratejiyi ve içerik takvimini birlikte netleştiririz; neyin ne zaman yayınlanacağı baştan bellidir." },
+      { title: "Üretiriz", text: "Çekimi, tasarımı ve kurulumu kendi ekibimizle yaparız." },
+      { title: "Ölçeriz", text: "Reklamları ve sonuçları takip eder, gerekeni birlikte güncelleriz." },
+    ],
+  },
+  founder: { title: "Kurucumuz" },
 };
 
 // Footer (Footer.tsx, K-22): koyu CTA kartı + beyaz panel. Yorumlardan sonra normal akışla gelir.

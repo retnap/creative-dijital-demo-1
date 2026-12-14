@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { about, brand, whatsappLink } from "@/content/site";
+import { about, aboutPage, brand, whatsappLink } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
 import { useInView } from "@/lib/useInView";
 import { clamp, prefersReducedMotion, subscribe } from "@/lib/ticker";
+import { Arrow } from "./Arrow";
 import { Eye } from "./Logo";
 import s from "./About.module.css";
 
@@ -176,16 +177,23 @@ export default function About() {
               {about.paragraphs.map((p) => (
                 <p key={p.slice(0, 24)} className={s.para}>{p}</p>
               ))}
-              <a
-                ref={ctaRef}
-                className={s.cta}
-                href={whatsappLink(brand.ctaMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={about.ctaAria}
-              >
-                {about.cta}
-              </a>
+              <div className={s.actions}>
+                <a
+                  ref={ctaRef}
+                  className={s.cta}
+                  href={whatsappLink(brand.ctaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={about.ctaAria}
+                >
+                  {about.cta}
+                </a>
+                {/* Hakkımızda sayfası (K-24) */}
+                <a className={s.story} href={aboutPage.path}>
+                  {aboutPage.homeLink}
+                  <Arrow className={s.storyArrow} />
+                </a>
+              </div>
             </div>
 
             <div ref={photosRef} className={s.photos}>

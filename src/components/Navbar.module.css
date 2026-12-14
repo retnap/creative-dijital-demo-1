@@ -101,6 +101,8 @@
 }
 
 .links a:hover { background: var(--hover); }
+/* Bulunulan sayfa (K-24) */
+.links a[aria-current="page"] { background: var(--hover); font-weight: 600; }
 
 .menuBtn {
   display: none;

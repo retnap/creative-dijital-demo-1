@@ -1,0 +1,117 @@
+/*
+ * Referanslarımız (K-23). Yorumların üstüne biner: relative + z-index (Yorumlar'dan yüksek), bölüm zemini
+ * şeffaf; kart opak ve normal akışta (yapışmaz, geri çekilmez), footer arkasından gelir.
+ * Kart baskı kâğıdı (--print): koyu yorum kartından sonra geçiş belirgin olsun, gri logolar okunsun.
+ * Şerit modu (data-mode="marquee"): her sıra tek satır, taşan kısım kırpılır, transform JS'te.
+ * Izgara modu (data-mode="grid", hareketi azalt): şerit yok, adlar ve logolar sarılan düz ızgara.
+ */
+.section {
+  position: relative;
+  z-index: 5;
+  padding: var(--frame);
+  color: var(--ink);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(28px, 5svh, 56px);
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100svh - 2 * var(--frame));
+  padding: clamp(96px, 13svh, 132px) 0 clamp(40px, 8svh, 88px);
+  border-radius: var(--radius);
+  overflow: clip;
+  background: var(--print);
+}
+
+.title {
+  margin: 0 clamp(20px, 5.6vw, 96px);
+  max-width: 16ch;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 78%;
+  font-size: clamp(2.2rem, min(4.6vw, 8svh), 4.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.row {
+  overflow: clip;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.nameSet,
+.logoSet {
+  display: flex;
+  align-items: center;
+  flex: none;
+  list-style: none;
+}
+
+/* Üst sıra: dev, dar ve kalın; sırayla dolu ve kontur */
+.name {
+  display: flex;
+  align-items: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(4rem, min(11vw, 19svh), 10rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.name[data-outline] span {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.2px, 0.12vw, 2px) var(--ink);
+}
+
+.eye {
+  flex: none;
+  width: 0.42em;
+  height: auto;
+  margin: 0 0.26em;
+  color: var(--orange);
+}
+
+/* Alt sıra: tek renkli logolar (CSS maskesi), üzerine gelince turuncu */
+.logoSet {
+  gap: clamp(48px, 6vw, 88px);
+  padding-right: clamp(48px, 6vw, 88px);
+}
+
+.logo {
+  display: block;
+  background-color: #6f6a64; /* baskı kâğıdında 4.3:1 */
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+  transition: background-color 0.35s var(--ease);
+}
+
+.logo:hover { background-color: var(--orange); }
+
+.section ::selection { background: var(--orange); color: #fff; }
+
+/* Izgara modu */
+.section[data-mode="grid"] .row { overflow: visible; padding: 0 clamp(20px, 5.6vw, 96px); }
+.section[data-mode="grid"] .track { width: auto; }
+.section[data-mode="grid"] .nameSet,
+.section[data-mode="grid"] .logoSet { flex-wrap: wrap; flex: 1; padding-right: 0; }
+.section[data-mode="grid"] .name { font-size: clamp(2.2rem, 5vw, 4rem); }
+.section[data-mode="grid"] .logoSet { gap: 32px 48px; }
+
+@media (max-width: 860px) {
+  .name { font-size: clamp(3.4rem, 17vw, 5.5rem); }
+  .logoSet { gap: 40px; padding-right: 40px; }
+  .logo { zoom: 0.82; }
+}
+
+/* Izgarada son adın arkasında göz kalmasın */
+.section[data-mode="grid"] .name:last-child .eye { display: none; }

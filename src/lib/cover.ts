@@ -54,6 +54,8 @@ export function useRecede(sectionRef: RefObject<HTMLElement | null>, stickyRef: 
     if (!section || !sticky) return;
 
     const place = () => {
+      // Yapışık olmayan hal (ör. yorumların ızgara modu): top kartı kaydırmasın
+      if (getComputedStyle(sticky).position !== "sticky") { sticky.style.top = ""; return; }
       const pad = parseFloat(getComputedStyle(section).paddingTop) || 0;
       const top = Math.min(pad, window.innerHeight - sticky.offsetHeight - pad);
       sticky.style.top = `${top}px`;

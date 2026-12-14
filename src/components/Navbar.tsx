@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { brand, nav, whatsappLink } from "@/content/site";
 import { Eye } from "@/components/Logo";
 import { subscribe } from "@/lib/ticker";
@@ -11,8 +12,10 @@ import s from "./Navbar.module.css";
  * ([data-nav-edge], K-14) kapsülün alt kenarına değince beyaz zemin + koyu metin. Sonraki bölümler de bu bölümün altında kaldığı için
  * sayfanın geri kalanında beyaz kalır; geri kaydırınca yeniden şeffaf olur.
  * Mobilde (≤ 640 px) bağlantılar "menü." düğmesiyle açılan panelde.
+ * Başka sayfada (base="/", ör. Hakkımızda, K-24): bölüm bağlantıları anasayfaya gider ("/#hizmetler"),
+ * kapsül baştan beyaz (solid).
  */
-export default function Navbar() {
+export default function Navbar({ base = "", solid: alwaysSolid = false }: { base?: string; solid?: boolean }) {
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const capsuleRef = useRef<HTMLElement>(null);
@@ -24,7 +27,7 @@ export default function Navbar() {
     const capsule = capsuleRef.current;
     const section = document.getElementById(nav.solidFrom);
     const target = section?.querySelector<HTMLElement>("[data-nav-edge]") ?? section;
-    if (!header || !capsule || !target) return;
+    if (!header || !capsule || !target || alwaysSolid) return;
     let solid: boolean | null = null;
     return subscribe(() => {
       // Kapsülün alt kenarı (mobil panel gizliyken de yer kapladığı için .inner değil)
@@ -34,7 +37,7 @@ export default function Navbar() {
       solid = next;
       header.dataset.solid = String(next);
     });
-  }, []);
+  }, [alwaysSolid]);
 
   // Açık menü: Esc ve dışarı tıklama kapatır
   useEffect(() => {
@@ -52,18 +55,22 @@ export default function Navbar() {
   }, [open]);
 
   const close = () => setOpen(false);
+  // Bulunulan sayfanın bağlantısı aria-current alır (ör. Hakkımızda sayfasında "Hakkımızda")
+  const path = usePathname().replace(/\/?$/, "/");
+  const current = (href: string) => (href === path ? ("page" as const) : undefined);
+  const to = (href: string) => (href.startsWith("#") ? base + href : href);
 
   return (
-    <header ref={headerRef} className={s.nav} data-solid="false">
+    <header ref={headerRef} className={s.nav} data-solid={alwaysSolid ? "true" : "false"}>
       <div ref={innerRef} className={s.inner}>
         <nav ref={capsuleRef} className={s.capsule} aria-label={nav.aria}>
-          <a href={nav.homeHref} className={s.home} aria-label={brand.name}>
+          <a href={base || nav.homeHref} className={s.home} aria-label={brand.name}>
             <Eye className={s.eye} innerClass={s.eyeInner} />
           </a>
           <span className={s.rule} aria-hidden="true" />
           <ul className={s.links}>
             {nav.links.map((l) => (
-              <li key={l.href}><a href={l.href}>{l.label}</a></li>
+              <li key={l.href}><a href={to(l.href)} aria-current={current(l.href)}>{l.label}</a></li>
             ))}
           </ul>
           <button
@@ -83,7 +90,7 @@ export default function Navbar() {
         <div id="menu-panel" className={s.panel} data-open={open} inert={!open}>
           <ul>
             {nav.links.map((l) => (
-              <li key={l.href}><a href={l.href} onClick={close}>{l.label}</a></li>
+              <li key={l.href}><a href={to(l.href)} aria-current={current(l.href)} onClick={close}>{l.label}</a></li>
             ))}
           </ul>
         </div>
