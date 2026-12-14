@@ -186,15 +186,21 @@
   color: var(--forest);
 }
 
+/* Bağlantılar 44 px yüksek dokunma alanı (K-28); satırlar arası boşluğu bağlantının kendi yüksekliği verir.
+   Negatif üst pay başlıkla ilk satır arasındaki mesafeyi korur. */
 .col ul {
   display: grid;
-  gap: 10px;
+  gap: 0;
+  margin-top: -11px;
   list-style: none;
   font: 500 15px/1.45 var(--body);
   color: #2e2b28;
 }
 
 .col a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
@@ -209,6 +215,7 @@
 .col li { overflow-wrap: break-word; }
 
 .office { color: #55524e; }
+.office + .office { margin-top: 10px; }
 
 .copy {
   grid-column: 1 / -1;

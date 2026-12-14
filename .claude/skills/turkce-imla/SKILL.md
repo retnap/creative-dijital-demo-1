@@ -30,7 +30,7 @@ Ajansın kendi sitesi olduğu için yazım hatası kabul edilmez. Her metni yay�
 
 ### Noktalama
 - Virgülden ve noktadan sonra bir boşluk, önce boşluk yok.
-- Buton metinlerinin sonunda nokta olmaz ("Projeni konuşalım"). Hero ve menüdeki "menü.", "iletişime geç." gibi noktalı küçük harfli etiketler Awake tarzı bilinçli bir tasarım tercihidir, korunur.
+- Buton metinlerinin sonunda nokta olmaz ("Projeni konuşalım").
 - Madde listelerinde tutarlılık: ya hepsi noktayla biter ya da hiçbiri.
 
 ### Ton
