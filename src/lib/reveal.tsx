@@ -48,11 +48,17 @@ export function measureLines(el: HTMLElement) {
 
 /**
  * trigger "load": ölçünce hemen açılır. "view": öğe ekranın alt %12'sini geçince açılır.
- * Birden çok öğe verilirse her biri kendi zamanında açılır.
+ * Birden çok öğe verilirse her biri kendi zamanında açılır. Öğe sayısı değişkense (paket sayfasındaki
+ * gruplar, K-30) ref dizisi yerine öğeleri döndüren bir işlev verilebilir.
  */
-export function useLineReveal(refs: RefObject<HTMLElement | null>[], trigger: "load" | "view") {
+export function useLineReveal(
+  refs: RefObject<HTMLElement | null>[] | (() => HTMLElement[]),
+  trigger: "load" | "view",
+) {
   useEffect(() => {
-    const els = refs.map((r) => r.current).filter((e): e is HTMLElement => !!e);
+    const els = typeof refs === "function"
+      ? refs()
+      : refs.map((r) => r.current).filter((e): e is HTMLElement => !!e);
     if (!els.length) return;
     const still = prefersReducedMotion();
 

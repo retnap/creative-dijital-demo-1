@@ -5,6 +5,7 @@ import { products } from "@/content/site";
 import { useCoverEntry, useRecede } from "@/lib/cover";
 import { SELECT_PACKAGE } from "@/lib/select";
 import { Arrow } from "./Arrow";
+import { ShootIcon } from "./ShootIcon";
 import s from "./Packages.module.css";
 
 /*
@@ -16,7 +17,8 @@ import s from "./Packages.module.css";
  * arkasından dolaşır (data-wrap → keyframe). Yandaki karta tıklama, ← → tuşları (bölüm ekrandayken)
  * ve mobilde parmakla kaydırma kartı değiştirir.
  * Yandaki kartlar inert: içerikleri ekran okuyucuya ve sekmeye kapalı, öne getirme düğmesi açık.
- * "Detayları gör": products.detailsLive false iken bağlantı değil, hiçbir yere gitmeyen düğme.
+ * Kartta numara, ad, slogan, çekim rozeti (K-30), kimler için, öne çıkan 5 madde, kamera karesi.
+ * "Detayları gör": paket sayfasına gider (K-30); products.detailsLive false olursa hiçbir yere gitmeyen düğme.
  * Yorumlar gelirken çerçeve yapışık kalır ve geri çekilir (K-18, lib/cover.ts).
  */
 
@@ -157,11 +159,18 @@ export default function Packages() {
                       data-tone={p.tone}
                       inert={side}
                     >
-                      <h3 className={s.name}>{p.name}</h3>
+                      <h3 className={s.name}>
+                        <span className={s.num}>{p.num}</span>
+                        {p.name}
+                      </h3>
                       <p className={s.slogan}>{p.slogan}</p>
+                      <p className={s.shoot}>
+                        <ShootIcon className={s.shootIcon} />
+                        {p.shoot}
+                      </p>
                       <p className={s.audience}>{p.audience}</p>
                       <ul className={s.items}>
-                        {p.items.map((it) => (
+                        {p.card.map((it) => (
                           <li key={it}>{it}</li>
                         ))}
                       </ul>

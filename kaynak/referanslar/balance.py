@@ -21,7 +21,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 AREA = 8400          # 1x px²
 H_MIN, H_MAX = 44, 84
 D0 = 0.25            # hedef mürekkep yoğunluğu
-THIN = {"favs": 3, "gastco": 3}  # MaxFilter boyutu (2x px)
+THIN = {"favs": 3, "gastco": 3, "tacev": 3}  # MaxFilter boyutu (2x px)
 
 meta = {}
 for f in sorted(RAW.glob("*.png")):

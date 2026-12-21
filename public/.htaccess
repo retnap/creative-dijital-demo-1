@@ -7,6 +7,8 @@ ErrorDocument 404 /404.html
   # her zaman HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Yükseliş paketinin adı Premium oldu (K-30)
+  RewriteRule ^paketler/yukselis/?$ /paketler/premium/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

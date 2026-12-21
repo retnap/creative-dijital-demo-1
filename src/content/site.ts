@@ -195,14 +195,180 @@ export const about = {
   },
 };
 
-// "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17). Fiyat ve uydurma rakam yok.
+// Paket hizmet grupları (K-30)
+export type GroupId = "strateji" | "icerik" | "produksiyon" | "reklam" | "raporlama";
+
+export type Package = {
+  num: string;
+  name: string;
+  slug: string;
+  slogan: string;
+  /** Çekim rozeti: anasayfa kartında ve detay sayfasında */
+  shoot: string;
+  audience: string;
+  card: string[];
+  /** Bu paketin üstüne kurulduğu paketin slug'ı */
+  includes?: string;
+  services: Record<GroupId, string[]>;
+  empty: Partial<Record<GroupId, string>>;
+  tone: "white" | "green" | "orange";
+  href: string;
+  image: { src: string; small: string; alt: string };
+  meta: { title: string; description: string };
+};
+
+// Sıra: açılışta ilki ortada, ikincisi sağda, üçüncüsü solda.
+// services: ajansın verdiği hizmet listesi, kelimesi değiştirilmeden; gruplama kullanıcı onaylı (K-30).
+// Premium ve Dijital 360° yalnızca bir önceki pakete eklenenleri listeler (includes).
+// card: anasayfa kartında görünen 5 madde (services içinden, kullanıcı seçti).
+// empty: bir grupta madde yoksa karşılaştırma tablosunda yazan kısa not.
+const packages: Package[] = [
+  {
+    num: "01",
+    name: "Starter",
+    slug: "starter",
+    slogan: "Dijital kimliğini güçlendir.",
+    shoot: "Çekimsiz",
+    audience: "Sosyal medyasını profesyonelce yönetmek isteyen, çekim ihtiyacı olmayan markalar için.",
+    card: [
+      "Marka, sektör ve rakip analizi",
+      "Sosyal medya yönetimi",
+      "Post, Story ve Reels üretimi",
+      "Meta reklam yönetimi",
+      "Performans analizi ve raporlama",
+    ],
+    services: {
+      strateji: [
+        "Marka, sektör ve rakip analizi",
+        "Hedef kitle ve iletişim stratejisi",
+        "Sosyal medya yönetimi",
+        "Aylık içerik ve yayın takvimi",
+      ],
+      icerik: [
+        "Kurumsal kimlik çalışmaları",
+        "Profil tasarımı ve sayfa düzeni",
+        "Post, Story ve Reels üretimi",
+        "Reels kapak tasarımları",
+        "Kreatif grafik tasarım",
+        "Metin yazarlığı ve içerik editörlüğü",
+        "Stok video ve görsel destekli içerikler",
+        "Video kurgu, montaj ve altyazı",
+        "Özel gün ve kampanya içerikleri",
+      ],
+      produksiyon: [],
+      reklam: ["Meta reklam yönetimi", "Google İşletme Profili optimizasyonu"],
+      raporlama: ["Performans analizi ve raporlama"],
+    },
+    empty: { produksiyon: "Çekimsiz" },
+    tone: "white",
+    href: "/paketler/starter/",
+    image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
+    meta: {
+      title: "Starter Paketi — Creative Dijital İstanbul",
+      description:
+        "Starter: çekimsiz sosyal medya paketi. Marka ve rakip analizi, içerik takvimi, Post, Story ve Reels üretimi, Meta reklam yönetimi ve aylık raporlama.",
+    },
+  },
+  {
+    num: "02",
+    name: "Premium",
+    slug: "premium",
+    slogan: "Markanın hikayesini özgün içeriklerle anlat.",
+    shoot: "Ayda 1 tam gün stüdyo ya da yerinde çekim",
+    audience: "Kendi fotoğraf ve video içerikleriyle öne çıkmak isteyen markalar için.",
+    card: [
+      "Profesyonel fotoğraf ve video prodüksiyonu",
+      "Stüdyo ve lokasyon çekimleri",
+      "Motion grafik ve animasyon",
+      "Google Ads reklam yönetimi",
+      "Aylık strateji toplantıları",
+    ],
+    includes: "starter",
+    services: {
+      strateji: ["Kreatif konsept geliştirme", "Kişisel ve kurumsal marka konumlandırması"],
+      icerik: [
+        "Senaryo ve konuşma metinleri",
+        "Motion grafik ve animasyon",
+        "Reklama özel kreatif içerik üretimi",
+      ],
+      produksiyon: [
+        "Profesyonel fotoğraf ve video prodüksiyonu",
+        "Stüdyo ve lokasyon çekimleri",
+        "Çekim planlaması ve sanat yönetimi",
+        "Kamera önü yönlendirme",
+        "Profesyonel ışık ve ses yönetimi",
+        "İleri düzey post prodüksiyon",
+        "Renk düzenleme ve ses tasarımı",
+      ],
+      reklam: ["Google Ads reklam yönetimi", "Dönüşüm optimizasyonu"],
+      raporlama: ["Aylık strateji toplantıları"],
+    },
+    empty: {},
+    tone: "green",
+    href: "/paketler/premium/",
+    image: { src: "/media/urunler/premium-800.webp", small: "/media/urunler/premium-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
+    meta: {
+      title: "Premium Paketi — Creative Dijital İstanbul",
+      description:
+        "Premium: Starter'a ek olarak ayda 1 tam gün stüdyo ya da yerinde çekim, fotoğraf ve video prodüksiyonu, motion grafik ve Google Ads yönetimi.",
+    },
+  },
+  {
+    num: "03",
+    name: "Dijital 360°",
+    slug: "dijital-360",
+    slogan: "Markanın tüm dijital süreçleri tek çatı altında.",
+    shoot: "Kapsamlı prodüksiyon",
+    audience: "Bütün dijital süreçlerini tek ekibe devretmek isteyen kurumsal markalar için.",
+    card: [
+      "Yıllık marka ve pazarlama stratejisi",
+      "Kurumsal tanıtım ve reklam filmleri",
+      "YouTube ve LinkedIn yönetimi",
+      "SEO ve organik görünürlük çalışmaları",
+      "Influencer iş birlikleri",
+    ],
+    includes: "premium",
+    services: {
+      strateji: [
+        "Yıllık marka ve pazarlama stratejisi",
+        "Bütünleşik dijital iletişim yönetimi",
+        "Çoklu platform yönetimi",
+        "YouTube ve LinkedIn yönetimi",
+        "Dijital PR ve itibar yönetimi",
+      ],
+      icerik: [],
+      produksiyon: ["Kapsamlı prodüksiyon çalışmaları", "Kurumsal tanıtım ve reklam filmleri"],
+      reklam: [
+        "Performans pazarlaması",
+        "Medya planlama ve bütçe yönetimi",
+        "SEO ve organik görünürlük çalışmaları",
+        "Web sitesi yönetimi ve güncellemeleri",
+        "Influencer iş birlikleri",
+        "Lansman ve kampanya yönetimi",
+        "Yeniden pazarlama stratejileri",
+        "Potansiyel müşteri kazanım çalışmaları",
+      ],
+      raporlama: ["Marka ve iletişim danışmanlığı", "Kapsamlı veri analizi ve raporlama"],
+    },
+    empty: { icerik: "Premium'daki içerik ve tasarım hizmetleri" },
+    tone: "orange",
+    href: "/paketler/dijital-360/",
+    image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
+    meta: {
+      title: "Dijital 360° Paketi — Creative Dijital İstanbul",
+      description:
+        "Dijital 360°: Premium'a ek olarak yıllık strateji, tanıtım ve reklam filmleri, YouTube ve LinkedIn, SEO, web sitesi yönetimi ve performans pazarlaması.",
+    },
+  },
+];
+
+// "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağını seç." ·
 // "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
 // Kart görselleri: kamera dizisinin üç aşaması, aynı kadrajdan kesit (Starter dağınık,
-// Yükseliş yarı birleşik, Dijital 360 tam birleşik).
+// Premium yarı birleşik, Dijital 360° tam birleşik).
 // tone: kart rengi (white #ffffff, green --forest, orange --orange-burnt #c4521a, K-18), Packages.module.css.
-// href: paket detay sayfası. detailsLive false iken "Detayları gör" görünür ama hiçbir yere gitmez;
-// sayfalar eklenince detailsLive: true yapmak yeter (K-17).
+// href: paket detay sayfası (/paketler/[slug]/, K-30). detailsLive false olursa "Detayları gör" hiçbir yere gitmez.
 export const products = {
   id: "urunler",
   label: "Ürünlerimiz",
@@ -211,7 +377,7 @@ export const products = {
   showAria: (name: string) => `${name} paketini öne getir`,
   details: "Detayları gör",
   detailsAria: (name: string) => `Detayları gör: ${name}`,
-  detailsLive: false,
+  detailsLive: true,
   // Arka plan: Pexels 3580629, jplenio (docs/04_Icerik.md). Ekrana göre srcset'ten seçilir;
   // üstüne sıcak koyu katman ve renk azaltma CSS'te (K-17).
   background: {
@@ -224,54 +390,40 @@ export const products = {
     width: 2400,
     height: 1350,
   },
-  // Sıra: açılışta ilki ortada, ikincisi sağda, üçüncüsü solda.
-  packages: [
-    {
-      name: "Starter",
-      slogan: "İlk adımını at.",
-      audience: "Sosyal medyada profesyonel bir başlangıç yapmak isteyen markalar için.",
-      items: [
-        "Marka ve hedef kitle analizi",
-        "Aylık içerik takvimi",
-        "Kimliğine uygun görsel ve metin",
-        "Küçük bütçeli reklam yönetimi",
-        "Dönem sonu raporu",
-      ],
-      tone: "white",
-      href: "/paketler/starter/",
-      image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
-    },
-    {
-      name: "Yükseliş",
-      slogan: "Markana hız kat.",
-      audience: "Sosyal medyada büyümek ve daha geniş kitleye ulaşmak isteyen işletmeler için.",
-      items: [
-        "Ayda 2 profesyonel çekim (ürün, mekân ya da konsept)",
-        "Fotoğraf, video ve kreatif tasarım",
-        "Hedefli reklam kampanyaları",
-        "Yorum ve mesaj yönetimi",
-        "Performans raporu",
-      ],
-      tone: "green",
-      href: "/paketler/yukselis/",
-      image: { src: "/media/urunler/yukselis-800.webp", small: "/media/urunler/yukselis-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
-    },
-    {
-      name: "Dijital 360",
-      slogan: "Yıl boyu, uçtan uca.",
-      audience: "Yıl boyu profesyonel yönetim isteyen kurumsal markalar için.",
-      items: [
-        "Yıllık sosyal medya yol haritası",
-        "Aylık çekim, video ve motion grafik",
-        "Instagram, Facebook ve Google'da sınırsız kampanya",
-        "SEO, web içeriği ve influencer yönetimi",
-        "Raporlama ve strateji toplantıları",
-      ],
-      tone: "orange",
-      href: "/paketler/dijital-360/",
-      image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
-    },
-  ],
+  // Hizmet grupları (K-30): paket sayfalarında ve karşılaştırma tablosunda aynı sıra
+  groups: [
+    { id: "strateji", title: "Strateji ve planlama" },
+    { id: "icerik", title: "İçerik ve tasarım" },
+    { id: "produksiyon", title: "Prodüksiyon" },
+    { id: "reklam", title: "Reklam, web ve performans" },
+    { id: "raporlama", title: "Raporlama ve danışmanlık" },
+  ] as { id: GroupId; title: string }[],
+  packages,
+};
+
+// Paket detay sayfaları (/paketler/[slug]/, K-30). Hizmet listesi ve gruplar products'ta.
+export const packagePage = {
+  // Premium ve Dijital 360° açılışının altındaki band: önceki paketin adı ve sayfasına bağlantı
+  includes: (name: string) => `${name} paketinin tüm hizmetlerine ek olarak`,
+  includesLink: (name: string) => `${name} paketini gör`,
+  servicesTitle: "Bu pakette neler var?",
+  servicesTitleExtra: "Bu pakette eklenenler",
+  compare: {
+    title: "Üç paket yan yana.",
+    text: "Her paket bir öncekinin bütün hizmetlerini içerir; tabloda her paketin eklediği hizmetler var.",
+    groupHead: "Hizmet grubu",
+    current: "Bu sayfa",
+  },
+  cta: {
+    // Başlık ve açıklama onaylı metinlerden (camera.steps, footer.cta)
+    title: "Sıra senin markanda.",
+    text: "WhatsApp'tan yaz, hızlıca dönelim.",
+    button: "Bu paketi konuşalım",
+    buttonAria: (name: string) => `Bu paketi konuşalım: ${name}, WhatsApp'ta açılır`,
+    message: (name: string) => `Merhaba, ${name} paketi hakkında konuşmak istiyorum.`,
+  },
+  others: "Diğer paketler",
+  otherAria: (name: string) => `${name} paketine geç`,
 };
 
 // "Müşteri yorumları" bölümü (Testimonials.tsx, K-18, halka K-21). Yorumların kendisi aşağıdaki testimonials dizisinde.
@@ -295,38 +447,37 @@ export const testimonials = [
   { quote: "Creative ile uzun yıllardır çalışıyoruz. Her zaman proaktif yaklaşımlarıyla bizi memnun ettiler. Teşekkür ederiz.", name: "Onur Kulahcıoğlu", role: "Turizm" },
 ];
 
-// "Referanslarımız" bölümü (References.tsx, K-23). Yorumların altında, footer'dan önce.
+// "Referanslarımız" bölümü (References.tsx, K-23, liste K-29). Yorumların altında, footer'dan önce.
 // Başlık kesinleşti (K-25): "Kadrajımızdan geçen markalar."
 // names: üst sıra (dev tipografi). logos: alt sıra; tek renkli 2x WebP, rengi CSS maskesiyle verilir.
 // width/height: 1x görünür boyut; logolar aynı alanı kaplayacak ve aynı ağırlıkta görünecek şekilde
-// dengelendi (kaynak/referanslar/balance.py). Kaynak: eski sitenin anasayfası ve referanslar sayfası.
-// Citroën: doğrudan marka mı bayi mi, onay bekliyor; o zamana kadar şeritte yok (docs/04_Icerik.md).
-// Beyhan Özçelik: yalnızca üst sırada; logo dosyası düşük kaliteli, yenisi bekleniyor.
+// dengelendi (kaynak/referanslar/balance.py). Kaynak: eski sitenin logoları (extract.py) ve markaların
+// resmî siteleri (extract_resmi.py, K-29).
+// Büyük markalar (Citroën, Toyota, Ford, Eurorepar, Bahçeşehir Koleji) yalnızca üst sırada; bayi/şube adı
+// ve logo izni teyit edilecek (docs/04_Icerik.md). Logosu olmayan ya da kalitesi yetmeyen markalar
+// (Beyhan Özçelik, İlter Antrepo, Aymira, Otokoç 2. El Aydın, Simge Doğru vb.) yalnızca üst sırada.
 export const references = {
   id: "referanslar",
   title: "Kadrajımızdan geçen markalar.",
   namesLabel: "Birlikte çalıştığımız markalar",
   logosLabel: "Marka logoları",
   names: [
-    "Özsüt", "Doğa Koleji", "Gast.co", "Sevgi Sokağı", "ET-SA", "Miniopolis", "Nazik Home", "FizyoLoop", "Beyhan Özçelik",
-    "Özbey İnşaat", "Aylin Gümüş", "Matfiz", "Favs", "Nefit", "İlosh", "Anka", "CMA",
+    "Citroën", "Özsüt", "Ninova Premium", "Doğa Koleji", "Toyota", "Gast.co", "Dekart Akademi", "Nazik Home",
+    "Ford", "Miniopolis", "Aymira Otel", "Tacev Teknoloji", "Bahçeşehir Koleji", "Nefit", "Emlak Noktası",
+    "Dolcevita", "Eurorepar", "İlter Antrepo", "Haga Burger", "Beyhan Özçelik", "Otokoç 2. El Aydın",
+    "Marbleyonde", "Simge Doğru Çocuk Gelişim", "Gül Öner", "Elif Tahmaz", "Anka",
   ],
   logos: [
     { name: "Özsüt", src: "/media/referanslar/ozsut.webp", width: 140, height: 60 },
+    { name: "Ninova Premium", src: "/media/referanslar/ninova.webp", width: 98, height: 84 },
     { name: "Doğa Koleji", src: "/media/referanslar/doga-koleji.webp", width: 61, height: 84 },
+    { name: "Dekart Akademi", src: "/media/referanslar/dekart.webp", width: 107, height: 79 },
     { name: "Nefit Diyet Yemek", src: "/media/referanslar/nefit.webp", width: 135, height: 62 },
     { name: "Gast.co Bakery & Eatery", src: "/media/referanslar/gastco.webp", width: 77, height: 84 },
-    { name: "Sevgi Sokağı Yeşilçam", src: "/media/referanslar/sevgi-sokagi.webp", width: 124, height: 68 },
-    { name: "Özbey İnşaat", src: "/media/referanslar/ozbey.webp", width: 99, height: 84 },
-    { name: "ET-SA Et Lokantası", src: "/media/referanslar/etsa.webp", width: 160, height: 52 },
-    { name: "FizyoLoop", src: "/media/referanslar/fizyoloop.webp", width: 112, height: 75 },
+    { name: "Emlak Noktası", src: "/media/referanslar/emlak-noktasi.webp", width: 234, height: 44 },
     { name: "Miniopolis Kids Playground", src: "/media/referanslar/miniopolis.webp", width: 127, height: 66 },
-    { name: "Favs Mobilya", src: "/media/referanslar/favs.webp", width: 84, height: 84 },
-    { name: "Aylin Gümüş", src: "/media/referanslar/aylin-gumus.webp", width: 162, height: 52 },
-    { name: "İlosh Tour", src: "/media/referanslar/ilosh.webp", width: 70, height: 84 },
+    { name: "Tacev Teknoloji", src: "/media/referanslar/tacev.webp", width: 83, height: 84 },
     { name: "Nazik Home", src: "/media/referanslar/nazik-home.webp", width: 128, height: 66 },
-    { name: "Matfiz Akademi", src: "/media/referanslar/matfiz.webp", width: 135, height: 62 },
-    { name: "CMA Mühendislik", src: "/media/referanslar/cma.webp", width: 138, height: 61 },
     { name: "Özel Anka Kız Öğrenci Yurdu", src: "/media/referanslar/anka.webp", width: 129, height: 65 },
   ],
 };

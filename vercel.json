@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build",
+  "redirects": [
+    { "source": "/paketler/yukselis", "destination": "/paketler/premium/", "permanent": true },
+    { "source": "/paketler/yukselis/", "destination": "/paketler/premium/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
