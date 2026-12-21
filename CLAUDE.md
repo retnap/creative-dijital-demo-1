@@ -60,7 +60,8 @@ creative-dijital-site-2/
 ├── CLAUDE.md
 ├── docs/                  # numaralı proje dokümanları
 ├── kaynak/kamera/         # Claude Motion çıktısı orijinal PNG'ler (siteye girmez)
-├── public/media/kamera/   # siteye giren WebP kopyalar (1920 ve 960 px)
+├── public/media/kamera-v2/       # siteye giren WebP kopyalar (açılış 1920 ve 960 px, kart görselleri)
+├── public/media/kamera-dizi-v2/  # kaydırma kare dizisi (masaustu/, mobil/)
 ├── public/.htaccess       # güvenlik başlıkları, HTTPS, önbellek
 └── src/
     ├── app/               # layout.tsx, page.tsx, globals.css
