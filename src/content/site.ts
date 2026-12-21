@@ -350,7 +350,7 @@ const packages: Package[] = [
       ],
       raporlama: ["Marka ve iletişim danışmanlığı", "Kapsamlı veri analizi ve raporlama"],
     },
-    empty: { icerik: "Premium'daki içerik ve tasarım hizmetleri" },
+    empty: { icerik: "Premium'un bütün içerik ve tasarım hizmetleri dahil" },
     tone: "orange",
     href: "/paketler/dijital-360/",
     image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },

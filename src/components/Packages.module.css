@@ -372,3 +372,21 @@
   .items li { padding: 5px 0 5px 18px; }
   .items li::before { top: calc(5px + 0.7em - 1px); }
 }
+
+/*
+ * Daha kısa masaüstü (≤ 820 px yükseklik): çerçeve ekrandan uzundu (1440×800, 1024×768).
+ * Kamera karesi küçülür, üst/alt boşluk ve kart içi aralıklar daralır; yapı aynı kalır.
+ */
+@media (min-width: 861px) and (max-height: 820px) {
+  .frame { padding-top: 86px; padding-bottom: 18px; }
+  .inner { gap: 16px; }
+  .title { font-size: clamp(2.6rem, min(4.8vw, 6.6svh), 4.5rem); }
+  .intro { margin-top: 8px; }
+  .card { padding: 22px 24px 20px; }
+  .shoot, .audience { margin-top: 8px; }
+  .items { margin-top: 10px; }
+  .items li { padding: 4px 0 4px 18px; }
+  .items li::before { top: calc(4px + 0.7em - 1px); }
+  .media { min-height: 44px; margin-top: 12px; }
+  .details { margin-top: 12px; }
+}
