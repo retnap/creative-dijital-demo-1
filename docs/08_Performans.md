@@ -33,7 +33,7 @@ LCP hedefi (< 2,5 sn) sınırda: kalan gecikme Lighthouse'un simülasyonunda ana
 
 ## Görseller
 
-- Kamera kareleri: 1920 px (~25 KB) ve 960 px (~10 KB) WebP. Açılış fotoğrafı `<head>` içinde `preload` (`fetchpriority="high"`, mobil/masaüstü `media` ile). Dizinin kalanı sayfa yüklendikten sonra (tarayıcı boşta, en geç 1,5 sn) ya da ilk kaydırma/dokunma anında başlar (K-20).
+- Kamera kareleri: masaüstü 1600 px, mobil 1280 px WebP; açılış görseli 1920 px (86 KB) ve 1280 px (32 KB) (K-33, K-35). Açılış fotoğrafı `<head>` içinde `preload` (`fetchpriority="high"`, mobil/masaüstü `media` ile). Dizinin kalanı sayfa yüklendikten sonra (tarayıcı boşta, en geç 1,5 sn) ya da ilk kaydırma/dokunma anında başlar (K-20).
 - Alttaki bölümlerin görselleri (Hizmetler, Hakkımızda) bölüm bir ekran kala `src` alır (`useInView`); yalnızca `loading="lazy"` yetmiyordu, tarayıcının eşiği açılışta indiriyordu (K-20).
 - Yerel dosyalar `public/media/` içinde; adı küçük harf ve tireli (`kurumsal-kimlik.webp`).
 - Dönüştürme örneği: `npx sharp-cli -i kaynak.jpg -o public/media/kurumsal-kimlik.webp resize 1800 --format webp --quality 80`

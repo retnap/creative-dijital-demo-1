@@ -27,7 +27,8 @@ export const camera = {
   // Ekran ≤ 860 px ise mobil set. Kare sayıları yalnızca burada; kod count'u okur.
   sequence: {
     desktop: { dir: "/media/kamera-dizi-v2/masaustu/", count: 49, width: 1600, height: 900 },
-    mobile: { dir: "/media/kamera-dizi-v2/mobil/", count: 37, width: 960, height: 540 },
+    // Mobil 1280 px (K-35): dikey mobilde kare ~2,3 kat büyütülüyor (K-34), 960 px retina ekranda yumuşaktı
+    mobile: { dir: "/media/kamera-dizi-v2/mobil-1280/", count: 37, width: 1280, height: 720 },
     mobileQuery: "(max-width: 860px)",
   },
   // Dikey mobil kadraj (K-34): kaydırdıkça birleşik odak kutusundan parçalanmış kutuya yumuşak geçiş.
@@ -43,7 +44,7 @@ export const camera = {
     navSpace: 76,
   },
   // Açılışta canvas'tan önce görünen net görsel: videonun son karesi, dizinin son karesiyle aynı kadraj
-  still: { desktop: "/media/kamera-v2/acilis-1920.webp", mobile: "/media/kamera-v2/acilis-960.webp", width: 1920, height: 1080 },
+  still: { desktop: "/media/kamera-v2/acilis-1920.webp", mobile: "/media/kamera-v2/acilis-1280.webp", width: 1920, height: 1080, mobileWidth: 1280, mobileHeight: 720 },
   alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı birleşik bir sinema kamerası",
 
   // Kaydırma üç eşit aşamaya bölünür; her aşamada başlık ve açıklama değişir (K-13).

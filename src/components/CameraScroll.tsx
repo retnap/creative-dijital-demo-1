@@ -298,7 +298,7 @@ export default function CameraScroll() {
     <section ref={section} className={s.section} aria-labelledby="hero-title">
       <div ref={sceneRef} className={s.scene} style={zoomVars}>
         <picture>
-          <source media={mobileQuery} srcSet={camera.still.mobile} width={camera.still.width / 2} height={camera.still.height / 2} />
+          <source media={mobileQuery} srcSet={camera.still.mobile} width={camera.still.mobileWidth} height={camera.still.mobileHeight} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             ref={posterRef}

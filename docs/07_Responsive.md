@@ -15,7 +15,7 @@ Mobil yükseklikler için `100svh` kullanılır (adres çubuğu açılıp kapan�
 
 | Bölüm | Mobilde |
 |---|---|
-| Kamera sahnesi | 960 px kareler, kamera kadrajda kalacak şekilde ölçek; yapışkan alan masaüstüyle aynı oranda (2–3 kaydırma) |
+| Kamera sahnesi | 1280 px kareler; dikey mobilde kaydırmaya bağlı yakınlaştırma (K-34, K-35); yapışkan alan masaüstüyle aynı oranda (2–3 kaydırma) |
 | Diğer bölümler | Tasarlandıkça eklenecek |
 
 ## Kurallar
@@ -30,7 +30,7 @@ Mobil yükseklikler için `100svh` kullanılır (adres çubuğu açılıp kapan�
 - `<html lang="tr">`, tek `h1` (açılış), bölüm başlıkları `h2`.
 - Parçalara bölünmüş başlıkların tam metni `aria-label` ile verilir, parçalar `aria-hidden`.
 - Dekoratif görsel/canvas `aria-hidden`; taşıdığı bilgi HTML metin olarak da var.
-- Kamera sahnesi: 3 kare de mobilde görünür; mobilde 960 px WebP kullanılır, kamera yatay kadrajda kalacak şekilde ölçeklenir (gerekirse `object-fit: cover` + odak noktası).
+- Kamera sahnesi: 3 kare de mobilde görünür; mobilde 1280 px WebP kullanılır; dikey mobilde odak kutusu ekran genişliğinin %92'sini doldurur (K-34).
 - Menü butonunda `aria-expanded` / `aria-controls`; menü kapalıyken bağlantılar `tabIndex={-1}`. Esc menüyü kapatır.
 - Odak halkası görünür (`:focus-visible` turuncu çerçeve).
 - Form alanlarında görünmez ama ekran okuyucuya açık `label` var; hata mesajı `role="status"` ile okunur.
