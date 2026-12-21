@@ -20,19 +20,19 @@ export const contact = {
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${contact.phoneIntl}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
-// Kamera sahnesi. Kaynak video kaynak/kamera/ içinde; siteye WebP kareler konur.
+// Kamera sahnesi. Kaynak video kaynak/kamera-v2/ içinde; siteye WebP kareler konur.
 export const camera = {
-  // Kling AI birleşme videosundan kare dizisi (K-10, docs/13_KameraDizisi.md).
-  // 001 = dağınık, son kare = birleşik. Sahnede ters oynar: birleşikten dağınığa (K-11).
-  // Ekran ≤ 860 px ise mobil set.
+  // Veo birleşme videosundan kare dizisi (K-33, docs/13_KameraDizisi.md).
+  // 001 = parçalanmış, son kare = birleşik. Sahnede ters oynar: birleşikten parçalanmışa (K-11).
+  // Ekran ≤ 860 px ise mobil set. Kare sayıları yalnızca burada; kod count'u okur.
   sequence: {
-    desktop: { dir: "/media/kamera-dizi/masaustu/", count: 61, width: 1280, height: 720 },
-    mobile: { dir: "/media/kamera-dizi/mobil/", count: 41, width: 768, height: 432 },
+    desktop: { dir: "/media/kamera-dizi-v2/masaustu/", count: 49, width: 1600, height: 900 },
+    mobile: { dir: "/media/kamera-dizi-v2/mobil/", count: 37, width: 960, height: 540 },
     mobileQuery: "(max-width: 860px)",
   },
-  // Açılışta canvas'tan önce görünen net fotoğraf (son kareyle aynı kadraj)
-  still: { desktop: "/media/kamera/03-birlesik.webp", mobile: "/media/kamera/03-birlesik-960.webp", width: 1920, height: 1080 },
-  alt: "Lensi, kafesi, monitörü ve bataryası takılı, birleşik bir sinema kamerası",
+  // Açılışta canvas'tan önce görünen net görsel: videonun son karesi, dizinin son karesiyle aynı kadraj
+  still: { desktop: "/media/kamera-v2/acilis-1920.webp", mobile: "/media/kamera-v2/acilis-960.webp", width: 1920, height: 1080 },
+  alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı birleşik bir sinema kamerası",
 
   // Kaydırma üç eşit aşamaya bölünür; her aşamada başlık ve açıklama değişir (K-13).
   // Yalnızca ilk başlık h1, diğerleri p. Hareketi azalt modunda üçü alt alta.
@@ -262,7 +262,7 @@ const packages: Package[] = [
     empty: { produksiyon: "Çekimsiz" },
     tone: "white",
     href: "/paketler/starter/",
-    image: { src: "/media/urunler/starter-800.webp", small: "/media/urunler/starter-480.webp", alt: "Karanlıkta havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
+    image: { src: "/media/kamera-v2/parcali-800.webp", small: "/media/kamera-v2/parcali-480.webp", alt: "Karanlık bir film setinde havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
     meta: {
       title: "Starter Paketi — Creative Dijital İstanbul",
       description:
@@ -306,7 +306,7 @@ const packages: Package[] = [
     empty: {},
     tone: "green",
     href: "/paketler/premium/",
-    image: { src: "/media/urunler/premium-800.webp", small: "/media/urunler/premium-480.webp", alt: "Parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
+    image: { src: "/media/kamera-v2/yari-800.webp", small: "/media/kamera-v2/yari-480.webp", alt: "Karanlık bir film setinde parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
     meta: {
       title: "Premium Paketi — Creative Dijital İstanbul",
       description:
@@ -353,7 +353,7 @@ const packages: Package[] = [
     empty: { icerik: "Premium'un bütün içerik ve tasarım hizmetleri dahil" },
     tone: "orange",
     href: "/paketler/dijital-360/",
-    image: { src: "/media/urunler/dijital-360-800.webp", small: "/media/urunler/dijital-360-480.webp", alt: "Lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
+    image: { src: "/media/kamera-v2/birlesik-800.webp", small: "/media/kamera-v2/birlesik-480.webp", alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
     meta: {
       title: "Dijital 360° Paketi — Creative Dijital İstanbul",
       description:
@@ -365,8 +365,8 @@ const packages: Package[] = [
 // "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağını seç." ·
 // "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
-// Kart görselleri: kamera dizisinin üç aşaması, aynı kadrajdan kesit (Starter dağınık,
-// Premium yarı birleşik, Dijital 360° tam birleşik).
+// Kart görselleri: kamera videosunun üç aşaması, aynı kadraj (kamera-v2, K-33): Starter parçalı,
+// Premium yarı birleşik, Dijital 360° tam birleşik.
 // tone: kart rengi (white #ffffff, green --forest, orange --orange-burnt #c4521a, K-18), Packages.module.css.
 // href: paket detay sayfası (/paketler/[slug]/, K-30). detailsLive false olursa "Detayları gör" hiçbir yere gitmez.
 export const products = {

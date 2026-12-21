@@ -1,4 +1,4 @@
-/* Açılış. Kareler #050505 zeminde; sahne bu tona birebir oturur. */
+/* Açılış. Veo film seti sahnesi (K-33); kadrajın dışında kalan alan --set (karelerin kenarından örneklendi). */
 
 /*
  * 340svh: kaydırma payı 240svh = dağılma 140svh + örtülme 100svh. margin-bottom ile Hizmetler
@@ -22,15 +22,18 @@
   height: 100svh;
   overflow: hidden;
   will-change: transform, opacity;
+  background: var(--set);
   /* Kadraj değişkenleri: .poster ve .melt aynı dikdörtgeni paylaşır */
   --w: max(100vw, 177.78vh);
   --w: max(100vw, 177.78svh);
-  --cy: 42%;
+  --cy: 50%;
 }
 
 /*
- * Kadraj (16:9). Kameranın merkezi (karede %50,4 / %50) ekranda (50%, --cy) noktasına oturur.
- * Yatay ekranda cover; dikey ekranda dağınık parçalar genişliğe sığsın diye 152vw.
+ * Kadraj (16:9). Karenin merkezi ekranda (50%, --cy) noktasına oturur; kamera ve parçalar
+ * karede yatayda %19–82, dikeyde %31–68 arasında, merkez ~%50.
+ * Yatay ekranda cover (kare ekranı tam kaplar, kenarı görünmez). Dikey ekranda contain:
+ * kare genişliğe sığar, hiçbir yanı kırpılmaz; üst ve alt boşluk --set (K-33).
  * Canvas bu dikdörtgeni okuyup aynı yere çizer.
  */
 .poster,
@@ -40,22 +43,20 @@
   max-width: none;
   height: auto;
   aspect-ratio: 16 / 9;
-  left: calc(50% - var(--w) * 0.504);
+  left: calc(50% - var(--w) * 0.5);
   top: calc(var(--cy) - var(--w) * 0.28125);
 }
 
 /*
- * Kenar erimesi (K-14). Karelerin zemini (#030303) sahne zemininden (--film, #050505) iki ton koyu;
- * karenin bittiği yerde ince bir ton çizgisi, sağ alttaki filigran yamasının çevresinde silik bir
- * sınır kalıyordu. Karenin üst %8'i ve alt %22'si zemine erir; yama (alt %10, sağ %15) tamamen
- * opak bantta kalır. Sağdaki ince bant çok geniş ekranda (21:9) karenin sağ kenarını örter.
- * Kamera ve dağınık parçalar karede dikeyde %27–70 arasında; degradeye girmez.
+ * Kenar erimesi (K-14, K-33). Yalnızca dikey ekranda (contain) karenin üst ve alt kenarı görünür;
+ * kenarın tonu yatayda değişir (#03–#38), tek renk çizgisiz oturmaz. Karenin üst %14'ü ve
+ * alt %22'si --set'e erir. Kamera ve parçalar dikeyde %31–68 arasında; degradeye girmez.
+ * Yatay ekranda kare ekranı kapladığı için katman gizli.
  */
 .melt {
+  display: none;
   pointer-events: none;
-  background:
-    linear-gradient(to bottom, var(--film) 0%, transparent 8%, transparent 78%, var(--film) 89%),
-    linear-gradient(to right, transparent 97%, var(--film) 100%);
+  background: linear-gradient(to bottom, var(--set) 0%, transparent 14%, transparent 78%, var(--set) 100%);
 }
 
 .canvas {
@@ -65,6 +66,29 @@
   height: 100%;
   max-width: none;
   opacity: 0; /* JS: kaydırmanın ilk %5'inde fotoğrafın üstüne gelir */
+}
+
+/*
+ * Okunurluk (K-33): yatay ekranda metin film setinin parlak zemin yansımalarının üstüne düşer.
+ * Alttan, --set renginde yumuşak bir koyulaşma; kameranın alt kenarına (karede %68) varmadan biter.
+ * Canvas ve .melt'in üstünde, metnin (.copy, z-index 1) altında. Dikey ekranda metin düz zeminde, gerekmez.
+ */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(12 15 17 / 0.86) 0%,
+    rgb(12 15 17 / 0.72) 16%,
+    rgb(12 15 17 / 0.4) 28%,
+    rgb(12 15 17 / 0) 40%
+  );
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .scene::after { content: none; }
 }
 
 /* Logo ve WhatsApp butonu sabit menüde (Navbar.tsx, K-12) */
@@ -79,6 +103,7 @@
   left: var(--pad);
   right: var(--pad);
   bottom: clamp(40px, 8svh, 84px);
+  z-index: 1;
   display: grid;
 }
 
@@ -121,12 +146,13 @@
   text-wrap: pretty;
 }
 
-/* Dikey ekranlar: dağınık kamera genişliğe sığar */
+/* Dikey ekranlar: kare genişliğe sığar (contain), kamera ekranın ortasına yakın, metin altta */
 @media (max-aspect-ratio: 1/1) {
   .scene {
-    --w: 152vw;
+    --w: 100vw;
     --cy: 42%;
   }
+  .melt { display: block; }
 }
 
 @media (max-width: 860px) {
@@ -151,7 +177,20 @@
     padding: 64svh var(--pad) 72px;
     will-change: auto;
   }
-  .scene { --cy: 42svh; }
+  .scene { --cy: 50svh; }
+  .melt { display: block; } /* sahne kareden uzun: karenin alt kenarı görünür, zemine erir */
+  /* Koyulaşma ilk ekranda; metin 64svh'den başladığı için daha yukarıdan ve daha koyu başlar */
+  .scene::after {
+    inset: 0 0 auto;
+    height: 100svh;
+    background: linear-gradient(
+      to top,
+      rgb(12 15 17 / 0.9) 0%,
+      rgb(12 15 17 / 0.82) 30%,
+      rgb(12 15 17 / 0.5) 42%,
+      rgb(12 15 17 / 0) 56%
+    );
+  }
   .copy {
     position: relative;
     left: auto;
@@ -171,4 +210,9 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 860px) {
   .scene { padding-top: 54svh; }
   .copy { gap: 40px; }
+}
+
+/* Hareketi azalt + dikey ekran: kare genişliğe sığar, metin karenin hemen altından başlar */
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) {
+  .scene { --cy: 40svh; padding-top: calc(40svh + 28.125vw + 32px); }
 }

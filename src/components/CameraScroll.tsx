@@ -7,36 +7,41 @@ import { coverProgress, recede } from "@/lib/cover";
 import s from "./CameraScroll.module.css";
 
 /*
- * Açılış. Sayfa birleşik kamerayla açılır (net fotoğraf, .poster); kaydırınca Kling dizisi
- * ters oynar ve parçalar dağılır (K-11). Kaydırma üç eşit aşamaya bölünür, her aşamada
+ * Açılış. Sayfa birleşik kamerayla açılır (net görsel, .poster); kaydırınca Veo dizisi
+ * ters oynar ve parçalar dağılır (K-11, K-33). Kaydırma üç eşit aşamaya bölünür, her aşamada
  * camera.steps'ten başlık ve açıklama değişir (K-13). Kadraj CSS'te:
- * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer; .melt karenin kenarlarını zemine eritir.
+ * .poster yerleşimi belirler, canvas aynı dikdörtgene çizer; dikey ekranda .melt karenin üst ve alt
+ * kenarını sahne zeminine (--set) eritir.
  * Sahnenin son 100svh'ında Hizmetler kartı yapışkan sahnenin üstüne biner (bkz. .section
  * margin-bottom): sahne %40'a kadar kararır ve %96'ya küçülür, metin kart değmeden söner (K-14).
  * Geri çekilme Hizmetler → Hakkımızda geçişiyle aynı koddan gelir: lib/cover.ts (K-15).
- * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13, K-14)
+ * Ayrıntı: docs/13_KameraDizisi.md (K-10, K-11, K-13, K-14, K-33)
  */
 
 const { desktop, mobile, mobileQuery } = camera.sequence;
 type FrameSet = typeof desktop | typeof mobile;
-
-/** Sağ alttaki filigran yamasının karedeki yeri (oran: x, y, genişlik, yükseklik) */
-const PATCH = [0.85, 0.9, 0.15, 0.1] as const;
 
 /** Zaman çizelgesi (animasyon ilerlemesi a: 0–1, örtülme hariç) */
 const FADE_IN = 0.05;   // fotoğraf → canvas
 const STEPS = camera.steps.length; // metin aşamaları: ilerleme eşit dilimlere bölünür
 const SPLIT_END = 0.92; // dağılma biter, kalan kısımda son kare durur
 
-/** Kareleri kabadan inceye sırala; birleşik uçtan (n-1) başla. */
-function loadOrder(n: number) {
+/**
+ * Kareleri kabadan inceye sırala; birleşik uçtan (n-1) başla. stride 2 ise (veri tasarrufu)
+ * yalnızca birleşik uçtan sayılan her 2. kare yüklenir; aradakiler en yakın kareyle çizilir.
+ */
+function loadOrder(n: number, stride = 1) {
   const seen = new Set<number>([n - 1]);
   const order: number[] = [];
-  for (const step of [8, 4, 2, 1]) {
+  for (const step of [8, 4, 2, 1].filter((st) => st >= stride)) {
     for (let i = n - 1; i >= 0; i -= step) if (!seen.has(i)) { seen.add(i); order.push(i); }
   }
   return order;
 }
+
+/** Tarayıcının veri tasarrufu ayarı (Network Information API; yoksa kapalı sayılır) */
+const saveData = () =>
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 export default function CameraScroll() {
   // Açılış fotoğrafı (LCP) <head> içinde önceden yüklenir: gömülü CSS'i beklemeden istenir (K-20)
@@ -68,7 +73,7 @@ export default function CameraScroll() {
     let visible = true;
     let sizeDirty = true;
     let copyBottom = 0;   // metin bloğunun alt kenarı, sahnenin üstünden (px)
-    const film = getComputedStyle(el).backgroundColor;
+    const ground = getComputedStyle(scene).backgroundColor; // --set: karenin dışında kalan alan
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
@@ -98,14 +103,9 @@ export default function CameraScroll() {
       const c = canvas.getBoundingClientRect();
       const r = poster.getBoundingClientRect();
       const k = canvas.width / c.width;
-      ctx.fillStyle = film;
+      ctx.fillStyle = ground;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const x = (r.left - c.left) * k, y = (r.top - c.top) * k, w = r.width * k, h = r.height * k;
-      ctx.drawImage(img, x, y, w, h);
-      // Filigranı örten yama zeminden ~3 ton farklı; her karede boş zemin, zemin rengiyle kapat.
-      // Yamanın sınırı .melt degradesinin opak bandında kalır, görünmez.
-      const [px, py, pw, ph] = PATCH;
-      ctx.fillRect(x + px * w, y + py * h, pw * w, ph * h);
+      ctx.drawImage(img, (r.left - c.left) * k, (r.top - c.top) * k, r.width * k, r.height * k);
       drawn = i;
     };
 
@@ -117,7 +117,7 @@ export default function CameraScroll() {
         img.decode().then(() => { frames[i] = img; drawn = -1; }, () => {}).finally(done);
       });
 
-    // Birleşik kare (n-1): net fotoğrafın kendisi; geçişte fark görünmez
+    // Birleşik kare (n-1): net açılış görselinin kendisi (videonun son karesi); geçişte fark görünmez
     const usePoster = () => { frames[n - 1] = poster; drawn = -1; };
 
     // Kalanlar sayfa yüklendikten sonra (tarayıcı boşta, en geç 1,5 sn) ya da ilk kaydırma/dokunma
@@ -143,7 +143,8 @@ export default function CameraScroll() {
       stopWaiting();
       if (started) return;
       started = true;
-      const queue = loadOrder(n);
+      // Mobilde veri tasarrufu açıksa yalnızca her 2. kare
+      const queue = loadOrder(n, isMobile && saveData() ? 2 : 1);
       const worker = async () => {
         while (queue.length) {
           const i = queue.shift()!;
@@ -152,7 +153,11 @@ export default function CameraScroll() {
       };
       for (let w = 0; w < 4; w++) worker();
     }
-    const onPoster = () => { usePoster(); waitThenLoad(); };
+    // Görsel canvas'a verilmeden çözülür: yoksa canvas ilk görünür olduğunda (ilk kaydırma)
+    // 1920 px'lik görsel ana iş parçacığında çözülüyor, tek kare 35–50 ms sürüyordu (K-33)
+    const onPoster = () => {
+      poster.decode().catch(() => {}).finally(() => { usePoster(); waitThenLoad(); });
+    };
     if (poster.complete && poster.naturalWidth) onPoster();
     else {
       poster.addEventListener("load", onPoster, { once: true });

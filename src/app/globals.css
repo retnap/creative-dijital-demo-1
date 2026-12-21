@@ -39,7 +39,8 @@
   --paper: #ffffff;
   --gray: #f1f1f1;
   --muted: #8b8b8b;
-  --film: #050505;            /* kamera karelerinin zemini, birebir */
+  --film: #050505;            /* sayfa zemini: çerçevelerin arasındaki siyah */
+  --set: #0c0f11;             /* kamera sahnesinin zemini: Veo karelerinin üst/alt kenar ortancası arası (K-33) */
   --print: #e9e7e3;           /* baskı kâğıdı beyazı */
   --print-dim: #b9b4ac;
   --offwhite: #f6f3ee;        /* kırık beyaz: Hakkımızda zemini (K-25) */

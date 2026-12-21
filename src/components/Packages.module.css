@@ -3,7 +3,7 @@
  * bölüm zemini şeffaf; yalnızca çerçeve opak, çevresinde geri çekilen Hakkımızda görünür.
  * Çerçeve: gün batımı fotoğrafı, renk azaltılmış ve üstünde sıcak koyu katman (mor/pembe bastırılır).
  * Kartlar üç renk (data-tone): beyaz, orman yeşili, yanık turuncu (K-18). Kamera karesi kartın içinde
- * koyu, yuvarlak köşeli bir çerçevede; karenin zemini (#030303) çerçeveye erir.
+ * koyu, yuvarlak köşeli bir çerçevede; görsel yüklenene kadar film setinin zemin tonu (--set, K-33).
  * Kart konumları .stack üzerindeki değişkenlerden gelir; karşı kenara geçen kartın
  * keyframe'i aynı değişkenleri kullanır (dar ekranda değişkenler değişir, keyframe aynı kalır).
  * Yorumlar bu bölümün son 100svh'ına biner (K-18): çerçeve yapışık (top JS'te), ::after örtülme payı.
@@ -290,7 +290,7 @@
   margin-top: clamp(12px, 1.8svh, 18px);
   border-radius: 12px;
   overflow: hidden;
-  background: #030303;
+  background: var(--set);
 }
 
 .media img {

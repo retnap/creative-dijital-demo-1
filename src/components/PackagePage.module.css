@@ -140,13 +140,13 @@
 
 .panel[data-tone="orange"] .audience { font-weight: 600; }
 
-/* Kamera karesi: koyu, yuvarlak köşeli çerçeve; karenin zemini (#030303) çerçeveye erir */
+/* Kamera karesi: yuvarlak köşeli çerçeve; görsel yüklenene kadar film setinin zemin tonu (--set, K-33) */
 .media {
   position: relative;
   aspect-ratio: 16 / 10;
   border-radius: 18px;
   overflow: hidden;
-  background: #030303;
+  background: var(--set);
 }
 
 .media img {
