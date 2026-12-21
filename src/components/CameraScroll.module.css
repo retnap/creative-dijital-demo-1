@@ -155,6 +155,46 @@
   .melt { display: block; }
 }
 
+/*
+ * Dikey mobil kadraj (K-34, site.ts → camera.zoom; sorgu zoom.query ile aynı). Açılış görseli birleşik
+ * odak kutusuyla yerleşir: kutu ekran genişliğinin --zf'sini doldurur, alt kenarı ekranın --zb'sine
+ * oturur, karenin üstü ekranın üstünden taşar (boş zemin kalmaz). Canvas aynı formülle çizer ve
+ * kaydırdıkça parçalanmış kutuya geçer (CameraScroll.tsx → frameWidth, zoomRect).
+ * .melt: kutunun alt kenarından karenin alt kenarına kadar zemine erir, altı düz --set.
+ * Duraklar canvas'taki MELT ile aynı.
+ */
+@media (max-width: 860px) and (max-aspect-ratio: 1/1) {
+  .scene {
+    --w: min(
+      calc(var(--zf) * 100vw / var(--zjw)),
+      calc((var(--zb) * 100svh - var(--zn)) / (var(--zjh) * 0.5625))
+    );
+    --zt: min(0px, calc(var(--zb) * 100svh - var(--w) * 0.5625 * var(--zjy1)));
+    --zl: calc(var(--w) * 0.5625 * (1 - var(--zjy1)));
+  }
+  .poster {
+    left: calc(50vw - var(--w) * var(--zjcx));
+    top: var(--zt);
+  }
+  /* Canvas erimeyi kendisi çizer; .melt yalnızca açılış görseli için, canvas'ın altında kalır */
+  .canvas { z-index: 1; }
+  .melt {
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    top: calc(var(--zt) + var(--w) * 0.5625 * var(--zjy1));
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(12 15 17 / 0) 0,
+      rgb(12 15 17 / 0.35) calc(var(--zl) * 0.35),
+      rgb(12 15 17 / 0.75) calc(var(--zl) * 0.65),
+      var(--set) var(--zl)
+    );
+  }
+}
+
 @media (max-width: 860px) {
   .copy { bottom: clamp(28px, 5svh, 48px); }
   .step {
@@ -215,4 +255,10 @@
 /* Hareketi azalt + dikey ekran: kare genişliğe sığar, metin karenin hemen altından başlar */
 @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) {
   .scene { --cy: 40svh; padding-top: calc(40svh + 28.125vw + 32px); }
+}
+
+/* Hareketi azalt + dikey mobil (K-34): yakınlaştırma yok, birleşik kamera yakın kadrajda durur;
+   metin erimenin son çeyreğinden başlar */
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) and (max-aspect-ratio: 1/1) {
+  .scene { padding-top: calc(var(--zt) + var(--w) * 0.5625 - var(--zl) * 0.25); }
 }

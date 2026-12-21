@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { preload } from "react-dom";
 import { camera, frameSrc } from "@/content/site";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
@@ -20,6 +20,44 @@ import s from "./CameraScroll.module.css";
 
 const { desktop, mobile, mobileQuery } = camera.sequence;
 type FrameSet = typeof desktop | typeof mobile;
+const { zoom } = camera;
+type Box = { x: readonly number[]; y: readonly number[] };
+
+/** Kare oranı (yükseklik / genişlik) */
+const AR = 9 / 16;
+
+/**
+ * Dikey mobil kadraj (K-34). Odak kutusu ekran genişliğinin zoom.fill kadarını doldurur
+ * (yükseklik menünün altıyla zoom.band arasına sığmazsa ona göre küçülür). Karenin üst kenarı hiçbir
+ * zaman ekranın içine girmez (top ≤ 0). Birleşik kutunun alt kenarı ekranın zoom.band'ine oturur.
+ * Aynı formül CSS'te .poster için (--z* değişkenleri) yazılı; açılış görseli canvas'la aynı yerde durur.
+ */
+const frameWidth = (b: Box, vw: number, vh: number) =>
+  Math.min(
+    (zoom.fill * vw) / (b.x[1] - b.x[0]),
+    (zoom.band * vh - zoom.navSpace) / ((b.y[1] - b.y[0]) * AR),
+  );
+/** Kutunun ekrandaki dikey merkezi: alt kenar band'de, kare üstten boşluk bırakmayacak şekilde */
+const boxCenterY = (b: Box, vw: number, vh: number) => {
+  const W = frameWidth(b, vw, vh);
+  const top = Math.min(0, zoom.band * vh - b.y[1] * AR * W);
+  return top + ((b.y[0] + b.y[1]) / 2) * AR * W;
+};
+const lerp = (p: number, q: number, t: number) => p + (q - p) * t;
+/** Erime degradesinin durakları (konum, örtücülük); CSS'teki .melt ile aynı */
+const MELT = [[0, 0], [0.35, 0.35], [0.65, 0.75], [1, 1]] as const;
+
+/** CSS'e giden odak değişkenleri: birleşik kutu (açılış görseli bununla yerleşir) */
+const j = zoom.joined;
+const zoomVars = {
+  "--zf": zoom.fill,
+  "--zb": zoom.band,
+  "--zn": `${zoom.navSpace}px`,
+  "--zjw": j.x[1] - j.x[0],
+  "--zjh": j.y[1] - j.y[0],
+  "--zjcx": (j.x[0] + j.x[1]) / 2,
+  "--zjy1": j.y[1],
+} as CSSProperties;
 
 /** Zaman çizelgesi (animasyon ilerlemesi a: 0–1, örtülme hariç) */
 const FADE_IN = 0.05;   // fotoğraf → canvas
@@ -74,6 +112,12 @@ export default function CameraScroll() {
     let sizeDirty = true;
     let copyBottom = 0;   // metin bloğunun alt kenarı, sahnenin üstünden (px)
     const ground = getComputedStyle(scene).backgroundColor; // --set: karenin dışında kalan alan
+    const groundA = (o: number) => ground.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, `rgba($1,$2,$3,${o})`);
+    // Dikey mobil kadraj (K-34): odak kutusu kaydırmayla birleşikten parçalanmışa geçer
+    let zoomed = false;
+    let sw = 0, sh = 0;   // sahne boyutu (CSS px)
+    let cyJ = 0, cyS = 0; // iki uçta kutunun dikey merkezi
+    let drawnU = -1;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
@@ -81,8 +125,23 @@ export default function CameraScroll() {
       const h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       copyBottom = copy.offsetTop + copy.offsetHeight;
+      zoomed = window.matchMedia(zoom.query).matches;
+      sw = scene.clientWidth;
+      sh = scene.clientHeight;
+      cyJ = boxCenterY(zoom.joined, sw, sh);
+      cyS = boxCenterY(zoom.split, sw, sh);
       sizeDirty = false;
       drawn = -1;
+    };
+
+    /** Kadraj, u: 0 birleşik → 1 parçalanmış. Karenin sahnedeki dikdörtgeni ve kutunun alt kenarı (CSS px). */
+    const zoomRect = (u: number) => {
+      const { joined: a, split: b } = zoom;
+      const box = { x: [lerp(a.x[0], b.x[0], u), lerp(a.x[1], b.x[1], u)], y: [lerp(a.y[0], b.y[0], u), lerp(a.y[1], b.y[1], u)] };
+      const W = frameWidth(box, sw, sh);
+      const H = W * AR;
+      const top = Math.min(0, lerp(cyJ, cyS, u) - ((box.y[0] + box.y[1]) / 2) * H);
+      return { x: sw / 2 - ((box.x[0] + box.x[1]) / 2) * W, y: top, w: W, h: H, boxBottom: top + box.y[1] * H };
     };
 
     /** İstenen kare yoksa en yakın yüklenmiş kare */
@@ -94,11 +153,27 @@ export default function CameraScroll() {
       return -1;
     };
 
-    const draw = (want: number) => {
+    const draw = (want: number, u = 0) => {
       if (sizeDirty) resize();
       const i = nearest(want);
-      if (i < 0 || i === drawn) return;
+      if (i < 0 || (i === drawn && (!zoomed || u === drawnU))) return;
       const img = frames[i]!;
+      if (zoomed) {
+        const k = canvas.width / sw;
+        const r = zoomRect(u);
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, r.x * k, r.y * k, r.w * k, r.h * k);
+        // Karenin altı, kutunun alt kenarından karenin alt kenarına kadar zemine erir
+        const y0 = r.boxBottom * k, y1 = (r.y + r.h) * k;
+        const g = ctx.createLinearGradient(0, y0, 0, y1);
+        for (const [at, o] of MELT) g.addColorStop(at, groundA(o));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, y0, canvas.width, y1 - y0 + 1);
+        drawn = i;
+        drawnU = u;
+        return;
+      }
       // Kadraj: poster'ın CSS'teki dikdörtgeni, canvas koordinatına çevrilmiş
       const c = canvas.getBoundingClientRect();
       const r = poster.getBoundingClientRect();
@@ -186,7 +261,8 @@ export default function CameraScroll() {
       const target = (1 - clamp((a - FADE_IN) / (SPLIT_END - FADE_IN))) * (n - 1);
       current += (target - current) * 0.35;
       if (Math.abs(target - current) < 0.02) current = target;
-      draw(Math.round(current));
+      // Mobil kadraj kare indeksini değil yumuşatılmış ilerlemeyi izler: ölçek sıçramaz
+      draw(Math.round(current), zoomed ? 1 - current / (n - 1) : 0);
 
       // Metin aşaması: yalnızca değişince DOM'a yazılır; geçiş CSS'te (söner / aşağıdan gelir)
       const nextStep = Math.min(STEPS - 1, Math.floor(a * STEPS));
@@ -220,7 +296,7 @@ export default function CameraScroll() {
 
   return (
     <section ref={section} className={s.section} aria-labelledby="hero-title">
-      <div ref={sceneRef} className={s.scene}>
+      <div ref={sceneRef} className={s.scene} style={zoomVars}>
         <picture>
           <source media={mobileQuery} srcSet={camera.still.mobile} width={camera.still.width / 2} height={camera.still.height / 2} />
           {/* eslint-disable-next-line @next/next/no-img-element */}

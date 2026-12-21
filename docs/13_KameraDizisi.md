@@ -2,6 +2,8 @@
 
 > **Video değişti (K-33):** Kling videosu yerine Veo ile üretilen yeni video. Sahne artık siyah zeminde duran bir obje değil, sıcak ve koyu bir **film seti** (ışık ayakları, yansımalı zemin). Filigran yok; Kling filigran yaması kaldırıldı. Aşağıdaki her şey K-33'e göre.
 
+> **Dikey mobil (K-34):** ≤ 860 px dikey ekranda contain yerine kaydırmaya bağlı yakınlaştırma (madde 2). Aşağıda dikey ekran için yazılan contain ve `.melt` kuralları artık yalnızca 860 px'ten geniş dikey ekranlarda geçerli.
+
 > **Çıkış (K-14):** Hizmetler kartı yapışkan sahnenin üstüne biner; sahne kararır ve küçülür, kart yanlardan açılır. Madde 5.
 
 > **Yön (K-11):** Dizi **ters** oynar. Sayfa birleşik kamerayla açılır, kaydırdıkça parçalar dağılır (son kareden ilk kareye).
@@ -38,7 +40,8 @@ Karelerin kenarı tek renk değil: üst kenar soğuk koyu (ortanca `#080c0f`), a
 1. **Yapışkan sahne:** bölüm 340svh, içinde `position: sticky; top: 0; height: 100svh` sahne. Kaydırma payı 240svh: ilk 140svh animasyon (ilerleme `a`), son 100svh örtülme.
 2. **Kadraj:** `.poster` yerleşimi belirler, canvas aynı dikdörtgene çizer (birebir hizalı). Karenin merkezi ekranda (50%, `--cy`) noktasına oturur.
    - **Yatay ekran:** `--w: max(100vw, 177.78svh)`, `--cy: 50%` → cover.
-   - **Dikey ekran** (`max-aspect-ratio: 1/1`): `--w: 100vw`, `--cy: 42%` → contain. Kare genişliğe sığar, hiçbir yanı kırpılmaz; parçalanmış halde lens soldan, monitör ve batarya sağdan ekranın içinde kalır. Kamera ortada, metin altta düz zeminde.
+   - **Dikey mobil** (`max-width: 860px` ve `max-aspect-ratio: 1/1`, K-34): odak kutusu yakınlaştırması. Kutular `site.ts` → `camera.zoom`: birleşik x 0,30–0,705, y 0,28–0,69; parçalanmış x 0,17–0,84, y 0,29–0,70 (karenin oranı, kamera sınırlarına her yanda ~%4 pay). Her çizimde o anki kutu (iki uç arasında, yumuşatılmış kare ilerlemesiyle doğrusal) ekran genişliğinin %92'sini doldurur; yüksekliği menü payı (76 px) ile ekranın %40'ı arasına sığmazsa ona göre küçülür. Birleşik kutunun alt kenarı ekranın %40'ında, kutunun dikey merkezi iki uç arasında geçer; karenin üstü hiçbir zaman ekranın içine girmez (top ≤ 0). Kutunun alt kenarından karenin alt kenarına kadar `--set`'e erir (canvas çizer); metin bunun altında. Açılış görseli CSS'te aynı formülle (`--z*` değişkenleri) birleşik kadraja oturur, `.melt` onun erimesidir ve canvas'ın altında kalır. Formül: `CameraScroll.tsx` → `frameWidth`, `zoomRect`.
+   - **Dikey ekran, 860 px'ten geniş** (`max-aspect-ratio: 1/1`): `--w: 100vw`, `--cy: 42%` → contain. Kare genişliğe sığar, hiçbir yanı kırpılmaz; parçalanmış halde lens soldan, monitör ve batarya sağdan ekranın içinde kalır. Kamera ortada, metin altta düz zeminde.
 3. **Açılış:** net görsel (`acilis-*`) `<head>` içinde `fetchpriority="high"` ile önceden yüklenir (mobil/masaüstü `media` ile). Görsel `decode()` edildikten sonra dizinin birleşik karesi olarak kullanılır. `a` 0–0,05 arasında canvas görselin üstünde belirir; aynı görsel aynı dikdörtgene çizildiği için sıçrama yok (ölçüldü: kayma 0 px).
 4. **Dağılma:** `a` 0,05–0,92 arasında kare indeksi `n-1 → 0` (yumuşatılmış); kalan kısımda parçalanmış son hal durur. Geri kaydırınca ters oynar.
 5. **Metin:** üç aşama (K-13); başlık, alt cümle. Kart binerken kart değmeden söner (K-14).
@@ -46,13 +49,13 @@ Karelerin kenarı tek renk değil: üst kenar soğuk koyu (ortanca `#080c0f`), a
 7. **Çıkış (örtülme, K-14):** `.section`'a `margin-bottom: -100svh`; Hizmetler son 100svh'a biner. Sahne `scale` 1 → 0,96, `opacity` 1 → 0,4 (`lib/cover.ts`). Alttaki bölüm `position: relative` ve `z-index` taşır.
 8. **Canvas:** tek `<canvas>`, `alpha: false`, DPR ≤ 2 (mobilde 1,5). Her çizimde önce `--set` ile doldurulur, sonra kare `.poster` dikdörtgenine çizilir. Yama yok.
 9. **Yükleme:** açılış görseli yüklenince kalan kareler sayfa boşta kalınca (en geç 1,5 sn) ya da ilk kaydırma/dokunmada başlar; birleşik uçtan, kabadan inceye (her 8., 4., 2., 1.), aynı anda en fazla 4 istek. Yüklenmemiş kare istenirse en yakın yüklenmiş kare çizilir. ≤ 860 px → `mobil` seti. **Mobilde `navigator.connection.saveData` açıksa** yalnızca birleşik uçtan sayılan her 2. kare yüklenir (19 kare).
-10. **Çizim yalnızca indeks değişince**, sahne görünürken. React her karede render etmez.
-11. **Hareketi azalt:** yapışkan alan ve örtülme yok; açılış görseli + üç metin alt alta, JS çizim yapmaz. Sahne kareden uzun olduğu için karenin alt kenarı `--set`'e erir; dikey ekranda metin karenin hemen altından başlar.
+10. **Çizim yalnızca indeks değişince** (dikey mobilde indeks ya da yakınlaştırma değişince), sahne görünürken. React her karede render etmez.
+11. **Hareketi azalt:** yapışkan alan ve örtülme yok; açılış görseli + üç metin alt alta, JS çizim yapmaz. Dikey mobilde yakınlaştırma yok: birleşik kamera yakın kadrajda, metin erimenin son çeyreğinden başlar (K-34). Sahne kareden uzun olduğu için karenin alt kenarı `--set`'e erir; dikey ekranda metin karenin hemen altından başlar.
 
 ## Kabul
 
 - 1440×900, 1440×800, 1024×768, 390×844, 360×740'ta açılışta birleşik kamera + metin; parçalar akıcı dağılıyor; geri kaydırınca ters oynuyor.
-- 360×740 ve 390×844'te parçalanmış halin tamamı ekranda (`docs/ekran/k33-*`).
+- 360×740, 390×844 ve 430×932'de odak kutusu her aşamada ekranda; üstte boş zemin yok, metin kameraya binmiyor (`docs/ekran/k34-*`).
 - Görselden canvas'a geçişte kayma ya da sıçrama yok; kenarlarda ton çizgisi ya da yama kutusu yok.
 - Metin kontrastı her aşamada ≥ 4,5:1.
 - Kare süresi: hero boyunca kare aralığı p95 16,8 ms; kendi çizimimiz kare başına ≤ 3,5 ms (390×844, CPU 4x yavaşlatma). Tek istisna her sayfada ilk tekerlek hareketindeki 33–50 ms'lik kare: kamera öncesi sürümde de, hero'su olmayan sayfalarda da var, sahneden gelmiyor.

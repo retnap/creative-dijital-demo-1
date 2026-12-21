@@ -30,6 +30,18 @@ export const camera = {
     mobile: { dir: "/media/kamera-dizi-v2/mobil/", count: 37, width: 960, height: 540 },
     mobileQuery: "(max-width: 860px)",
   },
+  // Dikey mobil kadraj (K-34): kaydırdıkça birleşik odak kutusundan parçalanmış kutuya yumuşak geçiş.
+  // Kutular karenin oranı (0–1), kamera sınırlarına her yanda ~%4 pay eklenmiş (mobil 037 ve 001'de ölçüldü).
+  // fill: kutunun kapladığı ekran genişliği. band: birleşik kutunun alt kenarı (ekran yüksekliği oranı).
+  // navSpace: üstteki menünün payı (px); kutu bunun altında kalır.
+  zoom: {
+    query: "(max-width: 860px) and (max-aspect-ratio: 1/1)",
+    joined: { x: [0.3, 0.705], y: [0.28, 0.69] },
+    split: { x: [0.17, 0.84], y: [0.29, 0.7] },
+    fill: 0.92,
+    band: 0.4,
+    navSpace: 76,
+  },
   // Açılışta canvas'tan önce görünen net görsel: videonun son karesi, dizinin son karesiyle aynı kadraj
   still: { desktop: "/media/kamera-v2/acilis-1920.webp", mobile: "/media/kamera-v2/acilis-960.webp", width: 1920, height: 1080 },
   alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı birleşik bir sinema kamerası",
