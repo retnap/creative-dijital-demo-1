@@ -269,11 +269,11 @@
   text-wrap: pretty;
 }
 
-/* Nasıl çalışıyoruz */
+/* Nasıl çalışıyoruz: 5 adım (K-41). Geniş ekranda tek sıra, ≤ 960 px 3 + 2, ≤ 640 px alt alta */
 .steps {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 32px clamp(20px, 3vw, 48px);
   margin-top: clamp(32px, 6svh, 56px);
 }
@@ -310,10 +310,19 @@
   text-wrap: pretty;
 }
 
+/* Tek sırada adım başlıkları iki satıra inebilir; açıklamalar yine aynı hizada başlasın (subgrid, K-41) */
+@media (min-width: 961px) {
+  .steps { grid-template-rows: auto auto; }
+  .step { grid-row: span 2; grid-template-rows: subgrid; align-items: end; }
+  .stepText { align-self: start; }
+}
+
 @media (max-width: 960px) {
   .pillar { grid-template-columns: auto minmax(0, 1fr); }
   .bigNum { grid-row: 1 / 3; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .step { grid-column: span 2; }
+  .step:nth-child(n + 4) { grid-column: span 3; }
 }
 
 @media (max-width: 640px) {
@@ -323,6 +332,8 @@
   .pillar { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .bigNum { grid-row: auto; font-size: 4rem; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .step,
+  .step:nth-child(n + 4) { grid-column: auto; }
   .maniText { font-size: clamp(1.75rem, 8vw, 2.4rem); }
 }
 

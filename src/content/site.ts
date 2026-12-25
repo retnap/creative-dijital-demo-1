@@ -187,6 +187,15 @@ export const services = {
   ],
 };
 
+// Çalışma adımları (K-41): patrondan, metinler aynen. Anasayfa (about.process) ve Hakkımızda (aboutPage.process).
+const workSteps = [
+      { title: "Keşif ve Analiz", text: "Markayı, sektörü, rakipleri ve hedef kitleyi analiz ediyoruz." },
+      { title: "Strateji", text: "Markaya özel dijital iletişim ve pazarlama stratejisi oluşturuyoruz." },
+      { title: "Kreatif Üretim", text: "İçerik metinlerini, tasarımları ve prodüksiyon çalışmalarını hazırlıyoruz." },
+      { title: "Onay ve Yayın", text: "İçerikleri marka onayına sunuyor, etkileşim saatlerine göre yayınlıyoruz." },
+      { title: "Analiz ve Optimizasyon", text: "Performans verilerini değerlendirerek stratejimizi geliştiriyoruz." },
+    ];
+
 // "Peki biz kimiz?" bölümü (About.tsx, K-15).
 // Fotoğraflar GEÇİCİ: Pexels lisanslı çekimler, ajansın gerçek ekip fotoğraflarıyla değiştirilecek (docs/04_Icerik.md).
 export const about = {
@@ -226,15 +235,10 @@ export const about = {
       alt: "Işıklı bir çekim setinde, kamera karşısında klaket tutan bir ekip üyesi",
     },
   },
-  // Alt band: rakam yok, çalışma adımları (K-15)
+  // Alt band: rakam yok, çalışma adımları (K-15). 5 adım, metinler patrondan aynen (K-41); Hakkımızda sayfasıyla aynı
   process: {
     title: "Nasıl çalışıyoruz?",
-    steps: [
-      { title: "Dinleriz", text: "Markanı ve hedefini konuşuruz" },
-      { title: "Planlarız", text: "Strateji ve içerik takvimi" },
-      { title: "Üretiriz", text: "Çekim, tasarım, kurulum" },
-      { title: "Ölçeriz", text: "Reklam ve sonuç takibi" },
-    ],
+    steps: workSteps,
   },
 };
 
@@ -603,15 +607,10 @@ export const aboutPage = {
       { title: "Değerlerimiz", text: "Başarıyı yalnızca rakamlarla değil, yarattığımız etki ve kurduğumuz güçlü iş ortaklıklarıyla ölçüyoruz; çünkü yaptığımız işe tutkuyla bağlıyız." },
     ],
   },
-  // Anasayfadaki dört adımın (about.process) biraz daha açıklamalı hali
+  // Çalışma adımları (K-41): anasayfadakiyle aynı 5 adım
   process: {
     title: "Nasıl çalışıyoruz?",
-    steps: [
-      { title: "Dinleriz", text: "Markanı, hedef kitleni ve ulaşmak istediğin yeri seninle konuşuruz." },
-      { title: "Planlarız", text: "Stratejiyi ve içerik takvimini birlikte netleştiririz; neyin ne zaman yayınlanacağı baştan bellidir." },
-      { title: "Üretiriz", text: "Çekimi, tasarımı ve kurulumu kendi ekibimizle yaparız." },
-      { title: "Ölçeriz", text: "Reklamları ve sonuçları takip eder, gerekeni birlikte güncelleriz." },
-    ],
+    steps: workSteps,
   },
 };
 
