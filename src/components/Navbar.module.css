@@ -43,7 +43,7 @@
 }
 
 /*
- * Sol üst marka satırı (K-37): turuncu göz + ajans adı, açılış sahnesinde. Geniş ekranda (≥ 1240 px)
+ * Sol üst marka satırı (K-37): turuncu göz + ajans adı, açılış sahnesinde. Geniş ekranda (≥ 1300 px)
  * kapsülün solunda, kapsülle aynı hizada; kapsül beyaza dönünce söner. Daha dar ekranda kapsülün
  * yanına sığmaz: kapsülün altında ortalı küçük bir satır, yalnızca sayfanın ilk anında (Navbar.tsx).
  * Kapsüldeki göz bağlantısıyla aynı işi yaptığı için ekran okuyucuya ve sekmeye kapalı.
@@ -74,7 +74,7 @@
   transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0.4s;
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 1299px) {
   .brand {
     top: 68px;
     left: 50%;
@@ -163,6 +163,14 @@
 }
 
 .cta:hover { background: var(--cta-hover); }
+
+/* Beş bağlantı (K-38): orta genişlikte kapsül sıkışır, 768 px'te de taşmaz */
+@media (max-width: 1100px) {
+  .links { margin-right: 10px; }
+  .links a { padding: 0 10px; font-size: 14px; }
+  .cta { padding: 0 18px; font-size: 14px; }
+  .rule { margin: 0 6px 0 4px; }
+}
 
 /* Yalnızca mobilde: kısa WhatsApp butonu, menü düğmesi ve tam ekran panel (K-28) */
 .short, .menuBtn, .panel { display: none; }
@@ -268,7 +276,7 @@
     font-family: var(--display);
     font-weight: 700;
     font-stretch: 76%;
-    font-size: clamp(2.75rem, 14vw, 3.75rem);
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
     line-height: 1.02;
     letter-spacing: -0.02em;
     transition: color 0.3s var(--ease);

@@ -15,15 +15,15 @@ import s from "./Navbar.module.css";
  * Başka sayfada (base="/", ör. Hakkımızda, K-24): bölüm bağlantıları anasayfaya gider ("/#hizmetler"),
  * kapsül baştan beyaz (solid).
  *
- * Mobil (≤ 640 px, K-28): kapsülde göz, kısa "Yaz" (WhatsApp) ve iki çizgili menü düğmesi. Düğme ekranı
+ * Mobil (≤ 640 px, K-28): kapsülde göz, kısa "Teklif al" (WhatsApp, K-38) ve iki çizgili menü düğmesi. Düğme ekranı
  * kaplayan kırık beyaz paneli açar; bağlantılar satır satır maskeden yükselir, altta telefon, e-posta ve
  * tam genişlik WhatsApp butonu. Açıkken: odak düğme + panel içinde döner, Esc kapatır ve odağı düğmeye
- * verir (döngüye kapsüldeki göz ve "Yaz" da girer; onlara basınca menü kapanır), sayfa kaymaz (Lenis durur, html taşması gizli). Bağlantıya basınca menü kapanır ve bölüme kayar.
+ * verir (döngüye kapsüldeki göz ve teklif butonu da girer; onlara basınca menü kapanır), sayfa kaymaz (Lenis durur, html taşması gizli). Bağlantıya basınca menü kapanır ve bölüme kayar.
  */
 
 const DESKTOP = "(min-width: 641px)";
 /** Marka satırı kapsülün solunda yer bulur (Navbar.module.css'teki sorguyla aynı) */
-const BRAND_BESIDE = "(min-width: 1240px)";
+const BRAND_BESIDE = "(min-width: 1300px)";
 /** Dar ekranda marka satırı ekran yüksekliğinin bu kadarı kaydırılınca kaybolur */
 const BRAND_TOP = 0.08;
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -118,7 +118,7 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
     };
   }, [open]);
 
-  // Kapsüldeki "Yaz" (yeni sekme): açıksa menüyü kapatır, odağı çekmez
+  // Kapsüldeki teklif butonu (yeni sekme): açıksa menüyü kapatır, odağı çekmez
   const closeQuiet = () => { returnFocus.current = false; setOpen(false); };
 
   // Paneldeki bağlantı: menü kapanır, sonra bölüme kayar (anasayfada); başka sayfaya gidenler normal gider
@@ -209,7 +209,7 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
         aria-label={nav.panelAria}
       >
         <ul className={s.panelLinks}>
-          {nav.panelLinks.map((l, i) => (
+          {nav.links.map((l, i) => (
             <li key={l.href} style={{ ["--i" as string]: i }}>
               <a href={to(l.href)} aria-current={current(l.href)} onClick={(e) => onPanelLink(e, l.href)}>
                 <span className={s.line}><span>{l.label}</span></span>

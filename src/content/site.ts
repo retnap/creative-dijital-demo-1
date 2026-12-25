@@ -93,9 +93,10 @@ export const quote = {
 export const brand = {
   wordmark: "creative",
   name: "Creative Dijital Ajans",
-  cta: "WhatsApp'tan yaz",
-  ctaAria: "WhatsApp'tan yaz: Creative Dijital Ajans",
-  ctaMessage: "Merhaba, sitenizden yazıyorum.",
+  // Menü, Hakkımızda ve footer butonları: "Teklif al", WhatsApp'ı teklif mesajıyla açar (K-38)
+  cta: quote.label,
+  ctaAria: quote.aria,
+  ctaMessage: quote.message,
 };
 
 // Sabit üst menü (Navbar.tsx). solidFrom: bu bölüme gelince kapsül beyaza döner (K-12).
@@ -103,26 +104,21 @@ export const nav = {
   aria: "Ana menü",
   homeHref: "#top",
   solidFrom: "hizmetler",
-  // Masaüstü kapsül: Hakkımızda en sonda, WhatsApp butonunun hemen önünde (K-28)
+  // Sıra (K-38): Hizmetler · Hizmet Paketleri · Referanslar · Stüdyo · Hakkımızda · [Teklif al].
+  // Referanslar şimdilik anasayfadaki bölüme kayar; /referanslar/ sayfası açılınca oraya gidecek (K-43).
+  // "İşler" portfolyo bölümü yapılınca geri gelecek (K-25): { label: "İşler", href: "#isler" },
+  // "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir. Mobil tam ekran menü aynı listeyi kullanır.
   links: [
     { label: "Hizmetler", href: "#hizmetler" },
-    // "İşler" portfolyo bölümü yapılınca geri gelecek (K-25): { label: "İşler", href: "#isler" },
-    { label: "Ürünlerimiz", href: "#urunler" },
-    // Hakkımızda ayrı sayfa (K-24); "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir
-    { label: "Hakkımızda", href: "/hakkimizda/" },
-  ],
-  // Mobil tam ekran menü (K-28): sayfadaki sırayla
-  panelLinks: [
-    { label: "Hizmetler", href: "#hizmetler" },
-    { label: "Ürünlerimiz", href: "#urunler" },
+    { label: "Hizmet Paketleri", href: "#urunler" },
     { label: "Referanslar", href: "#referanslar" },
     { label: "Hakkımızda", href: "/hakkimizda/" },
   ],
   open: "Menüyü aç",
   close: "Menüyü kapat",
   panelAria: "Menü",
-  // Mobil kapsüldeki kısa WhatsApp butonu; erişilebilir adı brand.ctaAria
-  shortCta: "Yaz",
+  // Mobil kapsüldeki kısa teklif butonu (WhatsApp ikonu + yazı); erişilebilir adı brand.ctaAria
+  shortCta: quote.label,
 };
 
 // Hizmetler bölümü (Services.tsx, K-12).
@@ -188,8 +184,8 @@ export const about = {
     "Creative Dijital Ajans olarak İstanbul ve Aydın'da ekiplerimizle çalışıyoruz. Her markanın kendine ait bir hikayesi olduğuna inanıyoruz; bizim işimiz o hikayeyi doğru strateji ve doğru görüntüyle anlatmak.",
     "Marka kimliğinizden sosyal medyanıza, reklamlarınızdan web sitenize ve çekiminize kadar yanınızdayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
   ],
-  cta: "WhatsApp'tan tanışalım",
-  ctaAria: "WhatsApp'tan tanışalım: Creative Dijital Ajans",
+  cta: quote.label,
+  ctaAria: quote.aria,
   // Arka plan: Hizmetler'deki sisli manzaranın (Pexels 29256713) alt, çimenli kısmı; hafif bulanık.
   // Masaüstünde geniş kırpım, dar ekranda ağacın çevresi.
   background: {
@@ -397,7 +393,7 @@ const packages: Package[] = [
   },
 ];
 
-// "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
+// "Hizmet Paketleri" bölümü (eski adı Ürünlerimiz, K-38; id ve /paketler/ adresleri değişmedi) (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağınızı seçin." ·
 // "İlk adımdan yıl boyu yönetime." · "Markanız büyüdükçe paketiniz de büyür." ("siz" dili, K-37)
 // Kart görselleri: kamera videosunun üç aşaması, aynı kadraj (kamera-v2, K-33): Starter parçalı,
@@ -406,7 +402,7 @@ const packages: Package[] = [
 // href: paket detay sayfası (/paketler/[slug]/, K-30). detailsLive false olursa "Detayları gör" hiçbir yere gitmez.
 export const products = {
   id: "urunler",
-  label: "Ürünlerimiz",
+  label: "Hizmet Paketleri",
   title: "Nereden başlayacağınızı seçin.",
   intro: "Üç paket, aynı ekip. Bugünkü ihtiyacınıza uyanla başlayın, markanız büyüdükçe bir üst pakete geçin.",
   showAria: (name: string) => `${name} paketini öne getir`,
@@ -453,9 +449,10 @@ export const packagePage = {
     // Başlık ve açıklama onaylı metinlerden (camera.steps, footer.cta)
     title: "Sıra sizin markanızda.",
     text: "WhatsApp'tan yazın, size hızlıca dönelim.",
-    button: "Bu paketi konuşalım",
-    buttonAria: (name: string) => `Bu paketi konuşalım: ${name}, WhatsApp'ta açılır`,
-    message: (name: string) => `Merhaba, ${name} paketi hakkında konuşmak istiyorum.`,
+    // "Teklif al" (K-38): mesajda paket adı
+    button: quote.label,
+    buttonAria: quote.packageAria,
+    message: quote.packageMessage,
   },
   others: "Diğer paketler",
   otherAria: (name: string) => `${name} paketine geç`,
@@ -594,8 +591,8 @@ export const footer = {
   cta: {
     title: ["Anlatın,", "nereden başlıyoruz?"],
     text: "WhatsApp'tan yazın, size hızlıca dönelim.",
-    button: "WhatsApp'tan yaz",
-    buttonAria: "WhatsApp'tan yaz: Creative Dijital Ajans",
+    button: quote.label,
+    buttonAria: quote.aria,
   },
   // PRODUCT.md'deki tanımdan ve onaylı "her şey tek ekipte" farkından
   intro: "İstanbul ve Aydın merkezli kreatif dijital ajans. Kimlik, sosyal medya, reklam, web ve çekim tek ekipte.",
@@ -603,7 +600,7 @@ export const footer = {
   social: { instagram: "Instagram", linkedin: "LinkedIn" },
   columns: {
     services: "Hizmetler",
-    products: "Ürünlerimiz",
+    products: "Hizmet Paketleri",
     contact: "İletişim",
   },
   copyright: "© 2026 Creative Dijital Ajans",
