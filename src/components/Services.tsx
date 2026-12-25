@@ -21,7 +21,7 @@ import s from "./Services.module.css";
 const items = services.items;
 const n = items.length;
 
-/** Etkin karta göre konum: -3 … 2 (6 hizmet). Görünenler -1, 0, 1. */
+/** Etkin karta göre konum: -4 … 3 (8 hizmet, K-39). Görünenler -1, 0, 1. */
 function slotOf(i: number, active: number) {
   let d = (((i - active) % n) + n) % n;
   if (d >= n / 2) d -= n;

@@ -152,11 +152,13 @@
 .photo[data-slot="1"] { transform: translate3d(48%, 4%, 0) rotate(7deg) scale(0.84); }
 .photo[data-slot="-2"] { transform: translate3d(-86%, 8%, 0) rotate(-12deg) scale(0.7); opacity: 0; }
 .photo[data-slot="2"] { transform: translate3d(86%, 8%, 0) rotate(12deg) scale(0.7); opacity: 0; }
-.photo[data-slot="-3"] { transform: translate3d(0, 10%, 0) scale(0.6); opacity: 0; }
+.photo[data-slot="-3"],
+.photo[data-slot="3"],
+.photo[data-slot="-4"] { transform: translate3d(0, 10%, 0) scale(0.6); opacity: 0; }
 
 .desc {
-  --lines: 3; /* en uzun açıklamaya yer: sekme değişince başlık zıplamasın */
-  max-width: 48ch;
+  --lines: 4; /* en uzun açıklamaya yer: sekme değişince başlık zıplamasın (8 hizmet, K-39) */
+  max-width: 60ch;
   min-height: calc(var(--lines) * 1.5em);
   margin-top: clamp(16px, 2.6svh, 28px);
   font: 500 clamp(1rem, 0.92rem + 0.25vw, 1.125rem)/1.5 var(--body);
@@ -220,6 +222,11 @@
 .tab[aria-selected="true"] { color: #fff; }
 .tab:focus-visible { outline-offset: -2px; }
 
+/* 8 sekme (K-39): orta genişlikte sığsın; daha dar ekranda çubuk yatay kayar */
+@media (max-width: 1100px) {
+  .tab { padding: 0 14px; }
+}
+
 @media (max-width: 860px) {
   .card {
     --cw: clamp(180px, min(56vw, 34svh), 300px);
@@ -230,6 +237,6 @@
   .stack { width: 100%; }
   .photo[data-slot="-1"] { transform: translate3d(-44%, 5%, 0) rotate(-6deg) scale(0.82); }
   .photo[data-slot="1"] { transform: translate3d(44%, 5%, 0) rotate(6deg) scale(0.82); }
-  .desc { --lines: 5; max-width: 34ch; }
+  .desc { --lines: 7; max-width: 36ch; }
   .tab { padding: 0 16px; font-size: 14px; }
 }

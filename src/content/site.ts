@@ -141,36 +141,48 @@ export const services = {
   },
   intro:
     "İstanbul ve Aydın'dan; yerel işletmelerden kurumsal markalara kadar, markaları tek tek hizmetlerle değil, birbirine bağlı bir sistemle büyütüyoruz.",
+  // 8 hizmet (K-39): başlık ve metinler patrondan, kelimesi değiştirilmeden ("hikâye" şapkasız yazıldı,
+  // docs/04_Icerik.md). tab: sekme çubuğundaki kısa ad.
   items: [
     {
-      title: "Kurumsal Kimlik", tab: "Kimlik", shape: "bars",
-      text: "Logodan renk paletine, tipografiden kartvizite; markanın her yerde aynı sesle konuşmasını sağlayan görsel bir sistem kuruyoruz.",
+      title: "Marka Kimliği", tab: "Marka Kimliği", shape: "bars",
+      text: "Markanızın karakterini, değerlerini ve vizyonunu özgün bir görsel kimliğe dönüştürüyoruz. Logo tasarımından marka iletişim diline kadar tüm temas noktalarında güçlü ve tutarlı bir marka algısı oluşturuyoruz.",
       image: { src: "/media/hizmetler/kurumsal-kimlik.webp", small: "/media/hizmetler/kurumsal-kimlik-400.webp", alt: "Gri zeminde renk örnekleri, not kartları ve marka stratejisi panosu" },
     },
     {
       title: "Sosyal Medya Yönetimi", tab: "Sosyal Medya", shape: "triangle",
-      text: "İçerik planı, tasarım, Reels ve topluluk yönetimi. Takipçiyi değil, markayı hatırlayan bir kitle büyütüyoruz.",
+      text: "Markanıza özel içerik stratejileri, kreatif tasarımlar ve özgün video içerikleri üretiyoruz. Dijital görünürlüğünüzü güçlendiriyor, hedef kitlenizle sürdürülebilir bir iletişim kuruyoruz.",
       image: { src: "/media/hizmetler/sosyal-medya.webp", small: "/media/hizmetler/sosyal-medya-400.webp", alt: "Sabitleyicideki telefonla kendini çeken bir içerik üreticisi" },
     },
     {
-      title: "Meta & Google Reklam", tab: "Reklam", shape: "circle",
-      text: "Instagram, Facebook ve Google'da hedefli kampanyalar. Bütçeyi gösterime değil; mesaja, aramaya ve satışa dönüştürüyoruz.",
+      title: "Dijital Reklam Yönetimi", tab: "Dijital Reklam", shape: "circle",
+      text: "Meta Ads ve Google Ads kampanyalarını veri odaklı stratejilerle yönetiyoruz. Reklam bütçenizi marka bilinirliği, potansiyel müşteri kazanımı ve satış hedefleriniz doğrultusunda optimize ediyoruz.",
       image: { src: "/media/hizmetler/reklam.webp", small: "/media/hizmetler/reklam-400.webp", alt: "Masa başında telefonda sosyal medya akışına bakan biri" },
     },
     {
-      title: "Web Tasarım & SEO", tab: "Web & SEO", shape: "square",
-      text: "Hızlı açılan, mobilde kusursuz, Google'da bulunan siteler. Tasarımı da altyapıyı da aynı ekip kuruyor.",
+      title: "Web & SEO", tab: "Web & SEO", shape: "square",
+      text: "Markanızın kimliğini yansıtan, kullanıcı deneyimi odaklı ve modern web siteleri tasarlıyoruz. SEO stratejileriyle arama motorlarındaki görünürlüğünüzü güçlendiriyoruz.",
       image: { src: "/media/hizmetler/web-tasarim.webp", small: "/media/hizmetler/web-tasarim-400.webp", alt: "Dizüstü bilgisayar ve grafik tabletle tasarım yapan biri" },
     },
     {
       title: "E-Ticaret", tab: "E-Ticaret", shape: "hex",
-      text: "Mağaza kurulumu, ürün içerikleri ve satış kampanyaları. Sepete ekleme ile ödeme arasındaki her adımı sadeleştiriyoruz.",
+      text: "E-ticaret altyapıları, pazaryeri stratejileri, dijital mağaza yönetimi ve satış odaklı kampanyalarla markanızın dijital ticaret süreçlerini destekliyoruz.",
       image: { src: "/media/hizmetler/e-ticaret.webp", small: "/media/hizmetler/e-ticaret-400.webp", alt: "Kucağında gönderime hazır kargo kutuları taşıyan bir kadın" },
     },
     {
-      title: "Fotoğraf & Video Prodüksiyon", tab: "Prodüksiyon", shape: "diamond",
-      text: "Ürün çekimi, tanıtım filmi, sosyal medya videoları. Fikri kâğıttan kadraja kendi ekibimizle taşıyoruz.",
+      title: "Prodüksiyon", tab: "Prodüksiyon", shape: "diamond",
+      text: "Profesyonel stüdyo ve lokasyon çekimleri, marka tanıtım filmleri, ürün fotoğrafçılığı ve kreatif video prodüksiyonlarıyla markanızın hikayesini etkileyici görsel içeriklere dönüştürüyoruz.",
       image: { src: "/media/hizmetler/produksiyon.webp", small: "/media/hizmetler/produksiyon-400.webp", alt: "Çekim setinde monitöründe sahne görünen bir kamera" },
+    },
+    {
+      title: "PR & Marka İletişimi", tab: "PR & İletişim", shape: "bars",
+      text: "Stratejik iletişim, dijital PR ve iş birlikleriyle markanızın itibarını, bilinirliğini ve sektördeki konumunu güçlendiriyoruz.",
+      image: { src: "/media/hizmetler/pr-iletisim.webp", small: "/media/hizmetler/pr-iletisim-400.webp", alt: "Toplantı salonunda, uzatılan mikrofonlara ve telefona konuşan takım elbiseli bir sözcü" },
+    },
+    {
+      title: "Yapay Zekâ & Kreatif Üretim", tab: "Yapay Zekâ", shape: "triangle",
+      text: "Yapay zekâ teknolojilerini kreatif bakış açımızla birleştirerek yenilikçi görsel tasarımlar, video içerikleri ve markaya özel dijital deneyimler geliştiriyoruz.",
+      image: { src: "/media/hizmetler/yapay-zeka.webp", small: "/media/hizmetler/yapay-zeka-400.webp", alt: "Mor ışıkta, yüzeyinde kod satırları yansıyan cam kapsül biçimleri: yapay zekâ üzerine bir çizim" },
     },
   ],
 };
@@ -426,7 +438,7 @@ export const products = {
     { id: "strateji", title: "Strateji ve planlama" },
     { id: "icerik", title: "İçerik ve tasarım" },
     { id: "produksiyon", title: "Prodüksiyon" },
-    { id: "reklam", title: "Reklam, web ve performans" },
+    { id: "reklam", title: "Dijital reklam, web ve performans" },
     { id: "raporlama", title: "Raporlama ve danışmanlık" },
   ] as { id: GroupId; title: string }[],
   packages,
@@ -595,7 +607,7 @@ export const footer = {
     buttonAria: quote.aria,
   },
   // PRODUCT.md'deki tanımdan ve onaylı "her şey tek ekipte" farkından
-  intro: "İstanbul ve Aydın merkezli kreatif dijital ajans. Kimlik, sosyal medya, reklam, web ve çekim tek ekipte.",
+  intro: "İstanbul ve Aydın merkezli 360° dijital ajans. Marka kimliği, sosyal medya, dijital reklam, web ve çekim tek ekipte.",
   socialAria: "Sosyal medya",
   social: { instagram: "Instagram", linkedin: "LinkedIn" },
   columns: {
