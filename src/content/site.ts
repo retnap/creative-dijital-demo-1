@@ -58,8 +58,8 @@ export const camera = {
       text: "Strateji, kreatif üretim, teknoloji ve dijital pazarlamayı tek çatı altında buluşturan 360° dijital ajans.",
     },
     {
-      title: "Her parça aynı çatı altında.",
-      text: "Marka kimliğinden sosyal medyaya, dijital reklamdan web sitesine ve e-ticarete kadar markanızın bütün dijital süreçlerini tek ekiple, veriye dayanarak yönetiyoruz.",
+      title: "Her parça ayrı bir uzmanlık.",
+      text: "Kimlikten reklama, webden yapay zekâya: sekiz alanda sizin için ayrı bir uzman.",
     },
     {
       title: "Sıra sizin markanızda.",

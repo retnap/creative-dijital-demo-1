@@ -17,7 +17,7 @@ Siteye gelenler iki eşit ağırlıklı gruptan oluşur:
 
 ## Product Purpose
 
-Creative Dijital İstanbul'un (creativedijital.istanbul) kendi tek sayfalık sitesi. İstanbul ve Aydın merkezli kreatif dijital ajans: kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.
+Creative Dijital Ajansın (alan adı: creativedijital.istanbul) kendi tek sayfalık sitesi. İstanbul ve Aydın merkezli kreatif dijital ajans: kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.
 
 Site ajansın imza işidir: yurt dışındaki kreatif ajans siteleri seviyesinde olmalı. Ziyaretçi ilk saniyede "bu ekip prodüksiyon biliyor" demeli, sonra hizmetleri ve yorumları görüp WhatsApp'tan yazmalı.
 

@@ -1,4 +1,4 @@
-# CLAUDE.md — Creative Dijital İstanbul Web Sitesi (v2)
+# CLAUDE.md — Creative Dijital Ajans Web Sitesi (v2)
 
 ## Her oturumda önce
 
@@ -9,7 +9,7 @@
 
 ## Proje
 
-**Creative Dijital İstanbul** ajansının kendi sitesi (creativedijital.istanbul). İstanbul ve Aydın merkezli kreatif dijital ajans: kurumsal kimlik, sosyal medya, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.
+**Creative Dijital Ajansın** kendi sitesi (alan adı: creativedijital.istanbul). İstanbul ve Aydın merkezli kreatif dijital ajans: kurumsal kimlik, sosyal medya, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.
 
 Bu, sitenin **ikinci denemesi**. İlk deneme (`~/creative-dijital-site/creative-dijital-site`) kullanıcının içine sinmedi; oradan yalnızca içerik (`site.ts`), altyapı ve güvenlik/performans ayarları alındı. Tasarımı **taşınmaz**, sıfırdan kurulur.
 
