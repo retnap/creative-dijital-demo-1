@@ -30,11 +30,11 @@ Ajansın kendi sitesi olduğu için yazım hatası kabul edilmez. Her metni yay�
 
 ### Noktalama
 - Virgülden ve noktadan sonra bir boşluk, önce boşluk yok.
-- Buton metinlerinin sonunda nokta olmaz ("Projeni konuşalım").
+- Buton metinlerinin sonunda nokta olmaz ("Teklif al").
 - Madde listelerinde tutarlılık: ya hepsi noktayla biter ya da hiçbiri.
 
 ### Ton
-- Ziyaretçiye "sen" diye hitap edilir (ajansın sesi: samimi, kendinden emin). Bir bölümde "siz", diğerinde "sen" olmaz.
+- Ziyaretçiye "siz" diye hitap edilir (K-37; ajansın sesi: kendinden emin, sıcak). Bir bölümde "siz", diğerinde "sen" olmaz. "Teklif al" buton etiketi patronun yazdığı haliyle kalır.
 - Olmayan bir şeyi iddia etme: rakam, ödül, müşteri adı, sonuç uydurulmaz (bkz. `docs/04_Icerik.md`).
 - İçi boş pazarlama cümlesi yazma (bkz. `docs/02_TasarimSistemi.md`, "Yapma" listesi).
 

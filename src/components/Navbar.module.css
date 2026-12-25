@@ -42,6 +42,55 @@
   --panel-bg: #fff;
 }
 
+/*
+ * Sol üst marka satırı (K-37): turuncu göz + ajans adı, açılış sahnesinde. Geniş ekranda (≥ 1240 px)
+ * kapsülün solunda, kapsülle aynı hizada; kapsül beyaza dönünce söner. Daha dar ekranda kapsülün
+ * yanına sığmaz: kapsülün altında ortalı küçük bir satır, yalnızca sayfanın ilk anında (Navbar.tsx).
+ * Kapsüldeki göz bağlantısıyla aynı işi yaptığı için ekran okuyucuya ve sekmeye kapalı.
+ */
+.brand {
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  color: var(--print);
+  font: 600 16px/1 var(--body);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), visibility 0s;
+}
+
+.brandEye { width: 38px; height: auto; color: var(--orange); }
+
+.nav:not([data-brand="true"]) .brand {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -8px, 0);
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0.4s;
+}
+
+@media (max-width: 1239px) {
+  .brand {
+    top: 68px;
+    left: 50%;
+    height: 28px;
+    gap: 8px;
+    font-size: 13px;
+    translate: -50% 0;
+  }
+  .brandEye { width: 26px; }
+}
+
+@media (max-width: 640px) {
+  .brand { top: 64px; }
+  .nav[data-open="true"] .brand { opacity: 0; visibility: hidden; }
+}
+
 .capsule {
   position: relative;
   z-index: 2;

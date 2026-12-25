@@ -128,7 +128,7 @@
 }
 
 .title {
-  max-width: 14ch;
+  max-width: 15ch;
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 72%;
@@ -138,6 +138,12 @@
   text-wrap: balance;
 }
 
+.side {
+  display: grid;
+  justify-items: start;
+  gap: clamp(18px, 2.6svh, 26px);
+}
+
 .lede {
   max-width: 34ch;
   padding-bottom: 0.35em;
@@ -145,6 +151,23 @@
   color: var(--print-dim);
   text-wrap: pretty;
 }
+
+/* Teklif butonu (K-37): baskı beyazı hap, koyu yazı (17:1) */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  margin-bottom: 0.35em;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--print);
+  color: var(--film);
+  font: 600 15px var(--body);
+  letter-spacing: 0.01em;
+  transition: background-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.cta:hover { background: #fff; }
+.cta:active { transform: scale(0.98); }
 
 /* Dikey ekranlar: kare genişliğe sığar (contain), kamera ekranın ortasına yakın, metin altta */
 @media (max-aspect-ratio: 1/1) {

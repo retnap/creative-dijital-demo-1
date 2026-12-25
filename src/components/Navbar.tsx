@@ -22,6 +22,10 @@ import s from "./Navbar.module.css";
  */
 
 const DESKTOP = "(min-width: 641px)";
+/** Marka satırı kapsülün solunda yer bulur (Navbar.module.css'teki sorguyla aynı) */
+const BRAND_BESIDE = "(min-width: 1240px)";
+/** Dar ekranda marka satırı ekran yüksekliğinin bu kadarı kaydırılınca kaybolur */
+const BRAND_TOP = 0.08;
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const getLenis = () => (window as unknown as { __lenis?: Lenis }).__lenis;
@@ -46,17 +50,26 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
   // Esc ya da düğmeyle kapanınca odak düğmeye döner; bağlantıyla kapanınca dönmez (sayfa kayıyor)
   const returnFocus = useRef(true);
 
-  // Şeffaf ↔ beyaz: tek ticker döngüsünden, yalnızca durum değişince DOM'a yazar
+  // Şeffaf ↔ beyaz: tek ticker döngüsünden, yalnızca durum değişince DOM'a yazar.
+  // Sol üst marka satırı (K-37): geniş ekranda kapsül beyaza dönene kadar görünür; kapsülün yanına
+  // sığmayan ekranlarda kapsülün altında küçük bir satır, yalnızca sayfanın ilk anında.
   useEffect(() => {
     const header = headerRef.current;
     const capsule = capsuleRef.current;
     const section = document.getElementById(nav.solidFrom);
     const target = section?.querySelector<HTMLElement>("[data-nav-edge]") ?? section;
     if (!header || !capsule || !target || alwaysSolid) return;
+    const wide = window.matchMedia(BRAND_BESIDE);
     let solid: boolean | null = null;
+    let brand: boolean | null = null;
     return subscribe(() => {
       const line = capsule.getBoundingClientRect().bottom;
       const next = target.getBoundingClientRect().top <= line;
+      const nextBrand = !next && (wide.matches || window.scrollY < window.innerHeight * BRAND_TOP);
+      if (nextBrand !== brand) {
+        brand = nextBrand;
+        header.dataset.brand = String(nextBrand);
+      }
       if (next === solid) return;
       solid = next;
       header.dataset.solid = String(next);
@@ -136,7 +149,15 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
       className={s.nav}
       data-solid={alwaysSolid ? "true" : "false"}
       data-open={open}
+      data-brand={alwaysSolid ? undefined : "true"}
     >
+      {/* Sol üst marka satırı (K-37): yalnızca açılış sahnesi olan sayfada */}
+      {!alwaysSolid && (
+        <a href={nav.homeHref} className={s.brand} tabIndex={-1} aria-hidden="true">
+          <Eye className={s.brandEye} innerClass={s.eyeInner} />
+          <span>{brand.name}</span>
+        </a>
+      )}
       <nav ref={capsuleRef} className={s.capsule} aria-label={nav.aria}>
         <a href={base || nav.homeHref} className={s.home} aria-label={brand.name}
           onClick={open ? (e) => onPanelLink(e, base || nav.homeHref) : undefined}

@@ -50,18 +50,21 @@ export const camera = {
 
   // Kaydırma üç eşit aşamaya bölünür; her aşamada başlık ve açıklama değişir (K-13).
   // Yalnızca ilk başlık h1, diğerleri p. Hareketi azalt modunda üçü alt alta.
+  // 1. aşama patrondan (aynen); 2. ve 3. aşama 360° dijital ajans konumlandırmasıyla, "siz" diliyle (K-37).
+  // 3. aşama "Teklif al" butonuyla biter (quote).
   steps: [
     {
-      title: "Fikirden kareye, tek ekip.",
-      text: "Kimliğinden çekim gününe, reklamından sitene kadar her adım aynı masada konuşulur. Muhatabın tek.",
+      title: "Dijital Dünyada Markanıza Yön Veriyoruz",
+      text: "Strateji, kreatif üretim, teknoloji ve dijital pazarlamayı tek çatı altında buluşturan 360° dijital ajans.",
     },
     {
-      title: "Her parçası bizde.",
-      text: "Kurumsal kimlik, sosyal medya, Meta ve Google reklamları, web ve SEO, fotoğraf ve video. Hiçbirini dışarıya vermiyoruz, kalite de hız da elimizde.",
+      title: "Her parça aynı çatı altında.",
+      text: "Marka kimliğinden sosyal medyaya, dijital reklamdan web sitesine ve e-ticarete kadar markanızın bütün dijital süreçlerini tek ekiple, veriye dayanarak yönetiyoruz.",
     },
     {
-      title: "Sıra senin markanda.",
-      text: "İstanbul ve Aydın'dan çalışıyoruz. WhatsApp'tan yaz, hızlıca dönelim.",
+      title: "Sıra sizin markanızda.",
+      text: "Hedeflerinizi bize anlatın; markanıza özel stratejiyi ve teklifimizi hazırlayalım.",
+      cta: true,
     },
   ],
 } as const;
@@ -75,6 +78,16 @@ export const site = {
   title: "Creative Dijital Ajans | İstanbul ve Aydın'da 360° dijital ajans",
   description:
     "Creative Dijital Ajans: İstanbul ve Aydın'da 360° dijital ajans. Kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.",
+};
+
+// Teklif çağrısı (K-37, K-38): bütün "Teklif al" butonları WhatsApp'ı bu mesajla açar.
+// Paket sayfalarında paket adı eklenir.
+export const quote = {
+  label: "Teklif al",
+  aria: "Teklif al: WhatsApp'ta açılır",
+  message: "Merhaba, teklif almak istiyorum.",
+  packageMessage: (name: string) => `Merhaba, ${name} paketi için teklif almak istiyorum.`,
+  packageAria: (name: string) => `Teklif al: ${name} paketi, WhatsApp'ta açılır`,
 };
 
 export const brand = {
@@ -173,7 +186,7 @@ export const about = {
   title: "Peki biz kimiz?",
   paragraphs: [
     "Creative Dijital Ajans olarak İstanbul ve Aydın'da ekiplerimizle çalışıyoruz. Her markanın kendine ait bir hikayesi olduğuna inanıyoruz; bizim işimiz o hikayeyi doğru strateji ve doğru görüntüyle anlatmak.",
-    "Kurumsal kimliğinden sosyal medyana, reklamlarından sitene ve çekimine kadar yanındayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
+    "Marka kimliğinizden sosyal medyanıza, reklamlarınızdan web sitenize ve çekiminize kadar yanınızdayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
   ],
   cta: "WhatsApp'tan tanışalım",
   ctaAria: "WhatsApp'tan tanışalım: Creative Dijital Ajans",
@@ -385,8 +398,8 @@ const packages: Package[] = [
 ];
 
 // "Ürünlerimiz" bölümü (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
-// Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağını seç." ·
-// "İlk adımdan yıl boyu yönetime." · "Markan büyüdükçe paketin de büyür."
+// Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağınızı seçin." ·
+// "İlk adımdan yıl boyu yönetime." · "Markanız büyüdükçe paketiniz de büyür." ("siz" dili, K-37)
 // Kart görselleri: kamera videosunun üç aşaması, aynı kadraj (kamera-v2, K-33): Starter parçalı,
 // Premium yarı birleşik, Dijital 360° tam birleşik.
 // tone: kart rengi (white #ffffff, green --forest, orange --orange-burnt #c4521a, K-18), Packages.module.css.
@@ -394,11 +407,11 @@ const packages: Package[] = [
 export const products = {
   id: "urunler",
   label: "Ürünlerimiz",
-  title: "Nereden başlayacağını seç.",
-  intro: "Üç paket, aynı ekip. Bugünkü ihtiyacına uyanla başla, markan büyüdükçe bir üst pakete geç.",
+  title: "Nereden başlayacağınızı seçin.",
+  intro: "Üç paket, aynı ekip. Bugünkü ihtiyacınıza uyanla başlayın, markanız büyüdükçe bir üst pakete geçin.",
   showAria: (name: string) => `${name} paketini öne getir`,
-  details: "Detayları gör",
-  detailsAria: (name: string) => `Detayları gör: ${name}`,
+  details: "Detayları inceleyin",
+  detailsAria: (name: string) => `Detayları inceleyin: ${name}`,
   detailsLive: true,
   // Arka plan: Pexels 3580629, jplenio (docs/04_Icerik.md). Ekrana göre srcset'ten seçilir;
   // üstüne sıcak koyu katman ve renk azaltma CSS'te (K-17).
@@ -427,7 +440,7 @@ export const products = {
 export const packagePage = {
   // Premium ve Dijital 360° açılışının altındaki band: önceki paketin adı ve sayfasına bağlantı
   includes: (name: string) => `${name} paketinin tüm hizmetlerine ek olarak`,
-  includesLink: (name: string) => `${name} paketini gör`,
+  includesLink: (name: string) => `${name} paketini görün`,
   servicesTitle: "Bu pakette neler var?",
   servicesTitleExtra: "Bu pakette eklenenler",
   compare: {
@@ -438,8 +451,8 @@ export const packagePage = {
   },
   cta: {
     // Başlık ve açıklama onaylı metinlerden (camera.steps, footer.cta)
-    title: "Sıra senin markanda.",
-    text: "WhatsApp'tan yaz, hızlıca dönelim.",
+    title: "Sıra sizin markanızda.",
+    text: "WhatsApp'tan yazın, size hızlıca dönelim.",
     button: "Bu paketi konuşalım",
     buttonAria: (name: string) => `Bu paketi konuşalım: ${name}, WhatsApp'ta açılır`,
     message: (name: string) => `Merhaba, ${name} paketi hakkında konuşmak istiyorum.`,
@@ -449,11 +462,11 @@ export const packagePage = {
 };
 
 // "Müşteri yorumları" bölümü (Testimonials.tsx, K-18, halka K-21). Yorumların kendisi aşağıdaki testimonials dizisinde.
-// Başlık seçenekleri (kesin seçim kullanıcıda): "Bizi bir de onlardan dinle." ·
+// Başlık seçenekleri (kesin seçim kullanıcıda): "Bizi bir de onlardan dinleyin." ·
 // "Söz müşterilerimizde." · "Birlikte çalıştıklarımız anlatsın."
 export const reviews = {
   id: "yorumlar",
-  title: "Bizi bir de onlardan dinle.",
+  title: "Bizi bir de onlardan dinleyin.",
   listLabel: "Müşteri yorumları",
 };
 
@@ -505,16 +518,16 @@ export const references = {
 };
 
 // Hakkımızda sayfası (/hakkimizda/, K-24). Metinler eski sitenin Hakkımızda sayfasından
-// (creativedijital.istanbul/sayfa-hakkimizda-1) "sen" diliyle yeniden yazıldı; anlam değişmedi,
+// (creativedijital.istanbul/sayfa-hakkimizda-1) yeniden yazıldı, "siz" diline çevrildi (K-37); anlam değişmedi,
 // bilgi eklenmedi. Başlığı kullanıcı önerdi.
 export const aboutPage = {
   path: "/hakkimizda/",
   meta: {
     title: "Hakkımızda — Creative Dijital Ajans",
     description:
-      "Creative Dijital Ajans'ı tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
+      "Creative Dijital Ajans'ı tanıyın: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
-  homeLink: "Hikayemizi oku",
+  homeLink: "Hikayemizi okuyun",
   // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26, K-27). Pexels 35962839, Stephen
   // Leonardi (docs/04_Icerik.md). Dosyalar kırık beyaza %58 karıştırılmış halde; dekoratif, alt metni boş.
   // İki aşama (K-27): önce küçük sürüm (~11 KB, açılışta önceden yüklenir), sayfa yüklendikten sonra
@@ -544,14 +557,14 @@ export const aboutPage = {
     },
   },
   title: "Her markanın anlatılmayı bekleyen bir hikayesi var.",
-  slogan: "Dijital dokunuşla markana değer katıyoruz.",
+  slogan: "Dijital dokunuşla markanıza değer katıyoruz.",
   manifesto:
     "Her markanın kendine özgü bir hikayesi olduğuna inanıyoruz. Bizim işimiz o hikayeyi en doğru stratejiyle, en yaratıcı şekilde anlatmak; markanın dijital dünyadaki yolculuğuna yön vermek ve arkasında güçlü, kalıcı bir iz bırakmak.",
   who: {
     title: "Biz kimiz?",
     paragraphs: [
       "Creative Dijital Ajans olarak İstanbul ve Aydın merkezli çalışıyoruz. Sosyal medya yönetimi, kreatif içerik üretimi, dijital reklam kampanyaları, web tasarım ve SEO ile markalara uçtan uca dijital çözümler sunuyoruz.",
-      "İçerik üretiminden reklam optimizasyonuna, marka imajını oluşturmaktan müşteri memnuniyetine kadar sürecin her aşamasında yanındayız.",
+      "İçerik üretiminden reklam optimizasyonuna, marka imajını oluşturmaktan müşteri memnuniyetine kadar sürecin her aşamasında yanınızdayız.",
     ],
   },
   pillars: {
@@ -575,12 +588,12 @@ export const aboutPage = {
 };
 
 // Footer (Footer.tsx, K-22): koyu CTA kartı + beyaz panel. Yorumlardan sonra normal akışla gelir.
-// CTA başlığı seçenekleri (kesin seçim kullanıcıda): "Anlat bakalım, / nereden başlıyoruz?" ·
-// "Fikrin hazırsa, / ekip de hazır." · "Bir sonraki kare / senin markan olsun."
+// CTA başlığı seçenekleri (kesin seçim kullanıcıda): "Anlatın, / nereden başlıyoruz?" ·
+// "Fikriniz hazırsa, / ekip de hazır." · "Bir sonraki kare / sizin markanız olsun." ("siz" dili, K-37)
 export const footer = {
   cta: {
-    title: ["Anlat bakalım,", "nereden başlıyoruz?"],
-    text: "WhatsApp'tan yaz, hızlıca dönelim.",
+    title: ["Anlatın,", "nereden başlıyoruz?"],
+    text: "WhatsApp'tan yazın, size hızlıca dönelim.",
     button: "WhatsApp'tan yaz",
     buttonAria: "WhatsApp'tan yaz: Creative Dijital Ajans",
   },

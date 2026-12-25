@@ -9,8 +9,8 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı. Müşteri yorumları bölümünde (K-18); metin, isim ve unvan değiştirilmez |
 | `reviews` (Müşteri yorumları bölümü) | Başlık seçimi kullanıcıda (K-18): "Bizi bir de onlardan dinle." (şimdilik), "Söz müşterilerimizde.", "Birlikte çalıştıklarımız anlatsın." |
 | `references` (Referanslarımız, K-23, liste K-29) | 26 marka adı, 11 logo. Eski siteden kalanlar: Miniopolis, Nefit, Doğa Koleji, Gast.co, Özsüt, Nazik Home, Anka, Beyhan Özçelik (yalnızca adla). Çıkanlar (K-29): Sevgi Sokağı, Aylin Gümüş, Matfiz, Favs, ET-SA, CMA Mühendislik, İlosh Tour, Özbey İnşaat, FizyoLoop. Yeni markalar ve logolar kullanıcı onaylı; aşağıdaki "Referans logoları" bölümü. Başlık: "Kadrajımızdan geçen markalar." (K-25) |
-| `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından "sen" diliyle yeniden yazıldı; anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adım açıklamaları anasayfadaki adımlardan genişletildi (Claude taslağı, onay bekliyor) |
-| `camera` (3 kare) | Hazır |
+| `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından yeniden yazıldı, "siz" diline çevrildi (K-37); anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adım açıklamaları anasayfadaki adımlardan genişletildi (Claude taslağı, onay bekliyor) |
+| `camera` (3 aşama) | 1. aşama başlık ve açıklama patrondan (aynen). 2. ve 3. aşama Claude taslağı, 360° dijital ajans konumlandırması ve "siz" diliyle (K-37); 3. aşama "Teklif al" butonuyla biter. Onay bekliyor |
 | `nav` (menü bağlantıları) | Hazır; "İşler" bölümü henüz yok (K-12). "Hakkımızda" geldi (K-15); artık `/hakkimizda/` sayfasına gider (K-24). Başka sayfada `#` bağlantılarının önüne `/` eklenir. Masaüstü sırası: Hizmetler, Ürünlerimiz, Hakkımızda (K-28). Mobil tam ekran menü (`panelLinks`): Hizmetler, Ürünlerimiz, Referanslar, Hakkımızda; "menü." ve "kapat." yazıları kalktı, yerine ikon ve `aria-label` ("Menüyü aç" / "Menüyü kapat"); mobil kapsülde kısa "Yaz" butonu (K-28) |
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `products` (Ürünlerimiz, 3 paket), `packagePage` (paket sayfaları) | K-30: Starter, Premium (eski adı Yükseliş), Dijital 360°. Sloganlar, çekim rozetleri, "kimler için" cümleleri ve hizmet maddeleri kullanıcıdan; maddeler ajansın listesinden kelimesi değiştirilmeden. Gruplama, kart maddeleri (5'er) ve boş grup notları kullanıcı onaylı. Başlık seçimi kullanıcıda. Kısa açıklama (`intro`) Claude taslağı, onay bekliyor (K-17). Paket sayfasının sonundaki başlık ve açıklama onaylı metinlerden (`camera.steps`, `footer.cta`); "Bu pakette neler var?", "Bu pakette eklenenler", "Üç paket yan yana." ve tablo açıklaması Claude taslağı, onay bekliyor. Meta açıklamaları Claude taslağı (yalnızca paket maddelerinden) |
@@ -18,6 +18,8 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `footer` (CTA kartı + panel, K-22) | CTA başlık seçimi kullanıcıda: "Anlat bakalım, / nereden başlıyoruz?" (şimdilik), "Fikrin hazırsa, / ekip de hazır.", "Bir sonraki kare / senin markan olsun.". Açıklama ve tanıtım cümlesi onaylı metinlerden (`camera.steps`, PRODUCT.md) |
 
 ## Yazım tercihleri
+
+- **Hitap "siz"** (K-37): sitenin bütün metinleri ziyaretçiye "siz" diye hitap eder. Patronun isteği; önceki "sen" dili bırakıldı. Buton etiketlerinden "Teklif al" patronun yazdığı haliyle kalır.
 
 - **"Hikaye" şapkasız yazılır** (hikaye, Hikayemizi oku, hikayesi). Kullanıcının tercihi (K-28): TDK ve `turkce-imla` şapkalı "hikâye" önerse de sitede her yerde şapkasız kalır. Bu kelime için imla denetiminde düzeltme önerme.
 

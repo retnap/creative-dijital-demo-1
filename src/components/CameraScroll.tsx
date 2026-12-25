@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { preload } from "react-dom";
-import { camera, frameSrc } from "@/content/site";
+import { camera, frameSrc, quote, whatsappLink } from "@/content/site";
 import { clamp, prefersReducedMotion, smooth, subscribe } from "@/lib/ticker";
 import { coverProgress, recede } from "@/lib/cover";
 import s from "./CameraScroll.module.css";
@@ -322,7 +322,15 @@ export default function CameraScroll() {
               ) : (
                 <p className={s.title}>{st.title}</p>
               )}
-              <p className={s.lede}>{st.text}</p>
+              <div className={s.side}>
+                <p className={s.lede}>{st.text}</p>
+                {/* Son aşama teklif çağrısıyla biter (K-37); etkin olmayan aşama görünmez, tıklanmaz */}
+                {"cta" in st && (
+                  <a className={s.cta} href={whatsappLink(quote.message)} target="_blank" rel="noopener" aria-label={quote.aria}>
+                    <span className="swap"><span>{quote.label}</span></span>
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
