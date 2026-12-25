@@ -172,12 +172,10 @@
   .rule { margin: 0 6px 0 4px; }
 }
 
-@media (max-width: 760px) {
+@media (min-width: 641px) and (max-width: 760px) {
   .links { margin-right: 6px; gap: 0; }
-  .links a { padding: 0 8px; font-size: 13.5px; }
+  .links a { padding: 0 7px; font-size: 13.5px; }
   .cta { padding: 0 14px; }
-  .home { width: 42px; }
-  .eye { width: 32px; }
 }
 
 /* Yalnızca mobilde: kısa WhatsApp butonu, menü düğmesi ve tam ekran panel (K-28) */
