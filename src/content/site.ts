@@ -112,6 +112,7 @@ export const nav = {
     { label: "Hizmetler", href: "#hizmetler" },
     { label: "Hizmet Paketleri", href: "#urunler" },
     { label: "Referanslar", href: "#referanslar" },
+    { label: "Stüdyo", href: "/studyo/" },
     { label: "Hakkımızda", href: "/hakkimizda/" },
   ],
   open: "Menüyü aç",
@@ -611,6 +612,49 @@ export const aboutPage = {
   process: {
     title: "Nasıl çalışıyoruz?",
     steps: workSteps,
+  },
+};
+
+// Stüdyo sayfası (/studyo/, K-42). Fotoğraflar henüz yok: dosya yoksa koyu, ışıklı yer tutucu çizilir.
+// Fotoğraf eklemek için yalnızca dosyayı public/media/studyo/ içine koyun (derlemede bulunur, kod değişmez):
+//   acilis.webp          → açılış (yatay, en az 1920 px genişlik önerilir)
+//   konsept-01.webp …    → galeri kareleri (konsept sırasıyla; .jpg ve .avif de olur, en çok ~1600 px)
+// Konsept adı ve alt metni gelince name ve alt doldurulur; ad boşken etikette yalnızca "Konsept 01" yazar.
+// Konsept adları uydurulmadı (docs/04_Icerik.md).
+export const studio = {
+  path: "/studyo/",
+  dir: "/media/studyo/",
+  meta: {
+    title: "Stüdyo — Creative Dijital Ajans",
+    description:
+      "Creative Dijital Ajans stüdyosu: farklı konseptlerle hazırlanmış setlerde markanızın fotoğraf ve video içeriklerini üretiyoruz. Stüdyo çekimi için teklif alın.",
+  },
+  hero: {
+    file: "acilis",
+    title: "Farklı konseptler, tek stüdyo.",
+    text: "Farklı konseptlerle hazırlanmış stüdyomuzda markanızın fotoğraf ve video içeriklerini üretiyoruz.",
+    alt: "Creative Dijital Ajans stüdyosu",
+  },
+  tour: {
+    title: "Konseptler",
+    text: "Her konsept ayrı bir set. Markanıza ve içeriğinize uyanı birlikte seçelim.",
+    label: (num: string, name: string) => (name ? `Konsept ${num} — ${name}` : `Konsept ${num}`),
+    progressAria: "Galeri ilerlemesi",
+  },
+  // Yer tutucunun ışık rengi (light) yalnızca fotoğraf yokken kullanılır
+  concepts: [
+    { num: "01", name: "", alt: "", light: "tungsten" },
+    { num: "02", name: "", alt: "", light: "cool" },
+    { num: "03", name: "", alt: "", light: "sage" },
+    { num: "04", name: "", alt: "", light: "orange" },
+    { num: "05", name: "", alt: "", light: "white" },
+    { num: "06", name: "", alt: "", light: "tungsten" },
+  ],
+  end: {
+    title: "Çekim gününüzü birlikte planlayalım.",
+    button: "Stüdyo çekimi için teklif al",
+    aria: "Stüdyo çekimi için teklif al: WhatsApp'ta açılır",
+    message: "Merhaba, stüdyo çekimi için teklif almak istiyorum.",
   },
 };
 

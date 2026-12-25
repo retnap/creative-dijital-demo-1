@@ -1,0 +1,297 @@
+/*
+ * Stüdyo sayfası (K-42). Koyu sayfa (body --film); kareler ve açılış çerçevesi kamera sahnesinin
+ * zemininde (--set). Yazılar baskı beyazı. Satır maskeleri Hakkımızda'daki gibi (lib/reveal.tsx).
+ */
+
+/* Ortak: kelime maskesi ve yükselme */
+.title :global(.w),
+.endTitle :global(.w) {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.16em 0.02em 0.3em;
+  margin: -0.16em -0.02em -0.3em;
+  vertical-align: top;
+}
+
+.title :global(.w) > span,
+.endTitle :global(.w) > span {
+  display: inline-block;
+  transition: transform 0.95s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+[data-reveal="wait"] :global(.w) > span { transform: translate3d(0, 140%, 0); }
+[data-reveal="in"] :global(.w) > span { transform: none; }
+
+.hero ::selection,
+.tour ::selection,
+.end ::selection { background: var(--orange); color: var(--film); }
+
+/*
+ * Yer tutucu (fotoğraf gelene kadar): karanlık bir stüdyoda sonsuz fon. Üstten düşen ışık havuzu
+ * (rengi data-light), fonun zemine kıvrıldığı yerde hafif açık bant, ince film greni. Dekoratif.
+ */
+.ph {
+  --light: rgba(214, 150, 92, 0.42);
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 30%, var(--light), transparent 70%),
+    radial-gradient(ellipse 120% 40% at 50% 100%, rgba(233, 231, 227, 0.06), transparent 70%),
+    linear-gradient(to bottom, #14171a 0%, #0e1113 62%, #15181b 74%, #0a0c0e 100%);
+}
+
+.ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ph[data-light="cool"] { --light: rgba(120, 160, 196, 0.36); }
+.ph[data-light="sage"] { --light: rgba(150, 178, 146, 0.34); }
+.ph[data-light="orange"] { --light: rgba(238, 116, 50, 0.38); }
+.ph[data-light="white"] { --light: rgba(233, 231, 227, 0.26); }
+
+/* Açılış */
+.hero { padding: var(--frame); }
+
+.heroFrame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 2 * var(--frame));
+  min-height: calc(100svh - 2 * var(--frame));
+  padding: clamp(112px, 16svh, 168px) clamp(20px, 5.6vw, 96px) clamp(36px, 8svh, 88px);
+  border-radius: var(--radius);
+  overflow: clip;
+  background: var(--set);
+}
+
+.heroImg,
+.heroPh {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Başlığın arkasında alttan koyulaşma: fotoğraf gelince de okunur kalsın */
+.heroFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(12 15 17 / 0.82) 0%, rgb(12 15 17 / 0.5) 26%, rgb(12 15 17 / 0) 52%);
+}
+
+.heroText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: end;
+  gap: 28px 48px;
+  width: 100%;
+}
+
+.title {
+  max-width: 11ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(3.25rem, min(9vw, 15svh), 9rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--print);
+}
+
+.lede {
+  max-width: 34ch;
+  padding-bottom: 0.4em;
+  font: 400 clamp(1rem, 0.6rem + 0.6vw, 1.1875rem)/1.5 var(--body);
+  color: var(--print-dim);
+  text-wrap: pretty;
+}
+
+/*
+ * Set turu. Bölüm yüksekliği JS'te (kayan mesafe + ekran); JS'siz ya da hareketi azaltta yapışma
+ * yok, şerit yatay kaydırılır. Sahne yapışık; şerit translate ile ilerler.
+ */
+.tour {
+  position: relative;
+  margin-top: clamp(64px, 12svh, 140px);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr); /* şerit sahneden geniş; sütunu genişletmesin */
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(92px, 13svh, 120px) 0 clamp(20px, 4svh, 40px);
+  overflow: hidden;
+}
+
+.tourHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding: 0 clamp(20px, 5.6vw, 96px);
+}
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 76%;
+  font-size: clamp(2.5rem, min(6vw, 9svh), 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--print);
+}
+
+.tourText {
+  max-width: 36ch;
+  font: 400 clamp(1rem, 0.9rem + 0.3vw, 1.125rem)/1.5 var(--body);
+  color: var(--print-dim);
+  text-wrap: pretty;
+}
+
+/* Şerit: kontakt baskısı gibi farklı boyutlu kareler, farklı hizalarda */
+.track {
+  --gap: clamp(28px, 4vw, 72px);
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  height: 100%;
+  padding: clamp(24px, 4svh, 48px) clamp(20px, 5.6vw, 96px) 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.frame {
+  /* Kare yüksekliği şerit yüksekliğinin --h'si; altında etiket payı */
+  height: calc(var(--h) * 100%);
+  min-height: 0;
+}
+
+.frame figure { height: 100%; }
+
+/* Yükseklik belli, genişlik oranla gelir: şerit kendi genişliğini bilir (ölçüm yalnızca kayma için) */
+.shot {
+  --cap: 44px;
+  position: relative;
+  height: calc(100% - var(--cap));
+  aspect-ratio: var(--ar);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--set);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.8);
+}
+
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  flex: none;
+  padding-top: 14px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-stretch: 80%;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.5rem);
+  line-height: 1.1;
+  color: var(--print);
+  white-space: nowrap;
+}
+
+/* İlerleme çizgisi: turun neresinde olunduğu */
+.rail {
+  position: relative;
+  height: 2px;
+  margin: clamp(16px, 3svh, 28px) clamp(20px, 5.6vw, 96px) 0;
+  background: rgba(233, 231, 227, 0.14);
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Son */
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(28px, 4svh, 44px);
+  padding: clamp(96px, 16svh, 176px) clamp(20px, 5.6vw, 96px) clamp(96px, 14svh, 160px);
+}
+
+.endTitle {
+  max-width: 14ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(3rem, min(8vw, 13svh), 7.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--print);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--orange-burnt); /* beyaz yazı 4.6:1 (K-18) */
+  color: #fff;
+  font: 600 16px var(--body);
+  transition: background-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.button:hover { background: #ab4512; }
+.button:active { transform: scale(0.98); }
+
+@media (max-width: 860px) {
+  .heroText { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .title { font-size: clamp(3rem, 15vw, 5rem); }
+  .stage { padding-top: 88px; }
+  .track { --gap: 24px; }
+  .frame { height: calc((0.3 + var(--h) * 0.62) * 100%); }
+  .shot { --cap: 36px; border-radius: 14px; }
+  .caption { padding-top: 10px; }
+  .end { padding-top: 88px; padding-bottom: 96px; }
+}
+
+/* Hareketi azalt: yapışma ve kayma yok; şerit kendi içinde yatay kaydırılır */
+@media (prefers-reduced-motion: reduce) {
+  .tour { height: auto !important; }
+  .stage { position: relative; height: auto; min-height: 0; padding-bottom: 32px; overflow: visible; }
+  .track {
+    height: min(70svh, 620px);
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 12px;
+    transform: none !important;
+  }
+  .frame { flex: none; scroll-snap-align: start; scroll-margin-left: clamp(20px, 5.6vw, 96px); }
+  .rail { display: none; }
+}
