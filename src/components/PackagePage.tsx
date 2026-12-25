@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { packagePage, products, whatsappLink, type GroupId, type Package } from "@/content/site";
+import { fullServices, packagePage, products, whatsappLink, type GroupId, type Package } from "@/content/site";
 import { useLineReveal, Words } from "@/lib/reveal";
 import { Arrow } from "./Arrow";
 import { ShootIcon } from "./ShootIcon";
@@ -11,9 +11,9 @@ import s from "./PackagePage.module.css";
  * ve kartlı geçiş yok; yalnızca yazı hareketi (lib/reveal.tsx).
  *  - Açılış: paketin kart renginde panel (Starter beyaz, Premium --forest, Dijital 360° --orange-burnt),
  *    numara, ad, slogan, çekim rozeti ve kamera karesi. Ad ve slogan satır satır kendi maskesinden yükselir.
- *  - Premium ve Dijital 360°: açılışın altında "… paketinin tüm hizmetlerine ek olarak" bandı ve o paketin
- *    sayfasına bağlantı.
- *  - Hizmetler: gruplar (products.groups); her grubun maddeleri ekrana girerken satır satır gelir. Boş grup
+ *  - Premium: açılışta "kimler için" cümlesinin yerine büyük vurgulu çekim bloğu, Stüdyo sayfasına bağlantı (K-40).
+ *  - Hizmetler: paketin tam içeriği (fullServices, K-40): Premium'da Starter'ın, Dijital 360°'ta üç paketin
+ *    bütün maddeleri gruplar altında tek tek. Her grubun maddeleri ekrana girerken satır satır gelir. Boş grup
  *    burada gösterilmez, karşılaştırmada notuyla görünür.
  *  - Karşılaştırma: geniş ekranda tablo (satır grup, sütun paket); ≤ 860 px'te paket paket açılan liste
  *    (<details>, bu sayfanın paketi açık). İkisi de HTML'de; görünmeyen CSS ile gizli.
@@ -26,9 +26,9 @@ const bySlug = (slug?: string) => ALL.find((p) => p.slug === slug);
 
 export default function PackagePage({ slug }: { slug: string }) {
   const pkg = bySlug(slug) as Package;
-  const base = bySlug(pkg.includes);
+  const full = fullServices(pkg);
   const others = ALL.filter((p) => p.slug !== pkg.slug);
-  const groups = products.groups.filter((g) => pkg.services[g.id].length > 0);
+  const groups = products.groups.filter((g) => full[g.id].length > 0);
 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sloganRef = useRef<HTMLParagraphElement>(null);
@@ -62,7 +62,16 @@ export default function PackagePage({ slug }: { slug: string }) {
               <ShootIcon className={s.shootIcon} />
               {pkg.shoot}
             </p>
-            <p className={s.audience}>{pkg.audience}</p>
+            {pkg.audience && <p className={s.audience}>{pkg.audience}</p>}
+            {pkg.highlight && (
+              <div className={s.highlight}>
+                <p className={s.highlightText}>{pkg.highlight.text}</p>
+                <a className={s.highlightLink} href={pkg.highlight.href}>
+                  {pkg.highlight.link}
+                  <Arrow className={s.arrow} />
+                </a>
+              </div>
+            )}
           </div>
           <div className={s.media}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,28 +89,17 @@ export default function PackagePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {base && (
-        <p className={s.band}>
-          <span className={s.swatch} data-tone={base.tone} aria-hidden="true" />
-          <span className={s.bandText}>{packagePage.includes(base.name)}</span>
-          <a className={s.bandLink} href={base.href}>
-            {packagePage.includesLink(base.name)}
-            <Arrow className={s.arrow} />
-          </a>
-        </p>
-      )}
-
       <div className={s.paper}>
         <section ref={servicesRef} className={s.services} aria-labelledby="paket-hizmetler">
           <h2 id="paket-hizmetler" className={s.h2}>
-            {base ? packagePage.servicesTitleExtra : packagePage.servicesTitle}
+            {packagePage.servicesTitle}
           </h2>
           <div className={s.groups}>
             {groups.map((g) => (
               <section key={g.id} className={s.group} aria-labelledby={`grup-${g.id}`}>
                 <h3 id={`grup-${g.id}`} className={s.groupTitle}>{g.title}</h3>
                 <ul className={s.groupItems} data-reveal="wait">
-                  {pkg.services[g.id].map((it) => (
+                  {full[g.id].map((it) => (
                     <li key={it}><Words text={it} /></li>
                   ))}
                 </ul>
@@ -211,7 +209,7 @@ export default function PackagePage({ slug }: { slug: string }) {
 
 /** Karşılaştırma hücresi: grubun maddeleri ya da boşsa kısa not */
 function Cell({ pkg, group }: { pkg: Package; group: GroupId }) {
-  const items = pkg.services[group];
+  const items = fullServices(pkg)[group];
   if (!items.length) return <p className={s.note}>{pkg.empty[group] ?? ""}</p>;
   return (
     <ul className={s.cellList}>

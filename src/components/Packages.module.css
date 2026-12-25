@@ -260,6 +260,17 @@
   text-wrap: pretty;
 }
 
+/* Premium çekim cümlesi (K-40): kimler için satırının yerinde, kartın tonundan açık tülle vurgulu */
+.highlight {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  font: 600 14px/1.4 var(--body);
+  text-wrap: pretty;
+}
+
 .items {
   list-style: none;
   margin-top: clamp(10px, 1.6svh, 16px);
@@ -361,7 +372,7 @@
   .items li { padding: 4px 0 4px 18px; font-size: 13.5px; }
   .items li::before { top: calc(4px + 0.7em - 1px); }
   .shoot { margin-top: 8px; }
-  .audience { margin-top: 8px; }
+  .audience, .highlight { margin-top: 8px; }
   .media { min-height: 60px; margin-top: 10px; }
   .details { margin-top: 10px; }
 }
@@ -383,7 +394,7 @@
   .title { font-size: clamp(2.6rem, min(4.8vw, 6.6svh), 4.5rem); }
   .intro { margin-top: 8px; }
   .card { padding: 22px 24px 20px; }
-  .shoot, .audience { margin-top: 8px; }
+  .shoot, .audience, .highlight { margin-top: 8px; }
   .items { margin-top: 10px; }
   .items li { padding: 4px 0 4px 18px; }
   .items li::before { top: calc(4px + 0.7em - 1px); }

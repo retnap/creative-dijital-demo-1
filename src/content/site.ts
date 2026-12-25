@@ -248,7 +248,10 @@ export type Package = {
   slogan: string;
   /** Çekim rozeti: anasayfa kartında ve detay sayfasında */
   shoot: string;
-  audience: string;
+  /** Kimler için cümlesi; Premium'da yok, yerine highlight (K-40) */
+  audience?: string;
+  /** Vurgulu blok (Premium çekim günü, K-40): detay sayfasında büyük, Stüdyo sayfasına bağlantılı; kartta kısa hali */
+  highlight?: { text: string; link: string; href: string };
   card: string[];
   /** Bu paketin üstüne kurulduğu paketin slug'ı */
   includes?: string;
@@ -262,7 +265,8 @@ export type Package = {
 
 // Sıra: açılışta ilki ortada, ikincisi sağda, üçüncüsü solda.
 // services: ajansın verdiği hizmet listesi, kelimesi değiştirilmeden; gruplama kullanıcı onaylı (K-30).
-// Premium ve Dijital 360° yalnızca bir önceki pakete eklenenleri listeler (includes).
+// Premium ve Dijital 360° burada yalnızca bir önceki pakete eklenenleri tutar (includes); sayfada ve
+// karşılaştırmada her paketin tam içeriği gösterilir (fullServices, K-40).
 // card: anasayfa kartında görünen 5 madde (services içinden, kullanıcı seçti).
 // empty: bir grupta madde yoksa karşılaştırma tablosunda yazan kısa not.
 const packages: Package[] = [
@@ -270,7 +274,7 @@ const packages: Package[] = [
     num: "01",
     name: "Starter",
     slug: "starter",
-    slogan: "Dijital kimliğini güçlendir.",
+    slogan: "Profesyonel dijital başlangıç.",
     shoot: "Çekimsiz",
     audience: "Sosyal medyasını profesyonelce yönetmek isteyen, çekim ihtiyacı olmayan markalar için.",
     card: [
@@ -316,9 +320,13 @@ const packages: Package[] = [
     num: "02",
     name: "Premium",
     slug: "premium",
-    slogan: "Markanın hikayesini özgün içeriklerle anlat.",
-    shoot: "Ayda 1 tam gün stüdyo ya da yerinde çekim",
-    audience: "Kendi fotoğraf ve video içerikleriyle öne çıkmak isteyen markalar için.",
+    slogan: "Markanıza özel kreatif üretim.",
+    shoot: "Ayda 1 gün profesyonel çekim",
+    highlight: {
+      text: "Ayda 1 gün, farklı konseptlerle hazırlanmış stüdyomuzda ya da kendi mekânınızda profesyonel çekim imkânı.",
+      link: "Stüdyomuzu görün",
+      href: "/studyo/",
+    },
     card: [
       "Profesyonel fotoğraf ve video prodüksiyonu",
       "Stüdyo ve lokasyon çekimleri",
@@ -353,14 +361,14 @@ const packages: Package[] = [
     meta: {
       title: "Premium Paketi — Creative Dijital Ajans",
       description:
-        "Premium: Starter'a ek olarak ayda 1 tam gün stüdyo ya da yerinde çekim, fotoğraf ve video prodüksiyonu, motion grafik ve Google Ads yönetimi.",
+        "Premium: Starter'ın bütün hizmetlerine ek olarak ayda 1 gün stüdyoda ya da kendi mekânınızda profesyonel çekim, fotoğraf ve video prodüksiyonu, motion grafik ve Google Ads yönetimi.",
     },
   },
   {
     num: "03",
     name: "Dijital 360°",
     slug: "dijital-360",
-    slogan: "Markanın tüm dijital süreçleri tek çatı altında.",
+    slogan: "Bütünsel marka ve büyüme yönetimi.",
     shoot: "Kapsamlı prodüksiyon",
     audience: "Bütün dijital süreçlerini tek ekibe devretmek isteyen kurumsal markalar için.",
     card: [
@@ -393,7 +401,7 @@ const packages: Package[] = [
       ],
       raporlama: ["Marka ve iletişim danışmanlığı", "Kapsamlı veri analizi ve raporlama"],
     },
-    empty: { icerik: "Premium'un bütün içerik ve tasarım hizmetleri dahil" },
+    empty: {},
     tone: "orange",
     href: "/paketler/dijital-360/",
     image: { src: "/media/kamera-v2/birlesik-800.webp", small: "/media/kamera-v2/birlesik-480.webp", alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
@@ -404,6 +412,20 @@ const packages: Package[] = [
     },
   },
 ];
+
+/**
+ * Paketin tam içeriği (K-40): üstüne kurulduğu paketlerin maddeleri önce, sonra kendi maddeleri; grup
+ * sırası aynı, aynı madde iki kez yazılmaz. Paket sayfası ve karşılaştırma tablosu bunu kullanır.
+ */
+export function fullServices(pkg: Package): Record<GroupId, string[]> {
+  const chain: Package[] = [];
+  for (let p: Package | undefined = pkg; p; p = packages.find((x) => x.slug === p!.includes)) chain.unshift(p);
+  const out = {} as Record<GroupId, string[]>;
+  for (const g of Object.keys(pkg.services) as GroupId[]) {
+    out[g] = [...new Set(chain.flatMap((p) => p.services[g]))];
+  }
+  return out;
+}
 
 // "Hizmet Paketleri" bölümü (eski adı Ürünlerimiz, K-38; id ve /paketler/ adresleri değişmedi) (Packages.tsx, K-16, K-17; paketler K-30). Fiyat ve uydurma rakam yok.
 // Başlık seçenekleri (kesin seçim kullanıcıda): "Nereden başlayacağınızı seçin." ·
@@ -446,14 +468,11 @@ export const products = {
 
 // Paket detay sayfaları (/paketler/[slug]/, K-30). Hizmet listesi ve gruplar products'ta.
 export const packagePage = {
-  // Premium ve Dijital 360° açılışının altındaki band: önceki paketin adı ve sayfasına bağlantı
-  includes: (name: string) => `${name} paketinin tüm hizmetlerine ek olarak`,
-  includesLink: (name: string) => `${name} paketini görün`,
+  // "… ek olarak" bandı kaldırıldı; her paket bütün maddeleriyle listelenir (K-40)
   servicesTitle: "Bu pakette neler var?",
-  servicesTitleExtra: "Bu pakette eklenenler",
   compare: {
     title: "Üç paket yan yana.",
-    text: "Her paket bir öncekinin bütün hizmetlerini içerir; tabloda her paketin eklediği hizmetler var.",
+    text: "Her paket bir öncekinin bütün hizmetlerini içerir; tabloda her paketin bütün hizmetleri tek tek yazıyor.",
     groupHead: "Hizmet grubu",
     current: "Bu sayfa",
   },

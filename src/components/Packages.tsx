@@ -17,7 +17,7 @@ import s from "./Packages.module.css";
  * arkasından dolaşır (data-wrap → keyframe). Yandaki karta tıklama, ← → tuşları (bölüm ekrandayken)
  * ve mobilde parmakla kaydırma kartı değiştirir.
  * Yandaki kartlar inert: içerikleri ekran okuyucuya ve sekmeye kapalı, öne getirme düğmesi açık.
- * Kartta numara, ad, slogan, çekim rozeti (K-30), kimler için, öne çıkan 5 madde, kamera karesi.
+ * Kartta numara, ad, slogan, çekim rozeti (K-30), kimler için (Premium'da vurgulu çekim cümlesi, K-40), öne çıkan 5 madde, kamera karesi.
  * "Detayları gör": paket sayfasına gider (K-30); products.detailsLive false olursa hiçbir yere gitmeyen düğme.
  * Yorumlar gelirken çerçeve yapışık kalır ve geri çekilir (K-18, lib/cover.ts).
  */
@@ -168,7 +168,9 @@ export default function Packages() {
                         <ShootIcon className={s.shootIcon} />
                         {p.shoot}
                       </p>
-                      <p className={s.audience}>{p.audience}</p>
+                      {p.audience && <p className={s.audience}>{p.audience}</p>}
+                      {/* Premium (K-40): kimler için cümlesinin yerinde vurgulu çekim cümlesi; bağlantı detay sayfasında */}
+                      {p.highlight && <p className={s.highlight}>{p.highlight.text}</p>}
                       <ul className={s.items}>
                         {p.card.map((it) => (
                           <li key={it}>{it}</li>
