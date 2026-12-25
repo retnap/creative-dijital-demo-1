@@ -148,7 +148,7 @@ export default function References() {
       data-mode={still ? "grid" : "marquee"}
       aria-labelledby="referanslar-title"
     >
-      <div ref={cardRef} className={s.card}>
+      <div ref={cardRef} className={s.card} data-nav-tone="light">
         <h2 id="referanslar-title" className={s.title}>{references.title}</h2>
         <div className={s.row}>
           <div ref={namesRef} className={s.track}>

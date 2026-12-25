@@ -49,7 +49,7 @@ export default function PackagePage({ slug }: { slug: string }) {
       </noscript>
 
       <section className={s.hero} aria-labelledby="paket-baslik">
-        <div className={s.panel} data-tone={pkg.tone}>
+        <div className={s.panel} data-tone={pkg.tone} data-nav-tone={pkg.tone === "white" ? "light" : "dark"}>
           <div className={s.heroText}>
             <p className={s.num}>{pkg.num}</p>
             <h1 id="paket-baslik" ref={titleRef} className={s.title} data-reveal="wait">

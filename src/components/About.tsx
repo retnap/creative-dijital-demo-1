@@ -145,7 +145,7 @@ export default function About() {
 
   return (
     <section ref={sectionRef} id={about.id} className={s.section} aria-labelledby="hakkimizda-title">
-      <div ref={cardRef} className={s.card}>
+      <div ref={cardRef} className={s.card} data-nav-tone="light">
         <picture className={s.bg} aria-hidden="true">
           <source media={MOBILE} srcSet={near ? bg.mobile.src : undefined} width={bg.mobile.width} height={bg.mobile.height} />
           {/* eslint-disable-next-line @next/next/no-img-element */}

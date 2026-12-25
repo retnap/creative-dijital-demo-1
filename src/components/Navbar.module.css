@@ -43,52 +43,46 @@
 }
 
 /*
- * Sol üst marka satırı (K-37): turuncu göz + ajans adı, açılış sahnesinde. Geniş ekranda (≥ 1300 px)
- * kapsülün solunda, kapsülle aynı hizada; kapsül beyaza dönünce söner. Daha dar ekranda kapsülün
- * yanına sığmaz: kapsülün altında ortalı küçük bir satır, yalnızca sayfanın ilk anında (Navbar.tsx).
- * Kapsüldeki göz bağlantısıyla aynı işi yaptığı için ekran okuyucuya ve sekmeye kapalı.
+ * Sol üst logo (K-44): turuncu göz + ajans adı. Sabit menünün içinde (aynı katman, bölüm geçişlerinin
+ * üstünde), kapsülle aynı yükseklikte ve dikey ortası kapsülünkiyle aynı; soldan sayfa kenar boşluğu kadar içeride.
+ * Rengi altındaki zemine göre (Navbar.tsx, data-tone): koyu zeminde baskı beyazı, açıkta mürekkep;
+ * göz her zaman turuncu, iç dairesi zeminin tersi. Renk, kapsülün şeffaf ↔ beyaz geçişiyle aynı süre.
+ * Yalnızca kapsülün solunda rahat boşluk kalan genişlikte (≥ 1340 px: boşluk 47 px; 1280 px'te yalnızca 19 px).
  */
-.brand {
+.nav {
+  --logo-fg: var(--print);
+  --logo-inner: var(--film);
+}
+
+.nav[data-tone="light"],
+:global(body:has([data-page="light"])) .nav:not([data-tone]) {
+  --logo-fg: var(--ink);
+  --logo-inner: #fff;
+}
+
+.logo {
   position: absolute;
   top: 0;
   left: var(--pad);
-  display: flex;
+  display: none;
   align-items: center;
   gap: 10px;
   height: 60px;
-  color: var(--print);
+  color: var(--logo-fg);
   font: 600 16px/1 var(--body);
   letter-spacing: -0.005em;
   white-space: nowrap;
   pointer-events: auto;
-  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), visibility 0s;
+  transition: color var(--t);
 }
 
-.brandEye { width: 38px; height: auto; color: var(--orange); }
+.logo:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 6px; }
 
-.nav:not([data-brand="true"]) .brand {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, -8px, 0);
-  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0.4s;
-}
+.logoEye { flex: none; width: 38px; height: auto; color: var(--orange); }
+.logoInner { fill: var(--logo-inner); transition: fill var(--t); }
 
-@media (max-width: 1299px) {
-  .brand {
-    top: 68px;
-    left: 50%;
-    height: 28px;
-    gap: 8px;
-    font-size: 13px;
-    translate: -50% 0;
-  }
-  .brandEye { width: 26px; }
-}
-
-@media (max-width: 640px) {
-  .brand { top: 64px; }
-  .nav[data-open="true"] .brand { opacity: 0; visibility: hidden; }
+@media (min-width: 1340px) {
+  .logo { display: flex; }
 }
 
 .capsule {

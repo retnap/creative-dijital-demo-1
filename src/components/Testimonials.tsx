@@ -86,7 +86,7 @@ export default function Testimonials() {
       data-mode={grid ? "grid" : "scene"}
       aria-labelledby="yorumlar-title"
     >
-      <div ref={cardRef} className={s.card}>
+      <div ref={cardRef} className={s.card} data-nav-tone="dark">
         <canvas ref={canvasRef} className={s.canvas} aria-hidden="true" />
         <div ref={headRef} className={s.head}>
           <h2 id="yorumlar-title" className={s.title}>{reviews.title}</h2>

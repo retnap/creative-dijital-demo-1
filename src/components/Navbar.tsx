@@ -22,10 +22,10 @@ import s from "./Navbar.module.css";
  */
 
 const DESKTOP = "(min-width: 641px)";
-/** Marka satırı kapsülün solunda yer bulur (Navbar.module.css'teki sorguyla aynı) */
-const BRAND_BESIDE = "(min-width: 1300px)";
-/** Dar ekranda marka satırı ekran yüksekliğinin bu kadarı kaydırılınca kaybolur */
-const BRAND_TOP = 0.08;
+/** Sol üst logo kapsülle arasında rahat boşluk kalan genişlikte görünür (Navbar.module.css'teki sorguyla aynı) */
+const LOGO_WIDE = "(min-width: 1340px)";
+/** Logonun zemini bu noktada okunur: yazının başı (göz 38 px + 10 px aralık + biraz) */
+const LOGO_PROBE_X = 56;
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const getLenis = () => (window as unknown as { __lenis?: Lenis }).__lenis;
@@ -44,37 +44,54 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export default function Navbar({ base = "", solid: alwaysSolid = false }: { base?: string; solid?: boolean }) {
   const headerRef = useRef<HTMLElement>(null);
   const capsuleRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   // Esc ya da düğmeyle kapanınca odak düğmeye döner; bağlantıyla kapanınca dönmez (sayfa kayıyor)
   const returnFocus = useRef(true);
 
-  // Şeffaf ↔ beyaz: tek ticker döngüsünden, yalnızca durum değişince DOM'a yazar.
-  // Sol üst marka satırı (K-37): geniş ekranda kapsül beyaza dönene kadar görünür; kapsülün yanına
-  // sığmayan ekranlarda kapsülün altında küçük bir satır, yalnızca sayfanın ilk anında.
+  const path = usePathname().replace(/\/?$/, "/");
+
+  // Tek ticker döngüsünden, yalnızca durum değişince DOM'a yazar:
+  // 1) Kapsül şeffaf ↔ beyaz (yalnızca açılış sahnesi olan sayfada).
+  // 2) Sol üst logonun rengi (K-44): kapsülün alt kenarı hizasında logonun altındaki zemin. Zeminler
+  //    [data-nav-tone="dark|light"] ile işaretli; üst üste binenlerden DOM'da sonra geleni (örten bölüm) geçerli.
+  //    İşaretli zemin yoksa sayfanın zemini: açık sayfa (data-page="light") açık, öbürleri koyu.
+  //    Anasayfada Hizmetler kartı hem kapsülün izlediği kenar hem açık zemin: ikisi aynı anda döner.
   useEffect(() => {
     const header = headerRef.current;
     const capsule = capsuleRef.current;
-    const section = document.getElementById(nav.solidFrom);
-    const target = section?.querySelector<HTMLElement>("[data-nav-edge]") ?? section;
-    if (!header || !capsule || !target || alwaysSolid) return;
-    const wide = window.matchMedia(BRAND_BESIDE);
+    const logo = logoRef.current;
+    if (!header || !capsule || !logo) return;
+    const section = alwaysSolid ? null : document.getElementById(nav.solidFrom);
+    const edge = section?.querySelector<HTMLElement>("[data-nav-edge]") ?? section;
+    const surfaces = [...document.querySelectorAll<HTMLElement>("[data-nav-tone]")];
+    const pageTone = document.querySelector('[data-page="light"]') ? "light" : "dark";
+    const wide = window.matchMedia(LOGO_WIDE);
     let solid: boolean | null = null;
-    let brand: boolean | null = null;
+    let tone: string | null = null;
     return subscribe(() => {
       const line = capsule.getBoundingClientRect().bottom;
-      const next = target.getBoundingClientRect().top <= line;
-      const nextBrand = !next && (wide.matches || window.scrollY < window.innerHeight * BRAND_TOP);
-      if (nextBrand !== brand) {
-        brand = nextBrand;
-        header.dataset.brand = String(nextBrand);
+      if (edge) {
+        const next = edge.getBoundingClientRect().top <= line;
+        if (next !== solid) {
+          solid = next;
+          header.dataset.solid = String(next);
+        }
       }
-      if (next === solid) return;
-      solid = next;
-      header.dataset.solid = String(next);
+      if (!wide.matches) return;
+      const x = logo.offsetLeft + LOGO_PROBE_X;
+      let next = pageTone;
+      for (const el of surfaces) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line && r.left <= x && r.right > x) next = el.dataset.navTone ?? next;
+      }
+      if (next === tone) return;
+      tone = next;
+      header.dataset.tone = next;
     });
-  }, [alwaysSolid]);
+  }, [alwaysSolid, path]);
 
   // Açık menü: sayfa kilidi, odak tuzağı, Esc, masaüstüne geçince kapanma
   useEffect(() => {
@@ -139,7 +156,6 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
     history.replaceState(null, "", href);
   };
 
-  const path = usePathname().replace(/\/?$/, "/");
   const current = (href: string) => (href === path ? ("page" as const) : undefined);
   const to = (href: string) => (href.startsWith("#") ? base + href : href);
 
@@ -149,15 +165,12 @@ export default function Navbar({ base = "", solid: alwaysSolid = false }: { base
       className={s.nav}
       data-solid={alwaysSolid ? "true" : "false"}
       data-open={open}
-      data-brand={alwaysSolid ? undefined : "true"}
     >
-      {/* Sol üst marka satırı (K-37): yalnızca açılış sahnesi olan sayfada */}
-      {!alwaysSolid && (
-        <a href={nav.homeHref} className={s.brand} tabIndex={-1} aria-hidden="true">
-          <Eye className={s.brandEye} innerClass={s.eyeInner} />
-          <span>{brand.name}</span>
-        </a>
-      )}
+      {/* Sol üst logo (K-44): her sayfada, sabit; geniş masaüstünde görünür */}
+      <a ref={logoRef} href={base || nav.homeHref} className={s.logo} aria-label={brand.homeAria}>
+        <Eye className={s.logoEye} innerClass={s.logoInner} />
+        <span>{brand.name}</span>
+      </a>
       <nav ref={capsuleRef} className={s.capsule} aria-label={nav.aria}>
         <a href={base || nav.homeHref} className={s.home} aria-label={brand.name}
           onClick={open ? (e) => onPanelLink(e, base || nav.homeHref) : undefined}

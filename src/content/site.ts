@@ -93,6 +93,8 @@ export const quote = {
 export const brand = {
   wordmark: "creative",
   name: "Creative Dijital Ajans",
+  // Sol üst logo bağlantısı (Navbar.tsx, K-44)
+  homeAria: "Creative Dijital Ajans — anasayfa",
   // Menü, Hakkımızda ve footer butonları: "Teklif al", WhatsApp'ı teklif mesajıyla açar (K-38)
   cta: quote.label,
   ctaAria: quote.aria,

@@ -116,7 +116,7 @@ export default function Packages() {
 
   return (
     <section ref={sectionRef} id={products.id} className={s.section} aria-labelledby="urunler-title">
-      <div ref={frameRef} className={s.frame}>
+      <div ref={frameRef} className={s.frame} data-nav-tone="dark">
         <div className={s.bg} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

@@ -44,7 +44,7 @@ const SOCIAL = [
 export default function Footer({ base = "" }: { base?: string }) {
   const home = !base;
   return (
-    <footer className={s.footer}>
+    <footer className={s.footer} data-nav-tone="dark">
       <div className={s.cta}>
         <svg className={s.lines} viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {/* Göz simgesinin dış hattı, büyütülmüş ve iç içe: kartın kenarlarından taşan kıvrımlar */}
@@ -72,7 +72,7 @@ export default function Footer({ base = "" }: { base?: string }) {
         </a>
       </div>
 
-      <div className={s.panel} aria-hidden="true" />
+      <div className={s.panel} aria-hidden="true" data-nav-tone="light" />
 
       <div className={s.inner}>
         <div className={s.brand}>

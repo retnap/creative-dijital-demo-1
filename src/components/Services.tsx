@@ -144,7 +144,7 @@ export default function Services() {
 
   return (
     <section ref={sectionRef} id={services.id} className={s.section} aria-labelledby="hizmetler-title">
-      <div ref={cardRef} className={s.card} data-nav-edge="">
+      <div ref={cardRef} className={s.card} data-nav-edge="" data-nav-tone="light">
         <div className={s.bg} aria-hidden="true">
           {/* Dikey ekranda görsel yüksekliğe göre kaplar: genişliği ≈ 1,5 × yükseklik */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
