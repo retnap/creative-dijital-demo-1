@@ -3,7 +3,7 @@
 ## Mevcut
 
 - `<html lang="tr">`, `metadataBase: https://creativedijital.istanbul`
-- Başlık: "Creative Dijital İstanbul — Kreatif Dijital Ajans"
+- Başlık: "Creative Dijital Ajans | İstanbul ve Aydın'da 360° dijital ajans" (K-36; konum SEO için başlıkta kalır)
 - Açıklama: hizmetler + İstanbul ve Aydın
 - Open Graph: başlık, açıklama, `tr_TR`, `website`
 - `robots.txt` (her şeye izin, sitemap adresi), `sitemap.xml` (anasayfa, `/hakkimizda/` ve üç paket sayfası, K-24, K-30)

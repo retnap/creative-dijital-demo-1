@@ -5,11 +5,12 @@ export const contact = {
   email: "info@creativedijital.istanbul",
   phoneDisplay: "0530 047 68 95",
   phoneIntl: "905300476895",
-  address: "Sosko İş Hanı, İstanbul",
+  address: "Nişantaşı, İstanbul",
   cities: "İstanbul · Aydın",
-  // Açık adresler (footer). Aydın'ın açık adresi henüz yok: line boş kalır, yalnızca şehir yazılır (docs/04_Icerik.md).
+  // Açık adresler (footer). İstanbul'un tam adresi teyit edilecek, şimdilik semt (K-36). Aydın'ın açık adresi henüz yok:
+  // line boş kalır, yalnızca şehir yazılır (docs/04_Icerik.md).
   offices: [
-    { city: "İstanbul", line: "Sosko İş Hanı" },
+    { city: "İstanbul", line: "Nişantaşı" },
     { city: "Aydın", line: "" },
   ],
   // Sosyal medya: gerçek adres yokken "#" kalır ve footer'da ikon gösterilmez (K-22)
@@ -68,11 +69,19 @@ export const camera = {
 /** Dizideki n. karenin adresi (1'den başlar): 001.webp … */
 export const frameSrc = (set: { dir: string }, n: number) => `${set.dir}${String(n).padStart(3, "0")}.webp`;
 
+// Anasayfa başlığı ve açıklaması (layout.tsx). Ziyaretçiye görünen ad "Creative Dijital Ajans" (K-36);
+// konum SEO için başlıkta ve açıklamada kalır. Alan adı ve kanonik adresler değişmedi.
+export const site = {
+  title: "Creative Dijital Ajans | İstanbul ve Aydın'da 360° dijital ajans",
+  description:
+    "Creative Dijital Ajans: İstanbul ve Aydın'da 360° dijital ajans. Kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon.",
+};
+
 export const brand = {
   wordmark: "creative",
-  name: "Creative Dijital İstanbul",
+  name: "Creative Dijital Ajans",
   cta: "WhatsApp'tan yaz",
-  ctaAria: "WhatsApp'tan yaz: Creative Dijital İstanbul",
+  ctaAria: "WhatsApp'tan yaz: Creative Dijital Ajans",
   ctaMessage: "Merhaba, sitenizden yazıyorum.",
 };
 
@@ -163,11 +172,11 @@ export const about = {
   id: "hakkimizda",
   title: "Peki biz kimiz?",
   paragraphs: [
-    "Creative Dijital, İstanbul ve Aydın'da ekipleri olan bir kreatif dijital ajans. Her markanın kendine ait bir hikayesi olduğuna inanıyoruz; bizim işimiz o hikayeyi doğru strateji ve doğru görüntüyle anlatmak.",
+    "Creative Dijital Ajans olarak İstanbul ve Aydın'da ekiplerimizle çalışıyoruz. Her markanın kendine ait bir hikayesi olduğuna inanıyoruz; bizim işimiz o hikayeyi doğru strateji ve doğru görüntüyle anlatmak.",
     "Kurumsal kimliğinden sosyal medyana, reklamlarından sitene ve çekimine kadar yanındayız. Başarıyı yalnızca rakamlarla değil, bıraktığımız etki ve kurduğumuz uzun soluklu ilişkilerle ölçüyoruz.",
   ],
   cta: "WhatsApp'tan tanışalım",
-  ctaAria: "WhatsApp'tan tanışalım: Creative Dijital İstanbul",
+  ctaAria: "WhatsApp'tan tanışalım: Creative Dijital Ajans",
   // Arka plan: Hizmetler'deki sisli manzaranın (Pexels 29256713) alt, çimenli kısmı; hafif bulanık.
   // Masaüstünde geniş kırpım, dar ekranda ağacın çevresi.
   background: {
@@ -277,7 +286,7 @@ const packages: Package[] = [
     href: "/paketler/starter/",
     image: { src: "/media/kamera-v2/parcali-800.webp", small: "/media/kamera-v2/parcali-480.webp", alt: "Karanlık bir film setinde havada dağınık duran sinema kamerası parçaları: lens, gövde, monitör, batarya" },
     meta: {
-      title: "Starter Paketi — Creative Dijital İstanbul",
+      title: "Starter Paketi — Creative Dijital Ajans",
       description:
         "Starter: çekimsiz sosyal medya paketi. Marka ve rakip analizi, içerik takvimi, Post, Story ve Reels üretimi, Meta reklam yönetimi ve aylık raporlama.",
     },
@@ -321,7 +330,7 @@ const packages: Package[] = [
     href: "/paketler/premium/",
     image: { src: "/media/kamera-v2/yari-800.webp", small: "/media/kamera-v2/yari-480.webp", alt: "Karanlık bir film setinde parçaları birleşmeye başlamış bir sinema kamerası, monitör ve batarya henüz havada" },
     meta: {
-      title: "Premium Paketi — Creative Dijital İstanbul",
+      title: "Premium Paketi — Creative Dijital Ajans",
       description:
         "Premium: Starter'a ek olarak ayda 1 tam gün stüdyo ya da yerinde çekim, fotoğraf ve video prodüksiyonu, motion grafik ve Google Ads yönetimi.",
     },
@@ -368,7 +377,7 @@ const packages: Package[] = [
     href: "/paketler/dijital-360/",
     image: { src: "/media/kamera-v2/birlesik-800.webp", small: "/media/kamera-v2/birlesik-480.webp", alt: "Karanlık bir film setinde, lensi, kafesi, monitörü ve bataryası takılı, tamamen birleşmiş bir sinema kamerası" },
     meta: {
-      title: "Dijital 360° Paketi — Creative Dijital İstanbul",
+      title: "Dijital 360° Paketi — Creative Dijital Ajans",
       description:
         "Dijital 360°: Premium'a ek olarak yıllık strateji, tanıtım ve reklam filmleri, YouTube ve LinkedIn, SEO, web sitesi yönetimi ve performans pazarlaması.",
     },
@@ -501,9 +510,9 @@ export const references = {
 export const aboutPage = {
   path: "/hakkimizda/",
   meta: {
-    title: "Hakkımızda — Creative Dijital İstanbul",
+    title: "Hakkımızda — Creative Dijital Ajans",
     description:
-      "Creative Dijital İstanbul'u tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
+      "Creative Dijital Ajans'ı tanı: İstanbul ve Aydın merkezli kreatif dijital ajans. Yaklaşımımız, misyonumuz, vizyonumuz, değerlerimiz ve nasıl çalıştığımız.",
   },
   homeLink: "Hikayemizi oku",
   // Sayfanın arkasında sabit katman: altın çayır, gün batımı (K-26, K-27). Pexels 35962839, Stephen
@@ -541,7 +550,7 @@ export const aboutPage = {
   who: {
     title: "Biz kimiz?",
     paragraphs: [
-      "Creative Dijital İstanbul, İstanbul ve Aydın merkezli bir kreatif dijital ajans. Sosyal medya yönetimi, kreatif içerik üretimi, dijital reklam kampanyaları, web tasarım ve SEO ile markalara uçtan uca dijital çözümler sunuyoruz.",
+      "Creative Dijital Ajans olarak İstanbul ve Aydın merkezli çalışıyoruz. Sosyal medya yönetimi, kreatif içerik üretimi, dijital reklam kampanyaları, web tasarım ve SEO ile markalara uçtan uca dijital çözümler sunuyoruz.",
       "İçerik üretiminden reklam optimizasyonuna, marka imajını oluşturmaktan müşteri memnuniyetine kadar sürecin her aşamasında yanındayız.",
     ],
   },
@@ -573,7 +582,7 @@ export const footer = {
     title: ["Anlat bakalım,", "nereden başlıyoruz?"],
     text: "WhatsApp'tan yaz, hızlıca dönelim.",
     button: "WhatsApp'tan yaz",
-    buttonAria: "WhatsApp'tan yaz: Creative Dijital İstanbul",
+    buttonAria: "WhatsApp'tan yaz: Creative Dijital Ajans",
   },
   // PRODUCT.md'deki tanımdan ve onaylı "her şey tek ekipte" farkından
   intro: "İstanbul ve Aydın merkezli kreatif dijital ajans. Kimlik, sosyal medya, reklam, web ve çekim tek ekipte.",
@@ -584,6 +593,6 @@ export const footer = {
     products: "Ürünlerimiz",
     contact: "İletişim",
   },
-  copyright: "© 2026 Creative Dijital İstanbul",
+  copyright: "© 2026 Creative Dijital Ajans",
 };
 

@@ -10,7 +10,7 @@ Ajansın kendi sitesi olduğu için yazım hatası kabul edilmez. Her metni yay�
 ## Önce
 
 - Bütün metinler tek dosyada durur: `src/content/site.ts`. Metni bileşenin içine yazma, oraya ekle.
-- Ajans adının sitedeki yazımı: **Creative Dijital İstanbul** (kısa hali: Creative Dijital). Logoda küçük harfle "creative." yazılır, metinlerde yazılmaz.
+- Ajans adının sitedeki yazımı: **Creative Dijital Ajans** (K-36; kısa hali: Creative Dijital). Logoda küçük harfle "creative." yazılır, metinlerde yazılmaz.
 - Müşteri yorumları eski siteden alınmıştır. Anlamı değiştirme, yalnızca kısaltma ve bariz yazım düzeltmesi yapılabilir (bkz. `docs/04_Icerik.md`).
 
 ## Kontrol listesi

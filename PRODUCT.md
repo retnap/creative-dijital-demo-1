@@ -49,7 +49,7 @@ Kullanıcının onayladığı dört fark:
 
 ## Brand Commitments
 
-- Ad: **Creative Dijital İstanbul** (kısa: Creative Dijital). Logoda küçük harfle "creative." yazılır; logo göz simgesi `src/components/Logo.tsx`.
+- Ad: **Creative Dijital Ajans** (K-36; önceki ad Creative Dijital İstanbul; kısa: Creative Dijital). Logoda küçük harfle "creative." yazılır; logo göz simgesi `src/components/Logo.tsx`.
 - Marka turuncusu `#ee7432` sabit (logodaki ton `#f5965a`) (K-03).
 - Ses: ziyaretçiye "sen" diye hitap; samimi, kendinden emin. İçi boş slogan yok ("dijital dünyada fark yaratın", "360° çözümler" gibi).
 - İlk denemenin (`~/creative-dijital-site/creative-dijital-site`) bölüm tasarımları anti-referanstır; taşınmaz (K-01). Başka sitelerin kodu, görseli, metni kopyalanmaz.
@@ -58,7 +58,7 @@ Kullanıcının onayladığı dört fark:
 
 - **Müşteri yorumları:** eski siteden 7 gerçek yorum (Citroën, Beyhan Özçelik Diş Klinikleri, Gast.co, Doğa Koleji, Yeşilçam / The Temple of Coffee, bir diş hekimi, turizm) → `src/content/site.ts` `testimonials`. Anlamı değiştirilmez.
 - **Kurucu:** Derin Yarımca, Kurucu. Kurucu bölümü Hakkımızda sayfasından kaldırıldı (K-27); sitede kurucu fotoğrafı ya da biyografisi yer almayacak.
-- **İletişim:** telefon, e-posta, adres (Sosko İş Hanı, İstanbul), şehirler → `contact`. Instagram ve LinkedIn adresleri henüz yok (`#`).
+- **İletişim:** telefon, e-posta, adres (Nişantaşı, İstanbul; tam adres teyit edilecek), şehirler → `contact`. Instagram ve LinkedIn adresleri henüz yok (`#`).
 - **Kamera kareleri:** `public/media/kamera-v2/` (açılış görseli 1920 ve 960 px, kart görselleri; WebP), kare dizisi `public/media/kamera-dizi-v2/`, kaynak `kaynak/kamera-v2/`.
 - **İş örnekleri:** kısmen var; hangilerinin izinli ve yayın kalitesinde olduğu netleşmedi. Gelene kadar yer tutucu.
 - **Yok, uydurulmaz:** müşteri logoları (izinli), rakamlar/istatistikler, ödüller, kurucu biyografisi, ek yorumlar, sosyal medya hesapları. Eksikler `docs/04_Icerik.md` tablosuna yazılır.

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { brand, site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://creativedijital.istanbul"),
-  title: "Creative Dijital İstanbul — Kreatif Dijital Ajans",
-  description:
-    "Creative Dijital İstanbul: kurumsal kimlik, sosyal medya yönetimi, Meta ve Google reklamları, web tasarım ve SEO, e-ticaret, fotoğraf ve video prodüksiyon. İstanbul ve Aydın.",
-  openGraph: { title: "Creative Dijital İstanbul", locale: "tr_TR", type: "website" },
+  title: site.title,
+  description: site.description,
+  openGraph: { title: site.title, description: site.description, siteName: brand.name, locale: "tr_TR", type: "website" },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };

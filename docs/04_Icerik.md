@@ -34,6 +34,7 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | **Aymira Otel: hangi otel olduğu teyit edilecek.** İki aday var: Hotel Aymira Suit & Residence (aymirahotel.com) ve Aymira Hotel & Spa, Aydın (aymirahotel.com.tr). Şimdilik yalnızca adla "Aymira Otel" (K-29) | Ajans |
 | **Beyhan Özçelik: daha iyi logo dosyası gerekiyor.** Eldeki dosya düşük çözünürlüklü ve JPEG bozulmalı; şimdilik yalnızca üst sırada adıyla var, logosu alt sırada yok | Ajans |
 | OG görseli | Tasarım aşamasında (favicon yapıldı, K-22) |
+| **İstanbul ofisinin tam adresi teyit edilecek.** Footer'da şimdilik yalnızca "Nişantaşı, İstanbul" (K-36; önceki "Sosko İş Hanı" kaldırıldı) | Ajans |
 | Aydın ofisinin açık adresi (`contact.offices`, footer'da şimdilik yalnızca "Aydın") | Ajans |
 | Instagram ve LinkedIn adresleri (`contact.instagram`, `contact.linkedin` hâlâ `#`; footer'da ikon gösterilmiyor) | Ajans |
 
