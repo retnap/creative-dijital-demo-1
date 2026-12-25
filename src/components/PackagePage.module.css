@@ -173,7 +173,7 @@
 }
 
 .highlightText {
-  font-family: var(--display);
+  font-family: "Archivo Variable", "Archivo Fallback 80", Arial, sans-serif;
   font-weight: 600;
   font-stretch: 80%;
   font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem);

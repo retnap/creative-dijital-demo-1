@@ -20,6 +20,19 @@
   src: local("Arial"), local("Helvetica Neue"), local("Roboto");
   size-adjust: 81%;
 }
+/* Archivo 600 / %80 genişlik için dar yedek (Premium çekim bloğu, K-40): ölçümle %85,4 (Archivo / Arial
+   genişlik oranı); %81'lik genel yedekle satır kırılımı değişiyor, blok font gelince kayıyordu (CLS). */
+@font-face {
+  font-family: "Archivo Fallback 80";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 85.4%;
+}
+/* Manrope yüklenene kadar yedek: Arial Manrope'tan ~%3 dar; satırlar font gelince kaymasın (CLS) */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 103%;
+}
 @font-face {
   font-family: "Manrope Variable";
   font-style: normal;
@@ -46,7 +59,7 @@
   --offwhite: #f6f3ee;        /* kırık beyaz: Hakkımızda zemini (K-25) */
   --sage: #e9efe8;            /* açık adaçayı: Hakkımızda'da Misyon · Vizyon · Değerlerimiz zemini (K-25) */
   --display: "Archivo Variable", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
-  --body: "Manrope Variable", "Helvetica Neue", Arial, sans-serif;
+  --body: "Manrope Variable", "Manrope Fallback", "Helvetica Neue", Arial, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --pad: clamp(16px, 3.4vw, 48px);
   --frame: 12px;
