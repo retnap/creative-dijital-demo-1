@@ -107,13 +107,13 @@ export const nav = {
   homeHref: "#top",
   solidFrom: "hizmetler",
   // Sıra (K-38): Hizmetler · Hizmet Paketleri · Referanslar · Stüdyo · Hakkımızda · [Teklif al].
-  // Referanslar şimdilik anasayfadaki bölüme kayar; /referanslar/ sayfası açılınca oraya gidecek (K-43).
+  // Referanslar kendi sayfasına gider (K-45).
   // "İşler" portfolyo bölümü yapılınca geri gelecek (K-25): { label: "İşler", href: "#isler" },
   // "#" ile başlayanlar anasayfa bölümleri, başka sayfada "/" eklenir. Mobil tam ekran menü aynı listeyi kullanır.
   links: [
     { label: "Hizmetler", href: "#hizmetler" },
     { label: "Hizmet Paketleri", href: "#urunler" },
-    { label: "Referanslar", href: "#referanslar" },
+    { label: "Referanslar", href: "/referanslar/" },
     { label: "Stüdyo", href: "/studyo/" },
     { label: "Hakkımızda", href: "/hakkimizda/" },
   ],
@@ -517,39 +517,72 @@ export const testimonials = [
   { quote: "Creative ile uzun yıllardır çalışıyoruz. Her zaman proaktif yaklaşımlarıyla bizi memnun ettiler. Teşekkür ederiz.", name: "Onur Kulahcıoğlu", role: "Turizm" },
 ];
 
-// "Referanslarımız" bölümü (References.tsx, K-23, liste K-29). Yorumların altında, footer'dan önce.
-// Başlık kesinleşti (K-25): "Kadrajımızdan geçen markalar."
-// names: üst sıra (dev tipografi). logos: alt sıra; tek renkli 2x WebP, rengi CSS maskesiyle verilir.
-// width/height: 1x görünür boyut; logolar aynı alanı kaplayacak ve aynı ağırlıkta görünecek şekilde
-// dengelendi (kaynak/referanslar/balance.py). Kaynak: eski sitenin logoları (extract.py) ve markaların
-// resmî siteleri (extract_resmi.py, K-29).
-// Büyük markalar (Citroën, Toyota, Ford, Eurorepar, Bahçeşehir Koleji) yalnızca üst sırada; bayi/şube adı
-// ve logo izni teyit edilecek (docs/04_Icerik.md). Logosu olmayan ya da kalitesi yetmeyen markalar
-// (Beyhan Özçelik, İlter Antrepo, Aymira, Otokoç 2. El Aydın, Simge Doğru vb.) yalnızca üst sırada.
+// Referanslar (K-23, liste K-29, logolar ve sayfa K-45). Anasayfa bölümü (References.tsx) ve /referanslar/
+// sayfası (ReferencesPage.tsx) aynı listeden okur. Başlık kesinleşti (K-25): "Kadrajımızdan geçen markalar."
+// brands: 26 marka, sayfadaki sıra (adla duranlar aralara dağıtıldı). logo: public/media/referanslar/ içindeki
+//   {logo}.webp (tek renkli maske, rengi CSS verir) ve {logo}-renk.webp (logonun kendi renkleri, sayfada üzerine
+//   gelince). width/height: 1x görünür boyut; logolar aynı alanı kaplayacak ve aynı ağırlıkta görünecek şekilde
+//   dengelendi (kaynak/referanslar/balance.py, musteri.py). Logosu olanlar anasayfa şeridinde de kayar.
+// Logosuz, yalnızca adla: Citroën, Toyota, Ford, Bahçeşehir Koleji (bayi ilişkisi, logo kullanılmayacak),
+// Aymira Otel, Haga Burger (logo bekleniyor). docs/04_Icerik.md
+type Brand = { name: string; logo?: string; width?: number; height?: number };
+
+const brands: Brand[] = [
+  { name: "Citroën" },
+  { name: "Özsüt", logo: "ozsut", width: 140, height: 60 },
+  { name: "Ninova Premium", logo: "ninova", width: 98, height: 84 },
+  { name: "Doğa Koleji", logo: "doga-koleji", width: 61, height: 84 },
+  { name: "Toyota" },
+  { name: "Gast.co", logo: "gastco", width: 84, height: 84 },
+  { name: "Dekart Akademi", logo: "dekart", width: 100, height: 84 },
+  { name: "Nazik Home", logo: "nazik-home", width: 201, height: 42 },
+  { name: "Ford" },
+  { name: "Miniopolis", logo: "miniopolis", width: 160, height: 53 },
+  { name: "Aymira Otel" },
+  { name: "Tacev Teknoloji", logo: "tacev", width: 84, height: 84 },
+  { name: "Bahçeşehir Koleji" },
+  { name: "Nefit", logo: "nefit", width: 135, height: 62 },
+  { name: "Emlak Noktası", logo: "emlak-noktasi", width: 74, height: 84 },
+  { name: "Dolcevita", logo: "dolcevita", width: 265, height: 34 },
+  { name: "Eurorepar", logo: "eurorepar", width: 180, height: 47 },
+  { name: "İlter Antrepo", logo: "ilter-antrepo", width: 172, height: 49 },
+  { name: "Haga Burger" },
+  { name: "Beyhan Özçelik", logo: "beyhan-ozcelik", width: 163, height: 51 },
+  { name: "Otokoç 2. El", logo: "otokoc-2el", width: 84, height: 84 },
+  { name: "Marblebeyond", logo: "marblebeyond", width: 231, height: 36 },
+  { name: "Simge Doğru", logo: "simge-dogru", width: 75, height: 84 },
+  { name: "Gül Öner", logo: "gul-oner", width: 168, height: 50 },
+  { name: "Elif Tahmaz", logo: "elif-tahmaz", width: 92, height: 84 },
+  { name: "Anka Kız Öğrenci Yurdu", logo: "anka", width: 129, height: 65 },
+];
+
+export const logoSrc = (logo: string, color = false) => `/media/referanslar/${logo}${color ? "-renk" : ""}.webp`;
+
 export const references = {
   id: "referanslar",
   title: "Kadrajımızdan geçen markalar.",
-  namesLabel: "Birlikte çalıştığımız markalar",
-  logosLabel: "Marka logoları",
-  names: [
-    "Citroën", "Özsüt", "Ninova Premium", "Doğa Koleji", "Toyota", "Gast.co", "Dekart Akademi", "Nazik Home",
-    "Ford", "Miniopolis", "Aymira Otel", "Tacev Teknoloji", "Bahçeşehir Koleji", "Nefit", "Emlak Noktası",
-    "Dolcevita", "Eurorepar", "İlter Antrepo", "Haga Burger", "Beyhan Özçelik", "Otokoç 2. El Aydın",
-    "Marbleyonde", "Simge Doğru Çocuk Gelişim", "Gül Öner", "Elif Tahmaz", "Anka",
-  ],
-  logos: [
-    { name: "Özsüt", src: "/media/referanslar/ozsut.webp", width: 140, height: 60 },
-    { name: "Ninova Premium", src: "/media/referanslar/ninova.webp", width: 98, height: 84 },
-    { name: "Doğa Koleji", src: "/media/referanslar/doga-koleji.webp", width: 61, height: 84 },
-    { name: "Dekart Akademi", src: "/media/referanslar/dekart.webp", width: 107, height: 79 },
-    { name: "Nefit Diyet Yemek", src: "/media/referanslar/nefit.webp", width: 135, height: 62 },
-    { name: "Gast.co Bakery & Eatery", src: "/media/referanslar/gastco.webp", width: 77, height: 84 },
-    { name: "Emlak Noktası", src: "/media/referanslar/emlak-noktasi.webp", width: 234, height: 44 },
-    { name: "Miniopolis Kids Playground", src: "/media/referanslar/miniopolis.webp", width: 127, height: 66 },
-    { name: "Tacev Teknoloji", src: "/media/referanslar/tacev.webp", width: 83, height: 84 },
-    { name: "Nazik Home", src: "/media/referanslar/nazik-home.webp", width: 128, height: 66 },
-    { name: "Özel Anka Kız Öğrenci Yurdu", src: "/media/referanslar/anka.webp", width: 129, height: 65 },
-  ],
+  logosLabel: "Birlikte çalıştığımız markalar",
+  brands,
+  // Anasayfa bölümünün altındaki bağlantı
+  allLink: "Tüm referanslarımız",
+};
+
+// Referanslar sayfası (/referanslar/, K-45). Bütün markalar; logosu olanlar logo kartı, olmayanlar ad kartı.
+export const referencesPage = {
+  path: "/referanslar/",
+  meta: {
+    title: "Referanslar — Creative Dijital Ajans",
+    description:
+      "Creative Dijital Ajans'ın birlikte çalıştığı markalar: Özsüt, Doğa Koleji, Ninova Premium, Gast.co, Otokoç 2. El ve diğerleri. Markanız için teklif alın.",
+  },
+  title: references.title,
+  listLabel: "Markalar",
+  end: {
+    title: "Bir sonraki kare sizin markanız olsun.",
+    button: quote.label,
+    aria: quote.aria,
+    message: quote.message,
+  },
 };
 
 // Hakkımızda sayfası (/hakkimizda/, K-24). Metinler eski sitenin Hakkımızda sayfasından

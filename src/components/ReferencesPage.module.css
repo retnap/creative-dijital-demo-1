@@ -1,0 +1,187 @@
+/*
+ * Referanslar sayfası (K-45). Zemin sayfanın kendisi: kırık beyaz (body, data-page="light").
+ * Kartlar baskı kâğıdından bir ton koyu düz yüzey; gölge, kenar çizgisi yok. Aralarındaki boşluk sitenin
+ * çerçeve payı (--frame), köşeler sitenin kart köşesinden küçük (kart küçük). Logolar ve adlar aynı gri
+ * (#4f4a45, anasayfa şeridiyle aynı): ızgara tek ton okunur, renk yalnızca üzerine gelince.
+ */
+
+/* Kelime maskesi (lib/reveal.tsx, AboutPage ile aynı kurallar) */
+.title :global(.w),
+.endTitle :global(.w) {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.16em 0.02em 0.3em;
+  margin: -0.16em -0.02em -0.3em;
+  vertical-align: top;
+}
+
+.title :global(.w) > span,
+.endTitle :global(.w) > span {
+  display: inline-block;
+  transition: transform 0.95s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+[data-reveal="wait"] :global(.w) > span { transform: translate3d(0, 140%, 0); }
+[data-reveal="in"] :global(.w) > span { transform: none; }
+
+.hero {
+  padding: clamp(132px, 22svh, 220px) clamp(20px, 5.6vw, 96px) clamp(40px, 7svh, 72px);
+  color: var(--ink);
+}
+
+.title {
+  max-width: 12ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(3rem, min(8.4vw, 14svh), 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Kartlar */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--frame);
+  padding: 0 clamp(20px, 5.6vw, 96px);
+  list-style: none;
+}
+
+.card {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 8%;
+  border-radius: clamp(14px, 1.5vw, 22px);
+  background: #ece8e1;
+  color: #4f4a45;
+  transition: background-color 0.5s var(--ease);
+}
+
+.card:hover { background: #fff; }
+
+/* Giriş: JS hazırsa (data-ready) kartlar ekrana girene kadar aşağıda ve saydam */
+.grid[data-ready] > .card:not([data-in]) {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+
+.grid[data-ready] > .card {
+  transition:
+    background-color 0.5s var(--ease),
+    opacity 0.7s ease-out calc(var(--col, 0) * 70ms),
+    transform 1s var(--ease) calc(var(--col, 0) * 70ms);
+}
+
+/* Logo: dengelenmiş 1x boyut, kart genişliğine göre ölçekli (kartın iç genişliği 230 px iken 1x, en fazla
+   1,4x); çok geniş yazı logoları kartın iç genişliğiyle sınırlı, oran korunur */
+.logo {
+  --k: min(1.4px, 100cqi / 230);
+  position: relative;
+  display: block;
+  width: min(calc(var(--w) * var(--k)), 100%);
+  aspect-ratio: var(--w) / var(--h);
+  transition: transform 0.6s var(--ease);
+}
+
+.mask,
+.color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.45s var(--ease);
+}
+
+.mask {
+  background-color: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+}
+
+.color { opacity: 0; }
+
+.card:hover .logo { transform: scale(1.04); }
+.card:hover .mask { opacity: 0; }
+.card:hover .color { opacity: 1; }
+
+/* Adlı kart: logosu olmayan marka */
+.name {
+  max-width: 9ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: 12.5cqi;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+  transition: color 0.45s var(--ease), transform 0.6s var(--ease);
+}
+
+.card:hover .name { color: var(--ink); transform: scale(1.04); }
+
+/* Son */
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(28px, 4svh, 44px);
+  padding: clamp(112px, 18svh, 200px) clamp(20px, 5.6vw, 96px) clamp(96px, 14svh, 160px);
+  color: var(--ink);
+}
+
+.endTitle {
+  max-width: 13ch;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(2.6rem, min(6.4vw, 11svh), 6rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--orange-burnt); /* beyaz yazı 4.6:1 (K-18) */
+  color: #fff;
+  font: 600 16px var(--body);
+  transition: background-color 0.3s var(--ease), transform 0.4s var(--ease);
+}
+
+.button:hover { background: #ab4512; transform: translate3d(0, -2px, 0); }
+.button:active { transform: none; }
+
+.hero ::selection,
+.end ::selection { background: var(--orange); color: #fff; }
+
+@media (max-width: 1099px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 699px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { aspect-ratio: 1; padding: 10%; }
+  .logo { --k: min(1.1px, 100cqi / 200); }
+  .name { font-size: 15cqi; }
+}
+
+/* Dokunmatik ekranda üzerine gelme yok: gri kalır, kart büyümez */
+@media (hover: none) {
+  .card:hover { background: #ece8e1; }
+  .card:hover .logo,
+  .card:hover .name { transform: none; }
+  .card:hover .mask { opacity: 1; }
+  .card:hover .color { opacity: 0; }
+  .card:hover .name { color: inherit; }
+}

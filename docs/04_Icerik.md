@@ -8,10 +8,10 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | `services` (hizmetler) | K-39: 8 hizmet, başlık ve metinler patrondan, kelimesi değiştirilmeden ("hikâye" → "hikaye"). Sekme adları kısa: Marka Kimliği, Sosyal Medya, Dijital Reklam, Web & SEO, E-Ticaret, Prodüksiyon, PR & İletişim, Yapay Zekâ |
 | `testimonials` (eski siteden 7 gerçek yorum) | Gerçek, taşındı. Müşteri yorumları bölümünde (K-18); metin, isim ve unvan değiştirilmez |
 | `reviews` (Müşteri yorumları bölümü) | Başlık seçimi kullanıcıda (K-18): "Bizi bir de onlardan dinle." (şimdilik), "Söz müşterilerimizde.", "Birlikte çalıştıklarımız anlatsın." |
-| `references` (Referanslarımız, K-23, liste K-29) | 26 marka adı, 11 logo. Eski siteden kalanlar: Miniopolis, Nefit, Doğa Koleji, Gast.co, Özsüt, Nazik Home, Anka, Beyhan Özçelik (yalnızca adla). Çıkanlar (K-29): Sevgi Sokağı, Aylin Gümüş, Matfiz, Favs, ET-SA, CMA Mühendislik, İlosh Tour, Özbey İnşaat, FizyoLoop. Yeni markalar ve logolar kullanıcı onaylı; aşağıdaki "Referans logoları" bölümü. Başlık: "Kadrajımızdan geçen markalar." (K-25) |
+| `references`, `referencesPage` (Referanslar, K-23, liste K-29, logolar ve sayfa K-45) | 26 marka (`references.brands`), 20 logolu. Anasayfa şeridinde yalnızca 20 logo kayar; `/referanslar/` sayfasında 26 marka: logolu kart ya da ad kartı. Logosu olmayanlar, yalnızca adla: Citroën, Toyota, Ford, Bahçeşehir Koleji (bayi ilişkisi, logo kullanılmayacak), Aymira Otel, Haga Burger (logo bekleniyor). Çıkanlar (K-29): Sevgi Sokağı, Aylin Gümüş, Matfiz, Favs, ET-SA, CMA Mühendislik, İlosh Tour, Özbey İnşaat, FizyoLoop. Aşağıdaki "Referans logoları" bölümü. Başlık: "Kadrajımızdan geçen markalar." (K-25); sayfanın son başlığı "Bir sonraki kare sizin markanız olsun." |
 | `aboutPage` (Hakkımızda sayfası, K-24) | Eski sitenin Hakkımızda sayfasından yeniden yazıldı, "siz" diline çevrildi (K-37); anlam değişmedi, bilgi eklenmedi. Açılış başlığı kullanıcıdan. "Nasıl çalışıyoruz?" adımları K-41'den beri anasayfayla aynı 5 adım (patrondan, metinler aynen) |
 | `camera` (3 aşama) | 1. aşama başlık ve açıklama patrondan (aynen). 2. ve 3. aşama Claude taslağı, 360° dijital ajans konumlandırması ve "siz" diliyle (K-37); 3. aşama "Teklif al" butonuyla biter. Onay bekliyor |
-| `nav` (menü bağlantıları) | K-38: Hizmetler · Hizmet Paketleri · Referanslar · Stüdyo · Hakkımızda · [Teklif al]; masaüstü kapsül ve mobil tam ekran menü aynı liste (`nav.links`). Referanslar şimdilik anasayfadaki bölüme kayar (K-43). Başka sayfada `#` bağlantılarının önüne `/` eklenir. Mobil kapsülde kısa "Teklif al" butonu (WhatsApp ikonu) |
+| `nav` (menü bağlantıları) | K-38: Hizmetler · Hizmet Paketleri · Referanslar · Stüdyo · Hakkımızda · [Teklif al]; masaüstü kapsül ve mobil tam ekran menü aynı liste (`nav.links`). Referanslar `/referanslar/` sayfasına gider (K-45). Başka sayfada `#` bağlantılarının önüne `/` eklenir. Mobil kapsülde kısa "Teklif al" butonu (WhatsApp ikonu) |
 | `about` ("Peki biz kimiz?") | Metinler kullanıcıdan (K-15); fotoğraflar geçici |
 | `products` (Hizmet Paketleri, eski adı Ürünlerimiz, K-38; 3 paket), `packagePage` (paket sayfaları) | K-30: Starter, Premium (eski adı Yükseliş), Dijital 360°. Sloganlar, çekim rozetleri, "kimler için" cümleleri ve hizmet maddeleri kullanıcıdan; maddeler ajansın listesinden kelimesi değiştirilmeden. Gruplama, kart maddeleri (5'er) ve boş grup notları kullanıcı onaylı. Başlık seçimi kullanıcıda. Kısa açıklama (`intro`) Claude taslağı, onay bekliyor (K-17). Paket sayfasının sonundaki başlık ve açıklama onaylı metinlerden (`camera.steps`, `footer.cta`); "Bu pakette neler var?", "Bu pakette eklenenler", "Üç paket yan yana." ve tablo açıklaması Claude taslağı, onay bekliyor. Meta açıklamaları Claude taslağı (yalnızca paket maddelerinden) |
 | Paketler, K-40 | Sloganlar patrondan: Starter "Profesyonel dijital başlangıç.", Premium "Markanıza özel kreatif üretim.", Dijital 360° "Bütünsel marka ve büyüme yönetimi.". Paket sayfaları ve karşılaştırma tablosu her paketin tam içeriğini listeler (`fullServices()`; Premium = Starter + Premium, Dijital 360° = üçü; tekrar yok, madde metinleri aynı); "… ek olarak" bandı kalktı. Premium'un "kimler için" cümlesi kalktı, yerine vurgulu çekim bloğu (`highlight`, patrondan) ve Stüdyo sayfasına bağlantı "Stüdyomuzu görün"; çekim rozeti "Ayda 1 gün profesyonel çekim" (Claude, bloğa uygun kısaltma). Dijital 360°'ın boş grup notu kalktı |
@@ -33,11 +33,10 @@ Bütün metinler `src/content/site.ts` içinde. İlk denemeden taşınanlar:
 | Açılış başlığı ve kısa cümle | Kullanıcı ile birlikte |
 | Gerçek iş örnekleri / portfolyo görselleri (Hizmetler kartları şimdilik Pexels, aşağıdaki tablo) | Ajans |
 | Gerçek ekip fotoğrafları (Hakkımızda şimdilik Pexels, aşağıdaki tablo) | Ajans |
-| Müşteri logoları: eski siteden 7 ve resmî sitelerden 4 logo işlendi (K-23, K-29). Kullanım izni ajansta | Ajans |
-| **Büyük markalar (Citroën, Toyota, Ford, Eurorepar, Bahçeşehir Koleji): bayi/şube adı ve logo izni teyit edilecek.** Yalnızca üst sıradaki büyük yazı şeridinde adla var, logo sırasına girmiyor (K-29). Citroën kaynak dosyası `kaynak/referanslar/2116126368.png` | Ajans |
-| **İlter Antrepo: net logo dosyası müşteriden istenecek.** Resmî sitedeki tek dosya 266×91 JPG, 2x için yetmiyor; şimdilik yalnızca adla (K-29) | Ajans |
+| Müşteri logoları: 20 logo (ajansın gönderdiği 16 dosya + eski siteden Özsüt, Doğa Koleji, Anka ve resmî siteden Ninova Premium; K-45). Kullanım izni ajansta | Ajans |
+| **Haga Burger ve Aymira Otel logoları bekleniyor.** Şimdilik yalnızca adla (ad kartı, K-45). Citroën, Toyota, Ford ve Bahçeşehir Koleji bayi ilişkisi; logo kullanılmayacak | Ajans |
 | **Aymira Otel: hangi otel olduğu teyit edilecek.** İki aday var: Hotel Aymira Suit & Residence (aymirahotel.com) ve Aymira Hotel & Spa, Aydın (aymirahotel.com.tr). Şimdilik yalnızca adla "Aymira Otel" (K-29) | Ajans |
-| **Beyhan Özçelik: daha iyi logo dosyası gerekiyor.** Eldeki dosya düşük çözünürlüklü ve JPEG bozulmalı; şimdilik yalnızca üst sırada adıyla var, logosu alt sırada yok | Ajans |
+| **Eurorepar logosu bayi adıyla geliyor** ("Zihni Sadegönül Mot. Arc. Ltd." yazısı logonun içinde, `eurorepar siyah.png`). Yalnızca Eurorepar logosu istenirse ayrı dosya gerekir (K-45) | Ajans |
 | **Stüdyo fotoğrafları ve konsept adları** (`/studyo/`, yukarıdaki `studio` satırı) | Ajans |
 | OG görseli | Tasarım aşamasında (favicon yapıldı, K-22) |
 | **İstanbul ofisinin tam adresi teyit edilecek.** Footer'da şimdilik yalnızca "Nişantaşı, İstanbul" (K-36; önceki "Sosko İş Hanı" kaldırıldı) | Ajans |
@@ -65,11 +64,30 @@ Hepsi [Pexels lisansı](https://www.pexels.com/license/) ile ücretsiz; atıf zo
 | `set-640.webp`, `set-400.webp` | Hakkımızda: öndeki eğik fotoğraf | [A Person in Black Shirt Holding a Clapperboard during the Filming](https://www.pexels.com/photo/8088386/) | [Ron Lach](https://www.pexels.com/@ron-lach/) | **Geçici: ajansın gerçek ekip fotoğraflarıyla değiştirilecek** |
 | `cayir-net-1600.webp`, `cayir-net-2400.webp`, `cayir-net-mobil-720.webp`, `cayir-net-mobil-1080.webp`; küçük sürümler `cayir-kucuk-640.webp`, `cayir-kucuk-mobil-360.webp` | Hakkımızda sayfası (`/hakkimizda/`) arka planı, sabit katman (K-26, K-27) | [Serene Golden Field at Sunset with Trees](https://www.pexels.com/photo/serene-golden-field-at-sunset-with-trees-35962839/) | [Stephen Leonardi](https://www.pexels.com/@stephen-leonardi-587681991/) | Kullanıcı seçti (3 aday arasından). Orijinal `kaynak/hakkimizda/altin-cayir-35962839.jpg`. Masaüstü tam kare, mobil dikey kırpım (üstten %28 kesildi, yatayda %30 merkez; çiçekler ortada, ışık sol üstte). Kırık beyaza %58 karıştırıldı (K-26). Yumuşatma yok; net sürümler WebP kalite 82, çok hafif keskinleştirildi; küçük sürümler kalite 50 (K-27) |
 
-## Referans logoları (K-23)
+## Referans logoları (K-23, K-45)
 
-Kaynak: eski sitenin anasayfasındaki 18 logo (referanslar sayfasındaki büyük görseldeki 16 logo bunlarla aynı). Orijinaller `kaynak/referanslar/` içinde (siteye girmez). İşleme `kaynak/referanslar/extract.py` (rozet zemini ayıklanır, logo rozet renginden uzaklıkla tek renkli maskeye çevrilir; koyu zeminli ET-SA, Özbey, Gast.co ve Nazik Home böylece tersine döner) ve `balance.py` (hepsi aynı alanı kaplar, mürekkebi yoğun olanların alfası azaltılır, ince çizgili Favs ve Gast.co biraz kalınlaştırılır; 2x boyutlu kayıpsız WebP). Çıktı `public/media/referanslar/*.webp`, beyaz + alfa; sitede CSS maskesi, rengi CSS verir. Matfiz gri haliyle net, logo olarak kaldı.
+**Ajansın gönderdiği dosyalar (K-45).** Orijinaller `kaynak/referanslar/musteri/` (siteye girmez), işleme `kaynak/referanslar/musteri.py`. PDF varsa o kullanıldı (şeffaf zeminle çizildi). Her logo için iki dosya, aynı kırpım ve 2x boyut: `{slug}.webp` tek renkli maske (beyaz + alfa, kayıpsız; sitede rengi CSS verir, `#4f4a45`) ve `{slug}-renk.webp` logonun kendi renkleri (şeffaf zemin; `/referanslar/` sayfasında üzerine gelince). Boyut ve ağırlık `balance.py` ile aynı kurallarla (aynı alan, yoğun mürekkepte alfa azaltılır); çok geniş yazı logolarında alt yükseklik 34 px. İnce çizgili Dolcevita, Tacev, Gül Öner 2x ölçekte biraz kalınlaştırıldı.
 
-**Resmî sitelerden (K-29):** Ninova Premium (ninovapremium.com), Dekart Akademi (dekartakademi.com), Emlak Noktası (emlaknoktasi.com), Tacev Teknoloji (tacevteknoloji.com; logo "TTECH" halkası). Orijinaller `kaynak/referanslar/resmi/`; işleme `extract_resmi.py` (saydam zeminde mürekkep = alfa, Tacev'in beyaz SVG'si koyuya çevrilip çizilir) ve aynı `balance.py` (Tacev ince çizgili, biraz kalınlaştırıldı). Ekrandaki en koyu piksel kâğıtta 6.1–7.1:1. **Logo kullanılmayanlar, yalnızca adla:** Otokoç 2. El Aydın (bulunan logo Otokoç'un genel kurumsal logosu), Simge Doğru Çocuk Gelişim (elde yalnızca "SD" monogramı var, ad yazısı yok), İlter Antrepo, Aymira Otel (yukarıda), Dolcevita, Haga Burger, Marbleyonde (resmî kaynak bulunamadı), Gül Öner, Elif Tahmaz (kişi markası).
+| Marka | Dosya (ajansın klasöründe) | Not |
+|---|---|---|
+| İlter Antrepo | `eski/Asset 9@2x.png` | Beyaz logo, 651 px; en düşük çözünürlüklü kaynak. Renkli sürümde koyu baskı |
+| Dolcevita | `eski/dolcevita(beyaz)[45920].pdf` | PDF siyah çiziliyor |
+| Dekart Akademi | `dekart logo.png` | |
+| Miniopolis | `eski/miniopolis (2).pdf` | Beyaz zemin ayıklandı |
+| Tacev Teknoloji | `TACEV LOGOLAR/TACEV Teknoloji/TACEV Teknoloji - PDF.pdf` | Beyaz daire ayıklandı |
+| Otokoç 2. El | `eski/O2_Logo_RGB.pdf` (1. sayfa) | Turuncu rozet: maskede yazısı oyulmuş dolu daire |
+| Eurorepar | `eurorepar siyah.png` | Bayi adı logonun içinde (Eksikler tablosu) |
+| Gül Öner | `gül öner logo.png` | |
+| Elif Tahmaz | `elif tahmaz logo.png` | |
+| Emlak Noktası | `eski/EMLAK NOKTASI.pdf` | Beyaz kutu ayıklandı |
+| Simge Doğru | `simge doğru logo.png` | |
+| Gast.co | `eski/gast.co emblem2.pdf` | Turuncu rozet: maskede yazısı oyulmuş dolu daire |
+| Nefit | `eski/LOGO RENK.png` | |
+| Nazik Home | `eski/Nazik_Home_Logo_Transparent.png` | PDF'in sayfası boş (çizim yalnızca Illustrator verisinde), şeffaf PNG kullanıldı. Beyaz logo, renkli sürümde koyu baskı |
+| Beyhan Özçelik | `eski/Asset 12@2x.png` | Beyaz logo, net. Renkli sürümde koyu baskı |
+| Marblebeyond | `eski/Marblebeyond logo.png` | |
+
+**Değişmeyenler:** Özsüt, Doğa Koleji, Anka (eski sitenin anasayfasındaki logolar; `extract.py`: rozet zemini ayıklanır, logo rozet renginden uzaklıkla tek renkli maskeye çevrilir) ve Ninova Premium (ninovapremium.com, `extract_resmi.py`). Maskeleri aynı; renkli sürümleri aynı kaynaklardan `musteri.py` ile çıkarıldı. Eski sitenin öbür logoları ve ilk resmî site logoları (Dekart, Emlak Noktası, Tacev) `kaynak/referanslar/` içinde kaldı, sitede ajansın dosyalarından üretilenler var.
 
 Ürünlerimiz kart görselleri ve paket sayfalarının görselleri (`public/media/kamera-v2/{parcali,yari,birlesik}-{480,800}.webp`: Starter parçalı, Premium yarı birleşik, Dijital 360° birleşik) lisanslı fotoğraf değil; sitenin kendi kamera videosunun (Veo) ilk, orta ve son karesi (K-33).
 
