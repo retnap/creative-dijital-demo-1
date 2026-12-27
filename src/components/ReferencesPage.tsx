@@ -12,7 +12,8 @@ import s from "./ReferencesPage.module.css";
  *    (#4f4a45); üzerine gelince kart beyazlar, maske söner, logonun renkli sürümü belirir (aynı kırpım,
  *    aynı boyut, üst üste). Adlı kart: marka adı Archivo dar kalın; üzerine gelince koyulaşır.
  *    Logo kartın genişliğine göre ölçeklenir (container query): dengelenmiş 1x boyut × kart / 310 px.
- *  - Giriş: her kart ekrana girerken alttan gelir; aynı satırdakiler sütun sırasıyla 70 ms arayla.
+ *  - Giriş: kaydırınca ekrana giren kart alttan gelir; aynı satırdakiler sütun sırasıyla 70 ms arayla.
+ *    Açılışta ekranda olan kartlar sunucudan geldiği gibi görünür kalır (LCP gecikmesin).
  *  - Son: satır satır gelen başlık ve "Teklif al" (WhatsApp). Sonra footer.
  * Yalnızca transform ve opacity. Hareketi azalt: kartlar ve başlıklar doğrudan görünür.
  * Renkli sürümler tembel yüklenir (kart ekrana yaklaşınca); maskeler CSS'te, ekrana yaklaşınca.
@@ -44,6 +45,9 @@ export default function ReferencesPage() {
     };
     columns();
     window.addEventListener("resize", columns);
+    // Açılışta zaten ekranda olan kartlar sunucudan görünür geldi: gizlenip yeniden gelmesinler (LCP).
+    // Giriş hareketi yalnızca kaydırınca gelen kartlarda; açılışın hareketi başlık.
+    cards.forEach((c) => { if (c.getBoundingClientRect().top < window.innerHeight) show(c); });
     list.dataset.ready = "";
 
     const io = new IntersectionObserver((entries) => {
@@ -104,7 +108,7 @@ export default function ReferencesPage() {
         <h2 id="referanslar-son" ref={endRef} className={s.endTitle} data-reveal="wait">
           <Words text={end.title} />
         </h2>
-        <a className={s.button} href={whatsappLink(end.message)} target="_blank" rel="noopener" aria-label={end.aria}>
+        <a className={s.button} href={whatsappLink(end.message)} target="_blank" rel="noopener noreferrer" aria-label={end.aria}>
           <span className="swap"><span>{end.button}</span></span>
         </a>
       </section>

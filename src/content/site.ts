@@ -573,7 +573,7 @@ export const referencesPage = {
   meta: {
     title: "Referanslar — Creative Dijital Ajans",
     description:
-      "Creative Dijital Ajans'ın birlikte çalıştığı markalar: Özsüt, Doğa Koleji, Ninova Premium, Gast.co, Otokoç 2. El ve diğerleri. Markanız için teklif alın.",
+      "Creative Dijital Ajansın birlikte çalıştığı markalar: Özsüt, Doğa Koleji, Ninova Premium, Gast.co, Otokoç 2. El ve diğerleri. Markanız için teklif alın.",
   },
   title: references.title,
   listLabel: "Markalar",
@@ -705,6 +705,8 @@ export const footer = {
   },
   // PRODUCT.md'deki tanımdan ve onaylı "her şey tek ekipte" farkından
   intro: "İstanbul ve Aydın merkezli 360° dijital ajans. Marka kimliği, sosyal medya, dijital reklam, web ve çekim tek ekipte.",
+  // Tanıtım cümlesinin altında, /referanslar/ sayfasına (K-45)
+  references: { label: "Referanslar", href: referencesPage.path },
   socialAria: "Sosyal medya",
   social: { instagram: "Instagram", linkedin: "LinkedIn" },
   columns: {

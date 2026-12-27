@@ -1,6 +1,7 @@
 "use client";
 import { brand, contact, footer, nav, products, services, whatsappLink } from "@/content/site";
 import { SELECT_PACKAGE, SELECT_SERVICE, select } from "@/lib/select";
+import { Arrow } from "./Arrow";
 import { Eye, EYE } from "./Logo";
 import s from "./Footer.module.css";
 
@@ -81,6 +82,10 @@ export default function Footer({ base = "" }: { base?: string }) {
             <span>{brand.name}</span>
           </a>
           <p className={s.intro}>{footer.intro}</p>
+          <a className={s.more} href={footer.references.href}>
+            {footer.references.label}
+            <Arrow className={s.moreArrow} />
+          </a>
           {SOCIAL.length > 0 && (
             <ul className={s.social} aria-label={footer.socialAria}>
               {SOCIAL.map((x) => (
